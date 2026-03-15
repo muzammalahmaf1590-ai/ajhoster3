@@ -1,5 +1,5 @@
-import { motion, useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { motion, useInView, AnimatePresence } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
 import { TopBar } from "@/components/layout/TopBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -277,27 +277,234 @@ function BusinessTools() {
   );
 }
 
-function CTA() {
+function ResellerCTA() {
   const { content } = useContent();
   const c = content.resellerHosting.cta;
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
+
+  /* Animated revenue bars */
+  const bars = [
+    { month: "Aug", val: 38, revenue: "$380" },
+    { month: "Sep", val: 52, revenue: "$520" },
+    { month: "Oct", val: 61, revenue: "$610" },
+    { month: "Nov", val: 74, revenue: "$740" },
+    { month: "Dec", val: 88, revenue: "$880" },
+    { month: "Jan", val: 100, revenue: "$1,240" },
+  ];
+
+  /* Notification ticker */
+  const [notifIdx, setNotifIdx] = useState(0);
+  const notifs = [
+    { name: "Ahmed K.", action: "New client signed up", plan: "Pro", time: "2s ago" },
+    { name: "Sara M.", action: "Upgraded to Business", plan: "Business", time: "14s ago" },
+    { name: "Omar R.", action: "New client signed up", plan: "Starter", time: "31s ago" },
+    { name: "Bilal T.", action: "Renewed annual plan", plan: "Pro", time: "1m ago" },
+  ];
+  useEffect(() => {
+    if (!inView) return;
+    const t = setInterval(() => setNotifIdx(i => (i + 1) % notifs.length), 3000);
+    return () => clearInterval(t);
+  }, [inView]);
+
+  const benefits = [
+    { icon: DollarSign, label: "100% Profit Yours", sub: "You set the price" },
+    { icon: Globe, label: "Private Nameservers", sub: "ns1.yourdomain.com" },
+    { icon: Shield, label: "Full White Label", sub: "Invisible to clients" },
+    { icon: Headphones, label: "Partner Support", sub: "Priority 24/7 access" },
+  ];
+
+  const partnerStats = [
+    { val: "1,200+", label: "Active Resellers" },
+    { val: "$2,400", label: "Avg Monthly Earnings" },
+    { val: "< 60s", label: "Account Provisioning" },
+    { val: "99.9%", label: "Uptime Guarantee" },
+  ];
+
   return (
-    <section ref={ref} className="py-28 relative overflow-hidden" style={{ background:"linear-gradient(180deg,#020509 0%,#0A0602 100%)" }}>
-      <div className="absolute inset-0 pointer-events-none"><motion.div animate={{ scale:[1,1.3,1], opacity:[0.2,0.4,0.2] }} transition={{ duration:9, repeat:Infinity, ease:"easeInOut" }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full" style={{ background:`radial-gradient(circle,${A}20 0%,transparent 70%)`, filter:"blur(60px)" }}/><div className="absolute inset-0" style={{ backgroundImage:`radial-gradient(circle,rgba(255,255,255,0.03) 1px,transparent 1px)`, backgroundSize:"40px 40px" }}/></div>
-      <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-        <motion.div initial="hidden" animate={inView?"visible":"hidden"} variants={stagger}>
-          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-8" style={{ background:`${A}15`, border:`1px solid ${A}30`, color:A }}><span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{background:A}}/>Start Earning Recurring Revenue</motion.div>
-          <motion.h2 variants={fadeUp} className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">{c.title}</motion.h2>
-          <motion.p variants={fadeUp} className="text-[#64748B] mb-12 text-xl max-w-2xl mx-auto">{c.subtitle}</motion.p>
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href={c.primaryLink} className="group relative flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold text-black overflow-hidden" style={{ background:`linear-gradient(135deg,${A},${A2})`, boxShadow:`0 0 40px ${A}50` }}><Briefcase className="w-5 h-5"/>{c.primaryText}</a>
-            <a href={c.secondaryLink} className="flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold hover:bg-white/5 transition-all" style={{ border:"1px solid rgba(255,255,255,0.1)", color:"#94A3B8" }}>{c.secondaryText}</a>
+    <section ref={ref} className="relative overflow-hidden" style={{ background: "linear-gradient(180deg,#020509 0%,#0C0800 100%)" }}>
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div animate={{ scale:[1,1.3,1], opacity:[0.12,0.25,0.12] }} transition={{ duration:10, repeat:Infinity, ease:"easeInOut" }}
+          className="absolute -top-40 right-0 w-[700px] h-[700px] rounded-full"
+          style={{ background:`radial-gradient(circle,${A}20 0%,transparent 70%)`, filter:"blur(100px)" }}/>
+        <motion.div animate={{ scale:[1.2,1,1.2], opacity:[0.08,0.15,0.08] }} transition={{ duration:12, repeat:Infinity, ease:"easeInOut", delay:4 }}
+          className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full"
+          style={{ background:`radial-gradient(circle,${A2}15 0%,transparent 70%)`, filter:"blur(80px)" }}/>
+        <div className="absolute inset-0" style={{ backgroundImage:`radial-gradient(circle,rgba(255,255,255,0.025) 1px,transparent 1px)`, backgroundSize:"36px 36px" }}/>
+        {/* Top separator */}
+        <div className="absolute top-0 left-0 right-0 h-px" style={{ background:`linear-gradient(90deg,transparent,${A}40,transparent)` }}/>
+      </div>
+
+      {/* Main content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
+          {/* ── LEFT: Copy + CTAs ── */}
+          <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger}>
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6"
+              style={{ background:`${A}15`, border:`1px solid ${A}35`, color:A, boxShadow:`0 0 20px ${A}12` }}>
+              <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{background:A}}/><span className="relative inline-flex rounded-full h-2 w-2" style={{background:A}}/></span>
+              Partner Program — Open Now
+            </motion.div>
+
+            <motion.h2 variants={fadeUp} className="text-5xl md:text-6xl font-black text-white mb-5 tracking-tight leading-[1.05]">
+              {c.title}
+            </motion.h2>
+            <motion.p variants={fadeUp} className="text-[#94A3B8] text-lg leading-relaxed mb-8 max-w-lg">
+              {c.subtitle}
+            </motion.p>
+
+            {/* Benefit pills */}
+            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-3 mb-10">
+              {benefits.map((b, i) => (
+                <motion.div key={i} initial={{ opacity:0, scale:0.9 }} animate={inView?{opacity:1,scale:1}:{}} transition={{ delay:0.4+i*0.08 }}
+                  className="flex items-center gap-3 p-3.5 rounded-2xl group hover:scale-[1.02] transition-transform"
+                  style={{ background:`rgba(15,10,0,0.8)`, border:`1px solid ${A}20` }}>
+                  <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+                    style={{ background:`linear-gradient(135deg,${A}25,${A}08)`, border:`1px solid ${A}30` }}>
+                    <b.icon className="w-4 h-4" style={{color:A}}/>
+                  </div>
+                  <div>
+                    <div className="text-white text-xs font-bold">{b.label}</div>
+                    <div className="text-[#64748B] text-[10px]">{b.sub}</div>
+                  </div>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            {/* CTA buttons */}
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-3 mb-8">
+              <a href={c.primaryLink}
+                className="group relative flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-black overflow-hidden text-sm"
+                style={{ background:`linear-gradient(135deg,${A},${A2})`, boxShadow:`0 4px 30px ${A}50` }}>
+                <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-white transition-opacity"/>
+                <Briefcase className="w-4 h-4"/>
+                {c.primaryText}
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
+              </a>
+              <a href={c.secondaryLink}
+                className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-sm hover:bg-white/5 transition-all"
+                style={{ border:"1px solid rgba(255,255,255,0.1)", color:"#94A3B8" }}>
+                {c.secondaryText}
+              </a>
+            </motion.div>
+
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#475569]">
+              {["✓ White Label Ready","✓ Instant Setup","✓ Private Nameservers","✓ 24/7 Support","✓ 100% Profit Yours"].map((t,i)=>(
+                <span key={i} className="font-medium">{t}</span>
+              ))}
+            </motion.div>
           </motion.div>
-          <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-8 text-sm text-[#475569]">
-            {["✓ White Label Ready","✓ Instant Setup","✓ Private Nameservers","✓ 24/7 Support","✓ 100% Profit Yours"].map((t,i)=><span key={i} className="font-medium">{t}</span>)}
+
+          {/* ── RIGHT: Reseller Dashboard Mockup ── */}
+          <motion.div initial={{ opacity:0, x:40 }} animate={inView?{opacity:1,x:0}:{}} transition={{ delay:0.3, duration:0.8, ease:[0.22,1,0.36,1] }}>
+            <div className="relative">
+              {/* Outer glow */}
+              <div className="absolute -inset-1 rounded-3xl" style={{ background:`linear-gradient(135deg,${A}45,rgba(239,68,68,0.25),transparent)`, filter:"blur(2px)" }}/>
+
+              <div className="relative rounded-3xl overflow-hidden" style={{ background:"linear-gradient(160deg,#130D00,#0A0800)", border:"1px solid rgba(255,255,255,0.08)" }}>
+
+                {/* Dashboard header */}
+                <div className="flex items-center justify-between px-5 py-4 border-b" style={{ background:"rgba(255,255,255,0.03)", borderColor:"rgba(255,255,255,0.07)" }}>
+                  <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background:`linear-gradient(135deg,${A},${A2})` }}>
+                      <BarChart3 className="w-4 h-4 text-black"/>
+                    </div>
+                    <div>
+                      <div className="text-white text-xs font-black">YourHost.com</div>
+                      <div className="text-[#475569] text-[10px]">Reseller Control Center</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full" style={{ background:"rgba(16,185,129,0.12)", border:"1px solid rgba(16,185,129,0.25)" }}>
+                    <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"/>
+                    <span className="text-[10px] text-green-400 font-bold">LIVE</span>
+                  </div>
+                </div>
+
+                {/* Revenue stats row */}
+                <div className="grid grid-cols-3 gap-px border-b" style={{ borderColor:"rgba(255,255,255,0.06)", background:"rgba(255,255,255,0.05)" }}>
+                  {[
+                    { label:"MRR", val:"$1,240", sub:"+18% MoM", c:"#10B981" },
+                    { label:"Clients", val:"47", sub:"↑ 3 this week", c:A },
+                    { label:"Profit Margin", val:"78%", sub:"vs 65% last mo", c:A2 },
+                  ].map((s, i) => (
+                    <div key={i} className="p-4 text-center" style={{ background:"rgba(10,8,0,0.7)" }}>
+                      <div className="text-[10px] text-[#475569] uppercase tracking-widest mb-1">{s.label}</div>
+                      <div className="text-xl font-black" style={{color:s.c}}>{s.val}</div>
+                      <div className="text-[10px] mt-0.5 font-bold" style={{color:s.c}}>{s.sub}</div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Revenue chart */}
+                <div className="px-5 pt-5 pb-3">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="text-[10px] text-[#475569] uppercase tracking-widest font-bold">Monthly Revenue (last 6mo)</div>
+                    <div className="text-xs font-black" style={{color:"#10B981"}}>▲ 226% growth</div>
+                  </div>
+                  <div className="flex items-end gap-2 h-24">
+                    {bars.map((b, i) => (
+                      <div key={i} className="flex-1 flex flex-col items-center gap-1">
+                        <div className="text-[9px] font-bold" style={{color: i===bars.length-1?A:"transparent"}}>{b.revenue}</div>
+                        <div className="w-full rounded-t-lg relative overflow-hidden" style={{ height:`${b.val}%`, minHeight:"8px", background:`linear-gradient(180deg,${i===bars.length-1?A:"rgba(245,158,11,0.4)"} 0%,${i===bars.length-1?A2:"rgba(239,68,68,0.2)"} 100%)` }}>
+                          <motion.div className="absolute inset-0 rounded-t-lg" style={{background:"rgba(255,255,255,0.1)"}} initial={{scaleY:0,originY:1}} animate={inView?{scaleY:1}:{}} transition={{delay:0.6+i*0.1,duration:0.8,ease:[0.22,1,0.36,1]}}/>
+                        </div>
+                        <div className="text-[8px] text-[#475569]">{b.month}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Live notifications ticker */}
+                <div className="mx-5 mb-5 rounded-2xl overflow-hidden" style={{ border:`1px solid ${A}20`, background:"rgba(245,158,11,0.05)" }}>
+                  <div className="flex items-center gap-2 px-3 py-1.5 border-b" style={{ borderColor:`${A}15`, background:`${A}08` }}>
+                    <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{background:A}}/>
+                    <span className="text-[10px] font-bold uppercase tracking-widest" style={{color:A}}>Live Activity</span>
+                  </div>
+                  <div className="h-11 overflow-hidden relative">
+                    <AnimatePresence mode="wait">
+                      <motion.div key={notifIdx}
+                        initial={{ opacity:0, y:12 }} animate={{ opacity:1, y:0 }} exit={{ opacity:0, y:-12 }}
+                        transition={{ duration:0.35, ease:[0.22,1,0.36,1] }}
+                        className="flex items-center justify-between px-3 py-2.5 absolute inset-0">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-6 h-6 rounded-lg flex items-center justify-center text-[10px] font-black" style={{ background:`${A}20`, color:A }}>
+                            {notifs[notifIdx].name.charAt(0)}
+                          </div>
+                          <div>
+                            <span className="text-white text-[11px] font-bold">{notifs[notifIdx].name}</span>
+                            <span className="text-[#64748B] text-[11px]"> · {notifs[notifIdx].action}</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 shrink-0">
+                          <span className="text-[9px] px-2 py-0.5 rounded-full font-bold" style={{ background:`${A}15`, color:A }}>{notifs[notifIdx].plan}</span>
+                          <span className="text-[9px] text-[#475569]">{notifs[notifIdx].time}</span>
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+
+              </div>
+            </div>
           </motion.div>
-        </motion.div>
+        </div>
+      </div>
+
+      {/* ── Bottom partner stats strip ── */}
+      <div className="border-t" style={{ borderColor:"rgba(255,255,255,0.06)" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial="hidden" animate={inView?"visible":"hidden"} variants={stagger}
+            className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0" style={{ divideColor:"rgba(255,255,255,0.06)" }}>
+            {partnerStats.map((s, i) => (
+              <motion.div key={i} variants={fadeUp} className="flex flex-col items-center justify-center py-8 px-6 text-center group hover:bg-white/[0.015] transition-colors">
+                <div className="text-3xl font-black mb-1" style={{ color: i===1?"#10B981":i===2?A:i===3?"#60A5FA":A }}>{s.val}</div>
+                <div className="text-xs text-[#475569] font-medium">{s.label}</div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
       </div>
     </section>
   );
@@ -307,7 +514,7 @@ export default function ResellerHostingPage() {
   return (
     <div className="min-h-screen bg-[#020509] flex flex-col font-sans">
       <TopBar /><Navbar />
-      <main className="flex-1"><Hero /><HowItWorks /><Plans /><WhiteLabel /><BusinessTools /><CTA /></main>
+      <main className="flex-1"><Hero /><HowItWorks /><Plans /><WhiteLabel /><BusinessTools /><ResellerCTA /></main>
       <Footer />
     </div>
   );
