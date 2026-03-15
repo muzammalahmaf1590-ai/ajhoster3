@@ -20,10 +20,9 @@ export function Footer() {
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center mb-6">
               <img
-                src={import.meta.env.BASE_URL + "logo.png"}
+                src={import.meta.env.BASE_URL + "aj-logo.png"}
                 alt="Ajhoster"
                 className="h-10 w-auto"
-                style={{ filter: "brightness(0)" }}
               />
             </Link>
             <p className="text-gray-500 mb-8 max-w-md leading-relaxed font-medium">
