@@ -1,8 +1,8 @@
-# Workspace
+# AJ Hoster Workspace
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+pnpm workspace monorepo using TypeScript. AJ Hoster is a hosting company website with a React/Vite frontend and a lightweight Express API backend.
 
 ## Stack
 
@@ -10,87 +10,60 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **Node.js version**: 24
 - **Package manager**: pnpm
 - **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+- **Frontend**: React + Vite + Tailwind CSS + Framer Motion
+- **Backend**: Express 5 (minimal API for domain checks + health)
+- **Database/CMS**: Firebase Realtime Database (content management)
+- **Build**: Vite (frontend), esbuild (API server)
 
 ## Structure
 
 ```text
-artifacts-monorepo/
-├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
-├── lib/                    # Shared libraries
-│   ├── api-spec/           # OpenAPI spec + Orval codegen config
-│   ├── api-client-react/   # Generated React Query hooks
-│   ├── api-zod/            # Generated Zod schemas from OpenAPI
-│   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
-├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
-├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
-├── tsconfig.json           # Root TS project references
-└── package.json            # Root package with hoisted devDeps
+workspace/
+├── artifacts/
+│   ├── aj-hoster/         # React + Vite website (main frontend)
+│   │   ├── src/
+│   │   │   ├── components/
+│   │   │   │   ├── chat/       # AI chatbot (DeepSeek)
+│   │   │   │   ├── home/       # Homepage sections (DomainSearch, Hero, etc.)
+│   │   │   │   ├── layout/     # Navbar, Footer, TopBar
+│   │   │   │   └── ui/         # Core UI components (13 kept)
+│   │   │   ├── contexts/       # CurrencyContext, ContentContext
+│   │   │   ├── hooks/          # use-toast
+│   │   │   ├── lib/            # firebase.ts, defaultContent.ts, utils.ts
+│   │   │   └── pages/          # All website pages
+│   │   └── vite.config.ts      # Includes domain check middleware
+│   └── api-server/        # Express API (health + domain RDAP lookup)
+└── scripts/               # Utility scripts
 ```
 
-## TypeScript & Composite Projects
+## Key Features
 
-Every package extends `tsconfig.base.json` which sets `composite: true`. The root `tsconfig.json` lists all packages as project references. This means:
+- **4 Hosting Pages**: Shared, VPS, WordPress, Reseller — unique premium designs with 6 animated sections each
+- **Currency System**: PKR base currency, auto-converts via IP geolocation + Frankfurter exchange rates
+- **Domain Checker**: Real-time RDAP lookups via Vite middleware (`/api/domains/check`)
+- **Firebase CMS**: All content editable from `/admin` page
+- **ChatBot**: DeepSeek-powered AI chat assistant
 
-- **Always typecheck from the root** — run `pnpm run typecheck` (which runs `tsc --build --emitDeclarationOnly`). This builds the full dependency graph so that cross-package imports resolve correctly. Running `tsc` inside a single package will fail if its dependencies haven't been built yet.
-- **`emitDeclarationOnly`** — we only emit `.d.ts` files during typecheck; actual JS bundling is handled by esbuild/tsx/vite...etc, not `tsc`.
-- **Project references** — when package A depends on package B, A's `tsconfig.json` must list B in its `references` array. `tsc --build` uses this to determine build order and skip up-to-date packages.
+## UI Components (kept, all others removed)
 
-## Root Scripts
+`button`, `CurrencySelector`, `dialog`, `input`, `label`, `separator`, `sheet`, `skeleton`, `textarea`, `toast`, `toaster`, `toggle`, `tooltip`
 
-- `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
-- `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
+## Color Scheme by Page
 
-## Packages
+- **Shared Hosting**: Teal (`#00C2C8`)
+- **VPS Hosting**: Blue/Purple
+- **WordPress Hosting**: Purple/Pink
+- **Reseller Hosting**: Amber/Red
 
-### `artifacts/api-server` (`@workspace/api-server`)
+## Domain Check Architecture
 
-Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
+Browser calls `/api/domains/check?domain=example.com` → Vite dev server middleware catches it → fetches `https://rdap.org/domain/<domain>` server-side (no CORS) → returns `{ domain, available: boolean|null }`.
 
-- Entry: `src/index.ts` — reads `PORT`, starts Express
-- App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
-- Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+## Firebase Config
 
-### `lib/db` (`@workspace/db`)
+Project: `for-ajhoster` — config in `artifacts/aj-hoster/src/lib/firebase.ts`
 
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
+## Workflows
 
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
-
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
-
-### `lib/api-spec` (`@workspace/api-spec`)
-
-Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.ts`). Running codegen produces output into two sibling packages:
-
-1. `lib/api-client-react/src/generated/` — React Query hooks + fetch client
-2. `lib/api-zod/src/generated/` — Zod schemas
-
-Run codegen: `pnpm --filter @workspace/api-spec run codegen`
-
-### `lib/api-zod` (`@workspace/api-zod`)
-
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
-
-### `lib/api-client-react` (`@workspace/api-client-react`)
-
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
-
-### `scripts` (`@workspace/scripts`)
-
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+- `artifacts/aj-hoster: web` — Vite dev server (frontend)
+- `artifacts/api-server: API Server` — Express backend
