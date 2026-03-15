@@ -1,9 +1,9 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { TopBar } from "@/components/layout/TopBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Check, LayoutTemplate, ArrowRight, Zap, Shield, RefreshCw, Code2, ChevronRight, Lock, Globe, Database, MonitorCheck, Sparkles } from "lucide-react";
+import { Check, LayoutTemplate, ArrowRight, Zap, Shield, RefreshCw, Code2, ChevronRight, Lock, Globe, Database, MonitorCheck, Sparkles, Terminal } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
 
 const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } };
@@ -258,25 +258,168 @@ function PreInstalledTools() {
   );
 }
 
-function CTA() {
+function TerminalCTA() {
   const { content } = useContent();
   const c = content.wordpressHosting.cta;
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
+  const [visibleLines, setVisibleLines] = useState(0);
+  const [cursorBlink, setCursorBlink] = useState(true);
+
+  const termLines = [
+    { type: "prompt", user: "root", host: "ajhoster", path: "~", cmd: "bash <(curl -s https://ajhoster.com/wp-install.sh)" },
+    { type: "info",   text: "▶  Detecting server environment..." },
+    { type: "ok",     text: "✓  PHP 8.3 + OPcache + JIT ............. READY" },
+    { type: "ok",     text: "✓  MySQL 8.0 ............................. READY" },
+    { type: "ok",     text: "✓  LiteSpeed Web Server .................. READY" },
+    { type: "info",   text: "▶  Downloading WordPress 6.7 (latest)..." },
+    { type: "ok",     text: "✓  Extracted to /public_html" },
+    { type: "info",   text: "▶  Configuring wp-config.php..." },
+    { type: "ok",     text: "✓  Database connected successfully" },
+    { type: "ok",     text: "✓  LiteSpeed Cache plugin activated" },
+    { type: "ok",     text: "✓  SSL certificate issued (A+ grade)" },
+    { type: "ok",     text: "✓  Cloudflare CDN configured" },
+    { type: "success",text: "🚀  WordPress is LIVE at yourdomain.com" },
+    { type: "prompt", user: "root", host: "ajhoster", path: "~", cmd: "" },
+  ];
+
+  useEffect(() => {
+    if (!inView) return;
+    setVisibleLines(0);
+    let i = 0;
+    const delays = termLines.map((l) => (l.type === "prompt" ? 500 : l.type === "info" ? 400 : 180));
+    function showNext() {
+      if (i >= termLines.length) return;
+      setVisibleLines(i + 1);
+      i++;
+      if (i < termLines.length) setTimeout(showNext, delays[i]);
+    }
+    const t = setTimeout(showNext, 600);
+    return () => clearTimeout(t);
+  }, [inView]);
+
+  useEffect(() => {
+    const t = setInterval(() => setCursorBlink((b) => !b), 530);
+    return () => clearInterval(t);
+  }, []);
+
+  const lineColor = (type: string) => {
+    if (type === "ok") return "#10B981";
+    if (type === "success") return "#F59E0B";
+    if (type === "info") return "#60A5FA";
+    return "#94A3B8";
+  };
+
   return (
-    <section ref={ref} className="py-28 relative overflow-hidden" style={{ background:"linear-gradient(180deg,#020509 0%,#06030D 100%)" }}>
-      <div className="absolute inset-0 pointer-events-none"><motion.div animate={{ scale:[1,1.3,1], opacity:[0.2,0.35,0.2] }} transition={{ duration:9, repeat:Infinity, ease:"easeInOut" }} className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full" style={{ background:`radial-gradient(circle,${P}20 0%,transparent 70%)`, filter:"blur(60px)" }}/><div className="absolute inset-0" style={{ backgroundImage:`radial-gradient(circle,rgba(255,255,255,0.03) 1px,transparent 1px)`, backgroundSize:"40px 40px" }}/></div>
-      <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-        <motion.div initial="hidden" animate={inView?"visible":"hidden"} variants={stagger}>
-          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-8" style={{ background:`${P}15`, border:`1px solid ${P}30`, color:P }}><span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{background:P}}/>WordPress Live in 5 Minutes</motion.div>
-          <motion.h2 variants={fadeUp} className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">{c.title}</motion.h2>
-          <motion.p variants={fadeUp} className="text-[#64748B] mb-12 text-xl max-w-2xl mx-auto">{c.subtitle}</motion.p>
-          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href={c.primaryLink} className="group relative flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold text-white overflow-hidden" style={{ background:`linear-gradient(135deg,#7C3AED,${P2})`, boxShadow:`0 0 40px ${P}50` }}><LayoutTemplate className="w-5 h-5"/>{c.primaryText}</a>
-            <a href={c.secondaryLink} className="flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold hover:bg-white/5 transition-all" style={{ border:"1px solid rgba(255,255,255,0.1)", color:"#94A3B8" }}>{c.secondaryText}</a>
+    <section ref={ref} className="py-28 relative overflow-hidden" style={{ background: "linear-gradient(180deg,#020509 0%,#03050E 100%)" }}>
+      {/* Background effects */}
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div animate={{ scale:[1,1.3,1], opacity:[0.15,0.3,0.15] }} transition={{ duration:9, repeat:Infinity, ease:"easeInOut" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full"
+          style={{ background:`radial-gradient(circle,${P}18 0%,transparent 70%)`, filter:"blur(80px)" }}/>
+        <div className="absolute inset-0" style={{ backgroundImage:`radial-gradient(circle,rgba(255,255,255,0.025) 1px,transparent 1px)`, backgroundSize:"36px 36px" }}/>
+        {/* Scanline overlay */}
+        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage:"repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(255,255,255,0.08) 2px,rgba(255,255,255,0.08) 4px)" }}/>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-4 relative z-10">
+        {/* Header */}
+        <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger} className="text-center mb-12">
+          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-6"
+            style={{ background:`${P}15`, border:`1px solid ${P}30`, color:P, boxShadow:`0 0 20px ${P}15` }}>
+            <Terminal className="w-3 h-3"/>WordPress Live in 5 Minutes
           </motion.div>
-          <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-8 text-sm text-[#475569]">
-            {["✓ 30-Day Money-Back","✓ LiteSpeed Cache","✓ Auto Updates","✓ WordPress Experts","✓ 1-Click Install"].map((t,i)=><span key={i} className="font-medium">{t}</span>)}
+          <motion.h2 variants={fadeUp} className="text-5xl md:text-7xl font-black text-white mb-5 tracking-tight">{c.title}</motion.h2>
+          <motion.p variants={fadeUp} className="text-[#64748B] text-xl max-w-2xl mx-auto mb-10">{c.subtitle}</motion.p>
+        </motion.div>
+
+        {/* Terminal window */}
+        <motion.div initial={{ opacity:0, y:30, scale:0.97 }} animate={inView ? { opacity:1, y:0, scale:1 } : {}} transition={{ delay:0.3, duration:0.8, ease:[0.22,1,0.36,1] }}
+          className="relative mb-10 mx-auto max-w-3xl">
+          {/* Outer glow */}
+          <div className="absolute -inset-1 rounded-2xl" style={{ background:`linear-gradient(135deg,${P}40,#7C3AED30,${P2}25)`, filter:"blur(2px)", opacity:0.8 }}/>
+          {/* Terminal frame */}
+          <div className="relative rounded-2xl overflow-hidden font-mono text-sm" style={{ background:"#0C0C14", border:"1px solid rgba(255,255,255,0.08)", boxShadow:`0 30px 80px rgba(0,0,0,0.6)` }}>
+            {/* Title bar */}
+            <div className="flex items-center justify-between px-5 py-3.5 border-b" style={{ background:"#141420", borderColor:"rgba(255,255,255,0.07)" }}>
+              <div className="flex items-center gap-2">
+                <div className="w-3 h-3 rounded-full bg-[#FF5F57] hover:brightness-125 transition-all cursor-pointer"/>
+                <div className="w-3 h-3 rounded-full bg-[#FEBC2E] hover:brightness-125 transition-all cursor-pointer"/>
+                <div className="w-3 h-3 rounded-full bg-[#28C840] hover:brightness-125 transition-all cursor-pointer"/>
+              </div>
+              <div className="flex items-center gap-2 text-[11px] text-[#475569]">
+                <Terminal className="w-3 h-3"/>
+                <span>bash — root@ajhoster</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"/>
+                <span className="text-[10px] text-green-400 font-bold">CONNECTED</span>
+              </div>
+            </div>
+
+            {/* Terminal body */}
+            <div className="p-5 min-h-[320px] space-y-1 overflow-hidden">
+              {termLines.slice(0, visibleLines).map((line, i) => (
+                <motion.div key={i} initial={{ opacity:0, x:-8 }} animate={{ opacity:1, x:0 }} transition={{ duration:0.2 }}>
+                  {line.type === "prompt" ? (
+                    <div className="flex items-center gap-0 flex-wrap">
+                      <span style={{ color:"#10B981" }}>{line.user}</span>
+                      <span style={{ color:"#64748B" }}>@</span>
+                      <span style={{ color:"#60A5FA" }}>{line.host}</span>
+                      <span style={{ color:"#64748B" }}>:</span>
+                      <span style={{ color:"#A78BFA" }}>{line.path}</span>
+                      <span style={{ color:"#64748B" }}>$ </span>
+                      <span className="text-white ml-1">{line.cmd}</span>
+                      {i === visibleLines - 1 && (
+                        <span className="ml-0.5 inline-block w-2 h-4 align-middle" style={{ background: cursorBlink ? "#A78BFA" : "transparent", transition:"background 0.05s" }}/>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="pl-2 text-xs leading-relaxed" style={{ color: lineColor(line.type) }}>
+                      {line.text}
+                      {line.type === "success" && (
+                        <motion.span initial={{ opacity:0 }} animate={{ opacity:1 }} transition={{ delay:0.3 }} className="ml-3 text-[10px] px-2 py-0.5 rounded-full font-bold" style={{ background:"rgba(245,158,11,0.15)", border:"1px solid rgba(245,158,11,0.3)", color:"#F59E0B" }}>
+                          elapsed: 4m 38s
+                        </motion.span>
+                      )}
+                    </div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Status bar */}
+            <div className="flex items-center justify-between px-5 py-2.5 border-t text-[10px]" style={{ background:"#0A0A12", borderColor:"rgba(255,255,255,0.05)" }}>
+              <div className="flex items-center gap-4 text-[#475569]">
+                <span style={{ color:"#10B981" }}>● SSH</span>
+                <span>LiteSpeed · PHP 8.3 · MySQL 8.0</span>
+              </div>
+              <div className="flex items-center gap-4 text-[#475569]">
+                <span>UTF-8</span>
+                <span>bash</span>
+                <span style={{ color:P }}>WordPress 6.7</span>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* CTA Buttons */}
+        <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger}>
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
+            <a href={c.primaryLink} className="group relative flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold text-white overflow-hidden"
+              style={{ background:`linear-gradient(135deg,#7C3AED,${P2})`, boxShadow:`0 0 40px ${P}50` }}>
+              <LayoutTemplate className="w-5 h-5"/>{c.primaryText}
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/>
+            </a>
+            <a href={c.secondaryLink} className="flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold hover:bg-white/5 transition-all"
+              style={{ border:"1px solid rgba(255,255,255,0.1)", color:"#94A3B8", fontFamily:"monospace" }}>
+              <Terminal className="w-4 h-4"/>$ ssh root@ajhoster.com
+            </a>
+          </motion.div>
+          <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-8 text-sm text-[#475569] font-mono">
+            {["✓ 30-Day Money-Back","✓ LiteSpeed Cache","✓ Auto Updates","✓ WordPress Experts","✓ 1-Click Install"].map((t,i)=>(
+              <span key={i} className="font-medium">{t}</span>
+            ))}
           </motion.div>
         </motion.div>
       </div>
@@ -288,7 +431,7 @@ export default function WordPressHostingPage() {
   return (
     <div className="min-h-screen bg-[#020509] flex flex-col font-sans">
       <TopBar /><Navbar />
-      <main className="flex-1"><Hero /><SpeedBenchmark /><Plans /><WPFeatures /><PreInstalledTools /><CTA /></main>
+      <main className="flex-1"><Hero /><SpeedBenchmark /><Plans /><WPFeatures /><PreInstalledTools /><TerminalCTA /></main>
       <Footer />
     </div>
   );
