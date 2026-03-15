@@ -43,7 +43,7 @@ function ParticleCanvas() {
         if (p.y < 0 || p.y > H()) p.vy *= -1;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(0,194,200,0.45)";
+        ctx.fillStyle = "rgba(56,177,237,0.45)";
         ctx.fill();
       }
       for (let i = 0; i < pts.length; i++) {
@@ -54,7 +54,7 @@ function ParticleCanvas() {
             ctx.beginPath();
             ctx.moveTo(pts[i].x, pts[i].y);
             ctx.lineTo(pts[j].x, pts[j].y);
-            ctx.strokeStyle = `rgba(0,194,200,${0.1 * (1 - d / MAX_D)})`;
+            ctx.strokeStyle = `rgba(56,177,237,${0.1 * (1 - d / MAX_D)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -94,8 +94,8 @@ function NetworkGlobe() {
     <svg viewBox="0 0 100 100" className="w-full h-full" style={{ overflow: "visible" }}>
       <defs>
         <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="rgba(0,194,200,0.15)" />
-          <stop offset="100%" stopColor="rgba(0,194,200,0)" />
+          <stop offset="0%" stopColor="rgba(56,177,237,0.15)" />
+          <stop offset="100%" stopColor="rgba(56,177,237,0)" />
         </radialGradient>
       </defs>
 
@@ -103,12 +103,12 @@ function NetworkGlobe() {
       <circle cx="50" cy="50" r="42" fill="url(#glow)" />
 
       {/* Outer ring */}
-      <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(0,194,200,0.1)" strokeWidth="0.4" />
+      <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(56,177,237,0.1)" strokeWidth="0.4" />
 
       {/* Latitude ellipses */}
       {[30, 44, 58, 70].map(y => (
         <ellipse key={y} cx="50" cy={y} rx={Math.sqrt(42 * 42 - (y - 50) * (y - 50))} ry="4"
-          fill="none" stroke="rgba(0,194,200,0.07)" strokeWidth="0.3" />
+          fill="none" stroke="rgba(56,177,237,0.07)" strokeWidth="0.3" />
       ))}
 
       {/* Longitude lines */}
@@ -118,7 +118,7 @@ function NetworkGlobe() {
           <line key={a}
             x1={50 + 42 * Math.cos(rad)} y1={50 + 42 * Math.sin(rad)}
             x2={50 - 42 * Math.cos(rad)} y2={50 - 42 * Math.sin(rad)}
-            stroke="rgba(0,194,200,0.06)" strokeWidth="0.3" />
+            stroke="rgba(56,177,237,0.06)" strokeWidth="0.3" />
         );
       })}
 
@@ -130,9 +130,9 @@ function NetworkGlobe() {
         return (
           <g key={i}>
             {/* Arc line */}
-            <path d={d} fill="none" stroke="rgba(0,194,200,0.18)" strokeWidth="0.4" strokeDasharray="2 2" />
+            <path d={d} fill="none" stroke="rgba(56,177,237,0.18)" strokeWidth="0.4" strokeDasharray="2 2" />
             {/* Traveling packet */}
-            <circle r="1.4" fill="#00C2C8" opacity="0.9">
+            <circle r="1.4" fill="#38b1ed" opacity="0.9">
               <animateMotion path={d} dur={`${2.2 + i * 0.45}s`} repeatCount="indefinite" begin={`${i * 0.5}s`} />
             </circle>
             {/* Return packet */}
@@ -147,23 +147,23 @@ function NetworkGlobe() {
       {spokes.map((node, i) => (
         <g key={node.label}>
           {i === pulse && (
-            <circle cx={node.x} cy={node.y} r="3" fill="none" stroke="#00C2C8" strokeWidth="0.5" opacity="0.7">
+            <circle cx={node.x} cy={node.y} r="3" fill="none" stroke="#38b1ed" strokeWidth="0.5" opacity="0.7">
               <animate attributeName="r" from="2.5" to="7" dur="1s" repeatCount="indefinite" />
               <animate attributeName="opacity" from="0.7" to="0" dur="1s" repeatCount="indefinite" />
             </circle>
           )}
-          <circle cx={node.x} cy={node.y} r="2" fill="rgba(0,194,200,0.7)" />
+          <circle cx={node.x} cy={node.y} r="2" fill="rgba(56,177,237,0.7)" />
           <text x={node.x} y={node.y - 4} textAnchor="middle" fontSize="3.2" fill="#94A3B8" fontFamily="monospace" fontWeight="bold">{node.label}</text>
-          <text x={node.x} y={node.y + 7} textAnchor="middle" fontSize="2.8" fill="#00C2C8" fontFamily="monospace">{node.lat}</text>
+          <text x={node.x} y={node.y + 7} textAnchor="middle" fontSize="2.8" fill="#38b1ed" fontFamily="monospace">{node.lat}</text>
         </g>
       ))}
 
       {/* Node: center (PAK) */}
-      <circle cx={center.x} cy={center.y} r="5" fill="rgba(0,194,200,0.12)" stroke="#00C2C8" strokeWidth="0.6" />
-      <circle cx={center.x} cy={center.y} r="3" fill="#00C2C8">
+      <circle cx={center.x} cy={center.y} r="5" fill="rgba(56,177,237,0.12)" stroke="#38b1ed" strokeWidth="0.6" />
+      <circle cx={center.x} cy={center.y} r="3" fill="#38b1ed">
         <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite" />
       </circle>
-      <text x={center.x} y={center.y - 7} textAnchor="middle" fontSize="3.5" fill="#00C2C8" fontFamily="monospace" fontWeight="bold">{center.label}</text>
+      <text x={center.x} y={center.y - 7} textAnchor="middle" fontSize="3.5" fill="#38b1ed" fontFamily="monospace" fontWeight="bold">{center.label}</text>
       <text x={center.x} y={center.y + 10} textAnchor="middle" fontSize="2.8" fill="#4ADE80" fontFamily="monospace">{center.lat}</text>
     </svg>
   );
@@ -188,7 +188,7 @@ const EVENTS: { text: string; type: EventType }[] = [
 const TYPE_COLOR: Record<EventType, string> = {
   success: "#4ADE80",
   shield: "#818CF8",
-  info: "#00C2C8",
+  info: "#38b1ed",
 };
 
 function TerminalFeed() {
@@ -272,11 +272,11 @@ export function HeroSection() {
 
       {/* Center radial glow */}
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 90% 70% at 50% 45%,rgba(0,194,200,0.05) 0%,transparent 65%)" }} />
+        style={{ background: "radial-gradient(ellipse 90% 70% at 50% 45%,rgba(56,177,237,0.05) 0%,transparent 65%)" }} />
 
       {/* Horizontal scan line texture */}
       <div className="absolute inset-0 pointer-events-none opacity-[0.012]"
-        style={{ backgroundImage: "repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,194,200,1) 2px,rgba(0,194,200,1) 3px)", backgroundSize: "100% 3px" }} />
+        style={{ backgroundImage: "repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(56,177,237,1) 2px,rgba(56,177,237,1) 3px)", backgroundSize: "100% 3px" }} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 xl:gap-16 items-center">
@@ -287,7 +287,7 @@ export function HeroSection() {
             {/* Status chip */}
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 mb-7 flex-wrap">
               <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold"
-                style={{ background: "rgba(0,194,200,0.07)", border: "1px solid rgba(0,194,200,0.2)", color: "#00C2C8" }}>
+                style={{ background: "rgba(56,177,237,0.07)", border: "1px solid rgba(56,177,237,0.2)", color: "#38b1ed" }}>
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-400" />
@@ -309,7 +309,7 @@ export function HeroSection() {
               <motion.span initial={{ opacity: 0, x: -24 }} animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3, duration: 0.55 }}
                 className="block text-4xl md:text-5xl lg:text-[3.4rem]"
-                style={{ background: "linear-gradient(100deg,#00C2C8 0%,#00E5EA 50%,#4ADE80 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
+                style={{ background: "linear-gradient(100deg,#38b1ed 0%,#65ccf7 50%,#4ADE80 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>
                 {h.headline3}
               </motion.span>
             </h1>
@@ -326,7 +326,7 @@ export function HeroSection() {
               {h.featureItems.map((f, i) => (
                 <span key={i} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-[#6B7F99]"
                   style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
-                  <Check className="w-2.5 h-2.5 text-[#00C2C8] shrink-0" strokeWidth={3} />
+                  <Check className="w-2.5 h-2.5 text-[#38b1ed] shrink-0" strokeWidth={3} />
                   {f}
                 </span>
               ))}
@@ -337,8 +337,8 @@ export function HeroSection() {
               className="flex flex-col sm:flex-row gap-3 mb-9">
               <a href={h.ctaPrimaryLink}
                 className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-sm text-black transition-all duration-300 hover:-translate-y-1"
-                style={{ background: "linear-gradient(135deg,#00C2C8,#00D9E0)", boxShadow: "0 0 0 0 rgba(0,194,200,0.4)" }}
-                onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 30px rgba(0,194,200,0.45)"}
+                style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)", boxShadow: "0 0 0 0 rgba(56,177,237,0.4)" }}
+                onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = "0 4px 30px rgba(56,177,237,0.45)"}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = "none"}
               >
                 <Zap className="w-4 h-4" />
@@ -377,15 +377,15 @@ export function HeroSection() {
             <div className="relative rounded-2xl overflow-hidden"
               style={{
                 background: "linear-gradient(145deg,#09111F,#050B17)",
-                border: "1px solid rgba(0,194,200,0.14)",
-                boxShadow: "0 0 70px rgba(0,194,200,0.07), 0 40px 80px rgba(0,0,0,0.65)",
+                border: "1px solid rgba(56,177,237,0.14)",
+                boxShadow: "0 0 70px rgba(56,177,237,0.07), 0 40px 80px rgba(0,0,0,0.65)",
               }}>
 
               {/* Card header bar */}
               <div className="px-5 py-3 flex items-center justify-between"
-                style={{ borderBottom: "1px solid rgba(0,194,200,0.07)" }}>
+                style={{ borderBottom: "1px solid rgba(56,177,237,0.07)" }}>
                 <div className="flex items-center gap-2">
-                  <Globe className="w-3.5 h-3.5 text-[#00C2C8]" />
+                  <Globe className="w-3.5 h-3.5 text-[#38b1ed]" />
                   <span className="text-[11px] font-bold text-[#3D4F6B] uppercase tracking-widest">Global Infrastructure</span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -400,12 +400,12 @@ export function HeroSection() {
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
                   <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 55, ease: "linear" }}
                     className="absolute w-[220px] h-[220px] rounded-full"
-                    style={{ border: "1px dashed rgba(0,194,200,0.1)" }} />
+                    style={{ border: "1px dashed rgba(56,177,237,0.1)" }} />
                   <motion.div animate={{ rotate: -360 }} transition={{ repeat: Infinity, duration: 38, ease: "linear" }}
                     className="absolute w-[160px] h-[160px] rounded-full"
-                    style={{ border: "1px dashed rgba(0,194,200,0.07)" }} />
+                    style={{ border: "1px dashed rgba(56,177,237,0.07)" }} />
                   <div className="w-[100px] h-[100px] rounded-full opacity-15"
-                    style={{ background: "radial-gradient(circle,#00C2C8,transparent)" }} />
+                    style={{ background: "radial-gradient(circle,#38b1ed,transparent)" }} />
                 </div>
                 <div className="relative h-[200px] flex items-center justify-center">
                   <div className="w-[200px] h-[200px] relative">
@@ -417,7 +417,7 @@ export function HeroSection() {
               {/* Live metrics row */}
               <div className="grid grid-cols-3 gap-2 px-4 pb-3">
                 {[
-                  { label: "Req / sec", val: "4.2M", color: "#00C2C8" },
+                  { label: "Req / sec", val: "4.2M", color: "#38b1ed" },
                   { label: "Avg Latency", val: "14ms", color: "#4ADE80" },
                   { label: "SSL Active", val: "128K", color: "#818CF8" },
                 ].map((m, i) => (
@@ -434,7 +434,7 @@ export function HeroSection() {
               {/* Terminal */}
               <div className="px-4 pb-4">
                 <div className="rounded-xl p-3"
-                  style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(0,194,200,0.06)" }}>
+                  style={{ background: "rgba(0,0,0,0.35)", border: "1px solid rgba(56,177,237,0.06)" }}>
                   <div className="flex items-center gap-2 mb-3">
                     <div className="flex gap-1">
                       <div className="w-2 h-2 rounded-full" style={{ background: "rgba(239,68,68,0.5)" }} />
@@ -455,7 +455,7 @@ export function HeroSection() {
             {/* Floating badges */}
             <motion.div animate={{ y: [0, -9, 0] }} transition={{ repeat: Infinity, duration: 3.5, ease: "easeInOut" }}
               className="absolute -top-5 -right-3 sm:-right-6 px-3 py-2 rounded-xl flex items-center gap-2 z-20"
-              style={{ background: "rgba(6,10,20,0.95)", border: "1px solid rgba(0,194,200,0.28)", boxShadow: "0 0 24px rgba(0,194,200,0.13)" }}>
+              style={{ background: "rgba(6,10,20,0.95)", border: "1px solid rgba(56,177,237,0.28)", boxShadow: "0 0 24px rgba(56,177,237,0.13)" }}>
               <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#4ade80] animate-pulse" />
               <span className="text-white font-bold text-xs whitespace-nowrap">{h.uptimeBadge}</span>
             </motion.div>

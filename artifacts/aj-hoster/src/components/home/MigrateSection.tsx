@@ -13,7 +13,7 @@ export function MigrateSection() {
             viewport={{ once: true }}
             className="lg:col-span-5"
           >
-            <div className="text-xs font-bold text-[#00C2C8] uppercase tracking-widest mb-3">Hassle-Free Migration</div>
+            <div className="text-xs font-bold text-[#38b1ed] uppercase tracking-widest mb-3">Hassle-Free Migration</div>
             <h2 className="text-2xl md:text-4xl font-display font-bold text-[#111827] mb-4 leading-tight">
               Move to Ajhoster in 24 Hours. Free.
             </h2>
@@ -45,7 +45,7 @@ export function MigrateSection() {
             className="lg:col-span-7 relative"
           >
             <div className="space-y-4 relative">
-              <div className="absolute top-8 bottom-8 left-8 w-0.5 bg-[#00C2C8]/20 z-0 hidden sm:block" />
+              <div className="absolute top-8 bottom-8 left-8 w-0.5 bg-[#38b1ed]/20 z-0 hidden sm:block" />
 
               {[
                 { num: "01", title: "Request Migration", desc: "Purchase any hosting plan and open a support ticket with your old host details." },
@@ -53,7 +53,7 @@ export function MigrateSection() {
                 { num: "03", title: "You Go Live Faster", desc: "Update your nameservers and enjoy your lightning-fast new hosting." }
               ].map((step, i) => (
                 <div key={i} className="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center gap-4 relative z-10 hover:shadow-md transition-shadow">
-                  <div className="w-14 h-14 shrink-0 bg-[#F0F4F8] rounded-2xl flex items-center justify-center text-2xl font-display font-extrabold text-[#00C2C8]">
+                  <div className="w-14 h-14 shrink-0 bg-[#F0F4F8] rounded-2xl flex items-center justify-center text-2xl font-display font-extrabold text-[#38b1ed]">
                     {step.num}
                   </div>
                   <div>

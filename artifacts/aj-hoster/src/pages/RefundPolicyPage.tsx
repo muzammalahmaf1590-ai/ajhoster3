@@ -15,7 +15,7 @@ function Hero() {
           <Shield className="w-3 h-3" /> 30-Day Money-Back Guarantee
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-5xl font-display font-black text-white mb-4">
-          Our <span style={{ background: "linear-gradient(135deg,#34D399,#00C2C8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Refund Policy</span>
+          Our <span style={{ background: "linear-gradient(135deg,#34D399,#38b1ed)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Refund Policy</span>
         </motion.h1>
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-[#94A3B8] text-base max-w-xl mx-auto leading-relaxed">
           We stand behind our service with a 30-day money-back guarantee on qualifying plans. If you're not completely satisfied, we'll make it right.
@@ -54,7 +54,7 @@ function Eligibility() {
     <section className="py-16 bg-[#050810]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl font-display font-extrabold text-white mb-2">Refund <span style={{ background: "linear-gradient(135deg,#34D399,#00C2C8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Eligibility</span></motion.h2>
+          <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl font-display font-extrabold text-white mb-2">Refund <span style={{ background: "linear-gradient(135deg,#34D399,#38b1ed)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Eligibility</span></motion.h2>
           <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-sm text-[#64748B]">Understanding what qualifies makes the process smooth and fast.</motion.p>
         </div>
         <div className="grid lg:grid-cols-2 gap-6">
@@ -96,7 +96,7 @@ function Eligibility() {
 
 // ── HOW TO REQUEST ────────────────────────────────────────────────────────────
 const steps = [
-  { n: "01", icon: Mail, title: "Submit a Request", desc: "Open a billing support ticket from your client area at ajhoster.com/clientarea, or email billing@ajhoster.com. Include your account username and order number.", color: "#00C2C8" },
+  { n: "01", icon: Mail, title: "Submit a Request", desc: "Open a billing support ticket from your client area at ajhoster.com/clientarea, or email billing@ajhoster.com. Include your account username and order number.", color: "#38b1ed" },
   { n: "02", icon: CheckCircle, title: "Verification", desc: "Our billing team will verify your account, confirm eligibility, and review your request. This typically takes 1–4 business hours.", color: "#34D399" },
   { n: "03", icon: Clock, title: "Processing", desc: "Approved refunds are processed within 3–5 business days. You'll receive a confirmation email once the refund has been issued.", color: "#60A5FA" },
 ];
@@ -108,7 +108,7 @@ function HowToRequest() {
         <div className="text-center mb-14">
           <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-bold uppercase tracking-widest mb-5">Simple Process</motion.div>
           <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }} className="text-3xl md:text-4xl font-display font-extrabold text-white">
-            How to Request <span style={{ background: "linear-gradient(135deg,#34D399,#00C2C8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>a Refund</span>
+            How to Request <span style={{ background: "linear-gradient(135deg,#34D399,#38b1ed)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>a Refund</span>
           </motion.h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6 relative">
@@ -129,7 +129,7 @@ function HowToRequest() {
         {/* Timeline callout */}
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="mt-14 grid sm:grid-cols-3 gap-4">
           {[
-            { label: "Request Review", time: "1–4 hours", color: "#00C2C8" },
+            { label: "Request Review", time: "1–4 hours", color: "#38b1ed" },
             { label: "Approval Decision", time: "Same business day", color: "#34D399" },
             { label: "Funds Returned", time: "3–5 business days", color: "#60A5FA" },
           ].map((item, i) => (
@@ -149,10 +149,10 @@ function SpecialCases() {
   return (
     <section className="py-16 bg-[#050810]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-2xl font-display font-extrabold text-white mb-8 text-center">Special <span style={{ background: "linear-gradient(135deg,#34D399,#00C2C8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Circumstances</span></motion.h2>
+        <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-2xl font-display font-extrabold text-white mb-8 text-center">Special <span style={{ background: "linear-gradient(135deg,#34D399,#38b1ed)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Circumstances</span></motion.h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {[
-            { title: "Downtime Credits", desc: "If we fail to meet our 99.9% monthly uptime SLA, you are entitled to a prorated service credit for the affected period. Credits are applied automatically or on request.", color: "#00C2C8" },
+            { title: "Downtime Credits", desc: "If we fail to meet our 99.9% monthly uptime SLA, you are entitled to a prorated service credit for the affected period. Credits are applied automatically or on request.", color: "#38b1ed" },
             { title: "Billing Disputes", desc: "For unauthorized charges or billing errors, we investigate and resolve within 48 hours. Confirmed errors are refunded in full regardless of the 30-day window.", color: "#34D399" },
             { title: "Annual Plan Cancellation", desc: "Cancellations of annual plans after 30 days receive prorated refunds for unused months, minus a 10% administration fee.", color: "#F59E0B" },
             { title: "Force Majeure", desc: "In cases of extended service disruptions due to events beyond our control (natural disasters, war, etc.), we assess credits on a case-by-case basis.", color: "#60A5FA" },
@@ -182,7 +182,7 @@ function FAQ() {
   return (
     <section className="py-16 bg-[#080E1B]">
       <div className="max-w-3xl mx-auto px-4">
-        <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-2xl font-display font-extrabold text-white mb-8 text-center">Refund <span style={{ background: "linear-gradient(135deg,#34D399,#00C2C8)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>FAQs</span></motion.h2>
+        <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-2xl font-display font-extrabold text-white mb-8 text-center">Refund <span style={{ background: "linear-gradient(135deg,#34D399,#38b1ed)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>FAQs</span></motion.h2>
         <div className="space-y-3">
           {faqs.map((f, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
@@ -200,7 +200,7 @@ function FAQ() {
         </div>
         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.3 }} className="mt-8 text-center">
           <p className="text-sm text-[#64748B] mb-4">Still have questions about our refund policy?</p>
-          <a href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-black" style={{ background: "linear-gradient(135deg,#34D399,#00C2C8)" }}>
+          <a href="/contact" className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-black" style={{ background: "linear-gradient(135deg,#34D399,#38b1ed)" }}>
             <Mail className="w-4 h-4" /> Contact Billing Support <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>

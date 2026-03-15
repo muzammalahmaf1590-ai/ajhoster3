@@ -35,7 +35,7 @@ export function CtaSection() {
                     href={c.ctaPrimaryLink}
                     className="px-7 py-3.5 rounded-xl bg-black text-white font-extrabold text-base hover:bg-gray-900 transition-all shadow-[0_10px_25px_rgba(0,0,0,0.25)] flex items-center justify-center gap-2 hover:-translate-y-0.5"
                   >
-                    {c.ctaPrimaryText} <ArrowRight className="w-4 h-4 text-[#00C2C8]" />
+                    {c.ctaPrimaryText} <ArrowRight className="w-4 h-4 text-[#38b1ed]" />
                   </a>
                   <Link
                     href={c.ctaSecondaryLink}
@@ -54,7 +54,7 @@ export function CtaSection() {
                 ].map(({ Icon, label }) => (
                   <div key={label} className="bg-white/20 backdrop-blur-md border border-white/30 rounded-xl p-3 flex items-center gap-3 shadow-md w-full max-w-sm hover:-translate-y-0.5 transition-transform">
                     <div className="w-9 h-9 rounded-full bg-black flex items-center justify-center shrink-0">
-                      <Icon className="w-4.5 h-4.5 text-[#00C2C8]" />
+                      <Icon className="w-4.5 h-4.5 text-[#38b1ed]" />
                     </div>
                     <div className="text-black font-extrabold text-sm">{label}</div>
                   </div>

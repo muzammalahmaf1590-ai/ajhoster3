@@ -10,12 +10,12 @@ function Hero() {
   return (
     <section className="pt-36 pb-16 bg-[#080E1B] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(0,194,200,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,200,1) 1px,transparent 1px)", backgroundSize: "50px 50px" }} />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#00C2C8 0%,transparent 70%)", filter: "blur(80px)" }} />
+        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(56,177,237,1) 1px,transparent 1px),linear-gradient(90deg,rgba(56,177,237,1) 1px,transparent 1px)", backgroundSize: "50px 50px" }} />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#38b1ed 0%,transparent 70%)", filter: "blur(80px)" }} />
       </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00C2C8] animate-pulse" /> Support Available 24/7
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#38b1ed] animate-pulse" /> Support Available 24/7
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-display font-black text-white mb-4">
           We're Here to <span className="text-gradient">Help You</span>
@@ -30,7 +30,7 @@ function Hero() {
 
 // ── CONTACT CHANNELS ──────────────────────────────────────────────────────────
 const channels = [
-  { icon: MessageCircle, title: "Live Chat", desc: "Instant answers from our support team. Average response: under 2 minutes.", action: "Start Chat", href: "https://ajhoster.com/clientarea", color: "#00C2C8", tag: "Fastest" },
+  { icon: MessageCircle, title: "Live Chat", desc: "Instant answers from our support team. Average response: under 2 minutes.", action: "Start Chat", href: "https://ajhoster.com/clientarea", color: "#38b1ed", tag: "Fastest" },
   { icon: Ticket, title: "Support Ticket", desc: "Submit a detailed ticket and get expert technical help within 1 hour.", action: "Open Ticket", href: "https://ajhoster.com/clientarea/submitticket.php", color: "#60A5FA", tag: null },
   { icon: Phone, title: "Phone Support", desc: "Talk to our team directly — available during business hours.", action: "+92 335 4515891", href: "tel:+923354515891", color: "#34D399", tag: null },
   { icon: Mail, title: "Email Support", desc: "Send us an email for non-urgent queries. We reply within 4 hours.", action: "technical@ajhoster.com", href: "mailto:technical@ajhoster.com", color: "#A78BFA", tag: null },
@@ -71,7 +71,7 @@ function ContactForm() {
     setSent(true);
   };
 
-  const inputClass = "w-full bg-[#0D1526] border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-[#475569] focus:outline-none focus:border-[#00C2C8]/60 transition-colors";
+  const inputClass = "w-full bg-[#0D1526] border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-[#475569] focus:outline-none focus:border-[#38b1ed]/60 transition-colors";
 
   return (
     <section className="py-20 bg-[#080E1B]">
@@ -79,7 +79,7 @@ function ContactForm() {
         <div className="grid lg:grid-cols-5 gap-12 items-start">
           {/* Left info */}
           <div className="lg:col-span-2">
-            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5">Send a Message</motion.div>
+            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5">Send a Message</motion.div>
             <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }} className="text-3xl font-display font-extrabold text-white mb-4">
               Tell Us How We <span className="text-gradient">Can Help</span>
             </motion.h2>
@@ -94,7 +94,7 @@ function ContactForm() {
                 { icon: Mail, label: "Email", val: "technical@ajhoster.com" },
               ].map((item, i) => (
                 <motion.div key={i} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }} className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#00C2C8]/10 border border-[#00C2C8]/15 flex items-center justify-center shrink-0"><item.icon className="w-4 h-4 text-[#00C2C8]" /></div>
+                  <div className="w-9 h-9 rounded-lg bg-[#38b1ed]/10 border border-[#38b1ed]/15 flex items-center justify-center shrink-0"><item.icon className="w-4 h-4 text-[#38b1ed]" /></div>
                   <div><div className="text-[10px] text-[#475569] uppercase tracking-wider font-bold">{item.label}</div><div className="text-sm text-[#94A3B8] font-medium">{item.val}</div></div>
                 </motion.div>
               ))}
@@ -130,7 +130,7 @@ function ContactForm() {
                     <div><label className="text-xs font-bold text-[#64748B] mb-1.5 block uppercase tracking-wider">Subject *</label><input required value={form.subject} onChange={e => setForm({...form, subject: e.target.value})} placeholder="How can we help?" className={inputClass} /></div>
                   </div>
                   <div><label className="text-xs font-bold text-[#64748B] mb-1.5 block uppercase tracking-wider">Message *</label><textarea required rows={5} value={form.message} onChange={e => setForm({...form, message: e.target.value})} placeholder="Describe your issue or question in detail..." className={inputClass + " resize-none"} /></div>
-                  <button type="submit" className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-[1.02] transition-all" style={{ background: "linear-gradient(135deg,#00C2C8,#00E0E6)" }}>
+                  <button type="submit" className="w-full flex items-center justify-center gap-2 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-[1.02] transition-all" style={{ background: "linear-gradient(135deg,#38b1ed,#62c8f7)" }}>
                     <Send className="w-4 h-4" /> Send Message
                   </button>
                   <p className="text-center text-[10px] text-[#475569]">We reply within 1–4 hours on weekdays, 4–8 hours on weekends.</p>
@@ -161,10 +161,10 @@ function FAQ() {
         <div className="space-y-3">
           {faqs.map((f, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-              className="rounded-xl border overflow-hidden cursor-pointer" style={{ borderColor: open === i ? "rgba(0,194,200,0.3)" : "rgba(255,255,255,0.07)", background: "rgba(13,21,38,0.6)" }}
+              className="rounded-xl border overflow-hidden cursor-pointer" style={{ borderColor: open === i ? "rgba(56,177,237,0.3)" : "rgba(255,255,255,0.07)", background: "rgba(13,21,38,0.6)" }}
               onClick={() => setOpen(open === i ? null : i)}>
               <div className="flex items-center justify-between p-4">
-                <span className="text-sm font-bold" style={{ color: open === i ? "#00C2C8" : "#E2E8F0" }}>{f.q}</span>
+                <span className="text-sm font-bold" style={{ color: open === i ? "#38b1ed" : "#E2E8F0" }}>{f.q}</span>
                 <motion.div animate={{ rotate: open === i ? 180 : 0 }}><ChevronDown className="w-4 h-4 text-[#475569]" /></motion.div>
               </div>
               <motion.div initial={false} animate={{ height: open === i ? "auto" : 0, opacity: open === i ? 1 : 0 }} className="overflow-hidden">

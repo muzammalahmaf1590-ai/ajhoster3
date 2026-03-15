@@ -28,12 +28,12 @@ function Hero() {
   return (
     <section className="min-h-[50vh] bg-[#080E1B] flex items-center relative overflow-hidden pt-28 pb-8">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(0,194,200,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,200,1) 1px,transparent 1px)", backgroundSize: "50px 50px" }} />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#00C2C8 0%,transparent 70%)", filter: "blur(80px)" }} />
+        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(56,177,237,1) 1px,transparent 1px),linear-gradient(90deg,rgba(56,177,237,1) 1px,transparent 1px)", backgroundSize: "50px 50px" }} />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#38b1ed 0%,transparent 70%)", filter: "blur(80px)" }} />
       </div>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-10 text-center relative z-10">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#00C2C8] animate-pulse" /> {h.badge}
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-6">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#38b1ed] animate-pulse" /> {h.badge}
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-display font-black text-white leading-tight mb-5 whitespace-pre-line">
           {h.title.split("\n").map((line, i) => (
@@ -86,11 +86,11 @@ function TLDPricing() {
               className="grid grid-cols-4 px-6 py-4 border-t border-white/5 hover:bg-[#0D1526]/60 transition-colors"
             >
               <div className="flex items-center gap-3">
-                <Globe className="w-4 h-4 text-[#00C2C8]" />
+                <Globe className="w-4 h-4 text-[#38b1ed]" />
                 <span className="text-white font-mono font-bold">{tld.ext}</span>
               </div>
               <div className="text-center">
-                <span className="text-[#00C2C8] font-bold">{formatPrice(parsePKR(tld.register))}</span>
+                <span className="text-[#38b1ed] font-bold">{formatPrice(parsePKR(tld.register))}</span>
                 <span className="text-[#475569] text-xs">/yr</span>
               </div>
               <div className="text-center">
@@ -136,10 +136,10 @@ function DomainFeatures() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.07 }}
-                className="bg-[#0D1526] border border-white/8 rounded-2xl p-6 hover:border-[#00C2C8]/30 transition-colors"
+                className="bg-[#0D1526] border border-white/8 rounded-2xl p-6 hover:border-[#38b1ed]/30 transition-colors"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#00C2C8]/10 flex items-center justify-center mb-4">
-                  <Icon className="w-5 h-5 text-[#00C2C8]" />
+                <div className="w-10 h-10 rounded-xl bg-[#38b1ed]/10 flex items-center justify-center mb-4">
+                  <Icon className="w-5 h-5 text-[#38b1ed]" />
                 </div>
                 <h3 className="text-white font-bold text-sm mb-2">{item.title}</h3>
                 <p className="text-[#64748B] text-xs leading-relaxed">{item.desc}</p>
@@ -176,8 +176,8 @@ function WhyChoose() {
                   transition={{ delay: i * 0.06 }}
                   className="flex items-start gap-3"
                 >
-                  <div className="w-5 h-5 rounded-full bg-[#00C2C8]/15 flex items-center justify-center shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-[#00C2C8]" strokeWidth={3} />
+                  <div className="w-5 h-5 rounded-full bg-[#38b1ed]/15 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 text-[#38b1ed]" strokeWidth={3} />
                   </div>
                   <span className="text-[#94A3B8] text-sm font-medium">{item}</span>
                 </motion.div>
@@ -187,7 +187,7 @@ function WhyChoose() {
 
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4">
             {[
-              { val: "100K+", label: "Domains Registered", color: "#00C2C8" },
+              { val: "100K+", label: "Domains Registered", color: "#38b1ed" },
               { val: "99.9%", label: "DNS Uptime SLA", color: "#34D399" },
               { val: "500+", label: "TLDs Available", color: "#A78BFA" },
               { val: "24/7", label: "Expert Support", color: "#F59E0B" },
@@ -238,13 +238,13 @@ function HowItWorks() {
               transition={{ delay: i * 0.1 }}
               className="relative bg-[#0D1526] border border-white/8 rounded-2xl p-6 text-center"
             >
-              <div className="w-12 h-12 rounded-2xl bg-[#00C2C8]/10 border border-[#00C2C8]/20 flex items-center justify-center text-xl font-display font-black text-[#00C2C8] mx-auto mb-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#38b1ed]/10 border border-[#38b1ed]/20 flex items-center justify-center text-xl font-display font-black text-[#38b1ed] mx-auto mb-4">
                 {step.num}
               </div>
               <h3 className="text-white font-bold text-sm mb-2">{step.title}</h3>
               <p className="text-[#64748B] text-xs leading-relaxed">{step.desc}</p>
               {i < 2 && (
-                <ChevronRight className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 text-[#00C2C8]/40 z-10" />
+                <ChevronRight className="hidden md:block absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 text-[#38b1ed]/40 z-10" />
               )}
             </motion.div>
           ))}
@@ -261,7 +261,7 @@ function DomainCTA() {
 
   return (
     <section className="py-20 bg-[#050810] relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(0,194,200,0.08) 0%, transparent 70%)" }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(56,177,237,0.08) 0%, transparent 70%)" }} />
       <div className="max-w-3xl mx-auto px-4 text-center relative z-10">
         <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-display font-black text-white mb-4">
           {c.title}
@@ -270,10 +270,10 @@ function DomainCTA() {
           {c.subtitle}
         </motion.p>
         <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href={c.primaryLink} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all" style={{ background: "linear-gradient(135deg,#00C2C8,#00E0E6)" }}>
+          <a href={c.primaryLink} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all" style={{ background: "linear-gradient(135deg,#38b1ed,#62c8f7)" }}>
             <Zap className="w-4 h-4" /> {c.primaryText}
           </a>
-          <a href={c.secondaryLink} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#00C2C8] border border-[#00C2C8]/30 hover:bg-[#00C2C8]/10 transition-all">
+          <a href={c.secondaryLink} className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#38b1ed] border border-[#38b1ed]/30 hover:bg-[#38b1ed]/10 transition-all">
             {c.secondaryText}
           </a>
         </motion.div>

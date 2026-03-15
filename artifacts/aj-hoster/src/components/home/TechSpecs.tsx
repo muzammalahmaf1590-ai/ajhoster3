@@ -4,17 +4,17 @@ import { Cpu, HardDrive, Zap, Shield, Globe, Server, Database, Lock, RefreshCw, 
 
 const stack = [
   { label: "Web Server",   value: "LiteSpeed Enterprise", icon: Zap,      color: "#F59E0B" },
-  { label: "OS",           value: "CloudLinux 8",          icon: Server,   color: "#00C2C8" },
+  { label: "OS",           value: "CloudLinux 8",          icon: Server,   color: "#38b1ed" },
   { label: "PHP",          value: "8.3 + OPcache",         icon: Cpu,      color: "#A78BFA" },
   { label: "Database",     value: "MySQL 8.0 / MariaDB",   icon: Database, color: "#34D399" },
   { label: "Storage",      value: "Pure NVMe SSD",         icon: HardDrive,color: "#60A5FA" },
   { label: "Firewall",     value: "Imunify360",            icon: Shield,   color: "#F87171" },
-  { label: "SSL",          value: "Auto-Renew Let's Encrypt", icon: Lock,  color: "#00C2C8" },
+  { label: "SSL",          value: "Auto-Renew Let's Encrypt", icon: Lock,  color: "#38b1ed" },
   { label: "CDN",          value: "Integrated + Cloudflare", icon: Globe,  color: "#F59E0B" },
 ];
 
 const metrics = [
-  { label: "NVMe Read Speed",     value: "7,000 MB/s",  pct: 97, color: "#00C2C8" },
+  { label: "NVMe Read Speed",     value: "7,000 MB/s",  pct: 97, color: "#38b1ed" },
   { label: "NVMe Write Speed",    value: "6,500 MB/s",  pct: 91, color: "#60A5FA" },
   { label: "IOPS Throughput",     value: "1,000,000+",  pct: 100, color: "#A78BFA" },
   { label: "Network Bandwidth",   value: "1 Gbps Port", pct: 85, color: "#34D399" },
@@ -57,14 +57,14 @@ export function TechSpecs() {
     <section className="py-20 bg-[#080E1B] relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,194,200,0.2), transparent)" }} />
-        <div className="absolute bottom-0 left-0 w-full h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,194,200,0.1), transparent)" }} />
+        <div className="absolute top-0 left-0 w-full h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(56,177,237,0.2), transparent)" }} />
+        <div className="absolute bottom-0 left-0 w-full h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(56,177,237,0.1), transparent)" }} />
         {/* Faint grid */}
         <div className="absolute inset-0 opacity-[0.018]" style={{
-          backgroundImage: "linear-gradient(rgba(0,194,200,1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,194,200,1) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(rgba(56,177,237,1) 1px, transparent 1px), linear-gradient(90deg, rgba(56,177,237,1) 1px, transparent 1px)",
           backgroundSize: "40px 40px",
         }} />
-        <div className="absolute top-0 right-1/4 w-64 h-64 rounded-full opacity-[0.07]" style={{ background: "radial-gradient(circle, #00C2C8, transparent 70%)", filter: "blur(60px)" }} />
+        <div className="absolute top-0 right-1/4 w-64 h-64 rounded-full opacity-[0.07]" style={{ background: "radial-gradient(circle, #38b1ed, transparent 70%)", filter: "blur(60px)" }} />
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -75,7 +75,7 @@ export function TechSpecs() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5"
           >
             <Activity className="w-3 h-3" />
             Infrastructure
@@ -155,7 +155,7 @@ export function TechSpecs() {
             {/* Bottom bar */}
             <div className="px-4 py-3 border-t border-white/6 flex items-center justify-between" style={{ background: "rgba(13,21,38,0.5)" }}>
               <span className="text-[11px] text-[#334E68] font-mono">$ uptime — all systems operational</span>
-              <span className="text-[11px] text-[#00C2C8] font-mono font-bold">99.98%</span>
+              <span className="text-[11px] text-[#38b1ed] font-mono font-bold">99.98%</span>
             </div>
           </motion.div>
 
@@ -170,8 +170,8 @@ export function TechSpecs() {
             {/* Metric bars card */}
             <div className="rounded-2xl border border-white/7 p-6" style={{ background: "rgba(13,21,38,0.6)" }}>
               <div className="flex items-center gap-2 mb-6">
-                <div className="w-7 h-7 rounded-lg bg-[#00C2C8]/10 border border-[#00C2C8]/20 flex items-center justify-center">
-                  <Activity className="w-3.5 h-3.5 text-[#00C2C8]" />
+                <div className="w-7 h-7 rounded-lg bg-[#38b1ed]/10 border border-[#38b1ed]/20 flex items-center justify-center">
+                  <Activity className="w-3.5 h-3.5 text-[#38b1ed]" />
                 </div>
                 <span className="text-sm font-bold text-white">Performance Benchmarks</span>
               </div>
@@ -203,7 +203,7 @@ export function TechSpecs() {
             {/* Data center stat row */}
             <div className="rounded-2xl border border-white/7 px-5 py-4 flex items-center justify-between gap-4" style={{ background: "rgba(13,21,38,0.6)" }}>
               {[
-                { icon: Globe, val: "6",       label: "Regions",      color: "#00C2C8" },
+                { icon: Globe, val: "6",       label: "Regions",      color: "#38b1ed" },
                 { icon: Server, val: "200+",   label: "PoPs",         color: "#60A5FA" },
                 { icon: Activity, val: "< 50ms", label: "Avg TTFB",  color: "#34D399" },
                 { icon: RefreshCw, val: "Daily", label: "Backups",   color: "#F59E0B" },

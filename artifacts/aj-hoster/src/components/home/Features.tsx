@@ -129,29 +129,29 @@ const features = [
     stat: "30",
     statSuffix: " Days",
     statLabel: "Backup History",
-    color: "#00C2C8",
-    bg: "rgba(0,194,200,0.08)",
-    border: "rgba(0,194,200,0.25)",
-    glow: "rgba(0,194,200,0.2)",
+    color: "#38b1ed",
+    bg: "rgba(56,177,237,0.08)",
+    border: "rgba(56,177,237,0.25)",
+    glow: "rgba(56,177,237,0.2)",
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-full h-full">
         <motion.path d="M36 24a12 12 0 10-12 12"
-          stroke="#00C2C8" strokeWidth="2.5" strokeLinecap="round"
+          stroke="#38b1ed" strokeWidth="2.5" strokeLinecap="round"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
           transition={{ duration: 1, ease: "easeInOut" }}
         />
         <motion.path d="M30 36l6 6 6-6"
-          stroke="#00C2C8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+          stroke="#38b1ed" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
           transition={{ duration: 0.5, delay: 1 }}
         />
         <motion.path d="M36 42V30"
-          stroke="#00C2C8" strokeWidth="2.5" strokeLinecap="round"
+          stroke="#38b1ed" strokeWidth="2.5" strokeLinecap="round"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
           transition={{ duration: 0.4, delay: 1.5 }}
         />
         <motion.path d="M16 10c-4.4 0-8 3.1-8 7 0 .3 0 .7.1 1A7 7 0 1014 28h6"
-          stroke="#00C2C8" strokeWidth="2" strokeLinecap="round"
+          stroke="#38b1ed" strokeWidth="2" strokeLinecap="round"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
           transition={{ duration: 1.2, delay: 0.3 }}
         />
@@ -342,11 +342,11 @@ export function Features() {
           className="absolute inset-0 opacity-[0.025]"
           style={{
             backgroundImage:
-              "linear-gradient(rgba(0,194,200,1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,194,200,1) 1px, transparent 1px)",
+              "linear-gradient(rgba(56,177,237,1) 1px, transparent 1px), linear-gradient(90deg, rgba(56,177,237,1) 1px, transparent 1px)",
             backgroundSize: "50px 50px",
           }}
         />
-        <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-[#00C2C8]/6 rounded-full blur-[100px]" />
+        <div className="absolute top-1/3 left-1/4 w-96 h-96 bg-[#38b1ed]/6 rounded-full blur-[100px]" />
         <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-purple-500/5 rounded-full blur-[100px]" />
       </div>
 
@@ -357,9 +357,9 @@ export function Features() {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00C2C8] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38b1ed] animate-pulse" />
             Core Platform Features
           </motion.div>
 
@@ -384,7 +384,7 @@ export function Features() {
                 <path
                   d="M2 6 Q50 2 100 6 Q150 10 198 6"
                   fill="none"
-                  stroke="#00C2C8"
+                  stroke="#38b1ed"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />

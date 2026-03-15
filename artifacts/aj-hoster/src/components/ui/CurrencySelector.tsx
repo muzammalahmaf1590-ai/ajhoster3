@@ -53,7 +53,7 @@ export function CurrencySelector() {
                 style={c.code === currency.code ? { background: "rgba(255,255,255,0.06)" } : {}}
               >
                 <span className="text-base">{c.flag}</span>
-                <span className="font-bold" style={{ color: c.code === currency.code ? "#00C2C8" : "#E2E8F0" }}>
+                <span className="font-bold" style={{ color: c.code === currency.code ? "#38b1ed" : "#E2E8F0" }}>
                   {c.code}
                 </span>
                 <span className="text-xs text-[#475569] ml-auto">{c.symbol}</span>

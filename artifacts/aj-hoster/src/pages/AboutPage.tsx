@@ -10,11 +10,11 @@ function Hero() {
   return (
     <section className="pt-36 pb-20 bg-[#080E1B] relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(0,194,200,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,200,1) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[350px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#00C2C8 0%,transparent 70%)", filter: "blur(80px)" }} />
+        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(56,177,237,1) 1px,transparent 1px),linear-gradient(90deg,rgba(56,177,237,1) 1px,transparent 1px)", backgroundSize: "60px 60px" }} />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[350px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#38b1ed 0%,transparent 70%)", filter: "blur(80px)" }} />
       </div>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-6">
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-6">
           <Heart className="w-3 h-3" /> Proudly Serving Pakistan's Web
         </motion.div>
         <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-display font-black text-white mb-5 leading-tight">
@@ -62,7 +62,7 @@ function Stats() {
 
 // ── OUR STORY ─────────────────────────────────────────────────────────────────
 const timeline = [
-  { year: "2015", title: "Humble Beginnings", desc: "Ajhoster was founded in Karachi with a single server and a mission: make enterprise hosting accessible to Pakistani businesses.", color: "#00C2C8" },
+  { year: "2015", title: "Humble Beginnings", desc: "Ajhoster was founded in Karachi with a single server and a mission: make enterprise hosting accessible to Pakistani businesses.", color: "#38b1ed" },
   { year: "2017", title: "LiteSpeed Upgrade", desc: "We transitioned our entire fleet to LiteSpeed Enterprise — giving customers up to 5× faster speeds than Apache-based competitors.", color: "#60A5FA" },
   { year: "2019", title: "NVMe Revolution", desc: "All servers upgraded to pure NVMe SSD storage — 7,000 MB/s read speeds that completely eliminated disk I/O bottlenecks.", color: "#A78BFA" },
   { year: "2021", title: "100,000 Customers", desc: "We celebrated our 100,000th hosted website milestone. Our support team expanded to 24/7 coverage.", color: "#34D399" },
@@ -75,13 +75,13 @@ function Story() {
     <section className="py-20 bg-[#080E1B]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
-          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5">Our Journey</motion.div>
+          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5">Our Journey</motion.div>
           <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }} className="text-3xl md:text-4xl font-display font-extrabold text-white">
             From One Server to <span className="text-gradient">Half a Million Sites</span>
           </motion.h2>
         </div>
         <div className="relative">
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#00C2C8]/30 via-[#60A5FA]/20 to-transparent" />
+          <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#38b1ed]/30 via-[#60A5FA]/20 to-transparent" />
           <div className="space-y-8">
             {timeline.map((item, i) => (
               <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }} className="flex gap-5 pl-2">
@@ -118,7 +118,7 @@ function Values() {
     <section className="py-20 bg-[#050810]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5">Our Values</motion.div>
+          <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5">Our Values</motion.div>
           <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }} className="text-3xl md:text-4xl font-display font-extrabold text-white">
             What We <span className="text-gradient">Stand For</span>
           </motion.h2>
@@ -147,7 +147,7 @@ function WhyUs() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
-            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5">Why Ajhoster</motion.div>
+            <motion.div initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5">Why Ajhoster</motion.div>
             <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.08 }} className="text-3xl md:text-4xl font-display font-extrabold text-white mb-5">
               Built Different. <span className="text-gradient">Proven Results.</span>
             </motion.h2>
@@ -159,7 +159,7 @@ function WhyUs() {
                 { t: "Transparent pricing", d: "No bait-and-switch renewal rates. No surprise fees. What you see is what you pay at renewal." },
               ].map((item, i) => (
                 <motion.div key={i} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }} className="flex gap-3">
-                  <CheckCircle className="w-5 h-5 text-[#00C2C8] shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-[#38b1ed] shrink-0 mt-0.5" />
                   <div><div className="text-sm font-bold text-white">{item.t}</div><div className="text-xs text-[#64748B]">{item.d}</div></div>
                 </motion.div>
               ))}
@@ -167,7 +167,7 @@ function WhyUs() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             {[
-              { icon: Server, v: "LiteSpeed", l: "Web Server", color: "#00C2C8" },
+              { icon: Server, v: "LiteSpeed", l: "Web Server", color: "#38b1ed" },
               { icon: Award, v: "99.98%", l: "Avg Uptime", color: "#34D399" },
               { icon: Clock, v: "<2 min", l: "Chat Response", color: "#60A5FA" },
               { icon: Users, v: "500K+", l: "Sites Hosted", color: "#A78BFA" },
@@ -192,17 +192,17 @@ function WhyUs() {
 function CTA() {
   return (
     <section className="py-20 bg-[#050810] relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(0,194,200,0.07) 0%, transparent 70%)" }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(56,177,237,0.07) 0%, transparent 70%)" }} />
       <div className="max-w-3xl mx-auto px-4 text-center relative z-10">
         <motion.h2 initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-3xl md:text-5xl font-display font-black text-white mb-4">
           Join <span className="text-gradient">500,000+</span> Websites
         </motion.h2>
         <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-[#64748B] mb-8">Experience the Ajhoster difference — LiteSpeed speed, enterprise security, human support.</motion.p>
         <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all" style={{ background: "linear-gradient(135deg,#00C2C8,#00E0E6)" }}>
+          <a href="https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all" style={{ background: "linear-gradient(135deg,#38b1ed,#62c8f7)" }}>
             <Zap className="w-4 h-4" /> Get Started Today
           </a>
-          <a href="/contact" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#00C2C8] border border-[#00C2C8]/30 hover:bg-[#00C2C8]/10 transition-all">
+          <a href="/contact" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#38b1ed] border border-[#38b1ed]/30 hover:bg-[#38b1ed]/10 transition-all">
             Contact Us <ArrowRight className="w-4 h-4" />
           </a>
         </motion.div>

@@ -22,7 +22,7 @@ export function TechStack() {
   return (
     <section className="py-14 bg-[#0D1526] overflow-hidden relative border-y border-white/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-        <p className="text-center text-xs font-bold text-[#00C2C8] uppercase tracking-widest mb-2">
+        <p className="text-center text-xs font-bold text-[#38b1ed] uppercase tracking-widest mb-2">
           Our Infrastructure
         </p>
         <h2 className="text-center text-2xl md:text-3xl font-display font-bold text-white">
@@ -60,7 +60,7 @@ export function TechStack() {
           {[...techRow1, ...techRow1, ...techRow1, ...techRow1].map((tech, i) => (
             <div 
               key={`row1-${i}`}
-              className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#080E1B] border border-[#00C2C8]/15 hover:border-[#00C2C8]/40 transition-all duration-300 min-w-[160px] justify-center"
+              className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#080E1B] border border-[#38b1ed]/15 hover:border-[#38b1ed]/40 transition-all duration-300 min-w-[160px] justify-center"
             >
               <span className="text-xl drop-shadow-sm">{tech.icon}</span>
               <span className="text-sm font-bold text-white/90">{tech.name}</span>
@@ -72,7 +72,7 @@ export function TechStack() {
           {[...techRow2, ...techRow2, ...techRow2, ...techRow2].map((tech, i) => (
             <div 
               key={`row2-${i}`}
-              className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#080E1B] border border-[#00C2C8]/15 hover:border-[#00C2C8]/40 transition-all duration-300 min-w-[160px] justify-center"
+              className="flex items-center gap-2.5 px-4 py-2 rounded-xl bg-[#080E1B] border border-[#38b1ed]/15 hover:border-[#38b1ed]/40 transition-all duration-300 min-w-[160px] justify-center"
             >
               <span className="text-xl drop-shadow-sm">{tech.icon}</span>
               <span className="text-sm font-bold text-white/90">{tech.name}</span>

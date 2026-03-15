@@ -37,23 +37,23 @@ export function TopBar() {
 
   const sharedStyle = {
     background: "linear-gradient(90deg,#030712 0%,#070D1A 50%,#030712 100%)",
-    borderBottom: "1px solid rgba(0,194,200,0.12)",
+    borderBottom: "1px solid rgba(56,177,237,0.12)",
   };
 
   const shimmer = (
     <div
       className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-      style={{ background: "linear-gradient(90deg,transparent 0%,rgba(0,194,200,0.3) 30%,rgba(0,194,200,0.5) 50%,rgba(0,194,200,0.3) 70%,transparent 100%)" }}
+      style={{ background: "linear-gradient(90deg,transparent 0%,rgba(56,177,237,0.3) 30%,rgba(56,177,237,0.5) 50%,rgba(56,177,237,0.3) 70%,transparent 100%)" }}
     />
   );
 
   const offerBadge = (
     <div
       className="flex items-center gap-1 px-2 py-0.5 rounded-full shrink-0"
-      style={{ background: "linear-gradient(135deg,rgba(0,194,200,0.2),rgba(0,224,230,0.1))", border: "1px solid rgba(0,194,200,0.25)" }}
+      style={{ background: "linear-gradient(135deg,rgba(56,177,237,0.2),rgba(0,224,230,0.1))", border: "1px solid rgba(56,177,237,0.25)" }}
     >
-      <Zap className="w-2.5 h-2.5 text-[#00C2C8]" strokeWidth={2.5} />
-      <span className="text-[9px] font-black text-[#00C2C8] uppercase tracking-[0.12em]">Offer</span>
+      <Zap className="w-2.5 h-2.5 text-[#38b1ed]" strokeWidth={2.5} />
+      <span className="text-[9px] font-black text-[#38b1ed] uppercase tracking-[0.12em]">Offer</span>
     </div>
   );
 
@@ -109,9 +109,9 @@ export function TopBar() {
                     height: `${h}px`,
                     background:
                       i === beat % barHeights.length
-                        ? "#00C2C8"
+                        ? "#38b1ed"
                         : i < beat % barHeights.length
-                        ? "rgba(0,194,200,0.45)"
+                        ? "rgba(56,177,237,0.45)"
                         : "rgba(255,255,255,0.08)",
                   }}
                 />
@@ -143,18 +143,18 @@ export function TopBar() {
           <div className="flex items-center gap-1 shrink-0">
             <a
               href={`tel:${phone.replace(/\s/g, "")}`}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] text-[#64748B] font-mono transition-all duration-200 hover:text-[#00C2C8]"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] text-[#64748B] font-mono transition-all duration-200 hover:text-[#38b1ed]"
               style={{ border: "1px solid transparent" }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,194,200,0.2)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(0,194,200,0.06)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(56,177,237,0.2)";
+                (e.currentTarget as HTMLElement).style.background = "rgba(56,177,237,0.06)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = "transparent";
                 (e.currentTarget as HTMLElement).style.background = "transparent";
               }}
             >
-              <Phone className="w-3 h-3 text-[#00C2C8] shrink-0" />
+              <Phone className="w-3 h-3 text-[#38b1ed] shrink-0" />
               {phone}
             </a>
 
@@ -162,18 +162,18 @@ export function TopBar() {
 
             <a
               href={`mailto:${email}`}
-              className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] text-[#64748B] transition-all duration-200 hover:text-[#00C2C8]"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] text-[#64748B] transition-all duration-200 hover:text-[#38b1ed]"
               style={{ border: "1px solid transparent" }}
               onMouseEnter={(e) => {
-                (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,194,200,0.2)";
-                (e.currentTarget as HTMLElement).style.background = "rgba(0,194,200,0.06)";
+                (e.currentTarget as HTMLElement).style.borderColor = "rgba(56,177,237,0.2)";
+                (e.currentTarget as HTMLElement).style.background = "rgba(56,177,237,0.06)";
               }}
               onMouseLeave={(e) => {
                 (e.currentTarget as HTMLElement).style.borderColor = "transparent";
                 (e.currentTarget as HTMLElement).style.background = "transparent";
               }}
             >
-              <Mail className="w-3 h-3 text-[#00C2C8] shrink-0" />
+              <Mail className="w-3 h-3 text-[#38b1ed] shrink-0" />
               {email}
             </a>
           </div>

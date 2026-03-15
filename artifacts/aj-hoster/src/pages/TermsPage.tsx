@@ -7,7 +7,7 @@ import { FileText, CreditCard, Shield, AlertTriangle, Ban, Globe, Lock, ChevronR
 
 const terms = [
   {
-    id: "acceptance", icon: FileText, color: "#00C2C8", title: "1. Acceptance of Terms",
+    id: "acceptance", icon: FileText, color: "#38b1ed", title: "1. Acceptance of Terms",
     items: [
       { h: "Agreement", p: "By creating an account, placing an order, or using any Ajhoster service, you agree to be bound by these Terms of Service ('Terms'). If you do not agree, do not use our services." },
       { h: "Eligibility", p: "You must be at least 18 years of age to use our services. By using our services, you represent that you meet this requirement. Business entities must be legally registered." },
@@ -133,7 +133,7 @@ export default function TermsPage() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid sm:grid-cols-3 gap-4">
               {[
-                { icon: Shield, title: "Fair & Transparent", desc: "No hidden clauses. We write plain language so you understand what you're agreeing to.", color: "#00C2C8" },
+                { icon: Shield, title: "Fair & Transparent", desc: "No hidden clauses. We write plain language so you understand what you're agreeing to.", color: "#38b1ed" },
                 { icon: AlertTriangle, title: "Acceptable Use", desc: "Keep it legal, ethical, and spam-free. We take abuse reports seriously and act quickly.", color: "#F59E0B" },
                 { icon: CreditCard, title: "30-Day Guarantee", desc: "Not happy? See our Refund Policy for a 30-day money-back guarantee on qualifying plans.", color: "#34D399" },
               ].map((item, i) => (
@@ -169,7 +169,7 @@ export default function TermsPage() {
                     ))}
                   </nav>
                   <div className="mt-4 pt-4 border-t border-white/6">
-                    <a href="/contact" className="flex items-center gap-2 text-xs text-[#00C2C8] font-semibold hover:underline">
+                    <a href="/contact" className="flex items-center gap-2 text-xs text-[#38b1ed] font-semibold hover:underline">
                       <Mail className="w-3.5 h-3.5" /> Questions? Contact Us
                     </a>
                   </div>

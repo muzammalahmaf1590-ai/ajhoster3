@@ -41,8 +41,8 @@ function PlanCard({ plan, index, isAnnual }: { plan: HostingPlan; index: number;
         plan.highlight
           ? {
               background: "linear-gradient(160deg, #0D2035 0%, #091829 100%)",
-              border: "1px solid rgba(0,194,200,0.4)",
-              boxShadow: "0 0 0 1px rgba(0,194,200,0.1), 0 24px 60px rgba(0,194,200,0.12), 0 8px 24px rgba(0,0,0,0.5)",
+              border: "1px solid rgba(56,177,237,0.4)",
+              boxShadow: "0 0 0 1px rgba(56,177,237,0.1), 0 24px 60px rgba(56,177,237,0.12), 0 8px 24px rgba(0,0,0,0.5)",
               transform: "scale(1.04)",
               zIndex: 10,
             }
@@ -57,15 +57,15 @@ function PlanCard({ plan, index, isAnnual }: { plan: HostingPlan; index: number;
         className="h-1 w-full"
         style={{
           background: plan.highlight
-            ? "linear-gradient(90deg, #00C2C8, #00E0E6)"
+            ? "linear-gradient(90deg, #38b1ed, #62c8f7)"
             : "rgba(255,255,255,0.06)",
         }}
       />
 
       {plan.highlight && (
         <div className="absolute top-4 right-4">
-          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#00C2C8]/15 text-[#00C2C8] border border-[#00C2C8]/30">
-            <Star className="w-2.5 h-2.5 fill-[#00C2C8]" />
+          <div className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-[#38b1ed]/15 text-[#38b1ed] border border-[#38b1ed]/30">
+            <Star className="w-2.5 h-2.5 fill-[#38b1ed]" />
             Most Popular
           </div>
         </div>
@@ -81,7 +81,7 @@ function PlanCard({ plan, index, isAnnual }: { plan: HostingPlan; index: number;
           {pkrPrice !== null ? (
             <>
               <div className="flex items-end gap-0.5 leading-none">
-                <span className="text-lg font-bold text-[#00C2C8] leading-none mb-2">{currency.symbol}</span>
+                <span className="text-lg font-bold text-[#38b1ed] leading-none mb-2">{currency.symbol}</span>
                 <span className="text-5xl font-display font-black text-white tracking-tighter leading-none">
                   <AnimatedPrice pkrAmount={pkrPrice} />
                 </span>
@@ -112,14 +112,14 @@ function PlanCard({ plan, index, isAnnual }: { plan: HostingPlan; index: number;
           style={
             plan.highlight
               ? {
-                  background: "linear-gradient(135deg, #00C2C8 0%, #00E0E6 100%)",
+                  background: "linear-gradient(135deg, #38b1ed 0%, #62c8f7 100%)",
                   color: "#000",
-                  boxShadow: "0 4px 20px rgba(0,194,200,0.35)",
+                  boxShadow: "0 4px 20px rgba(56,177,237,0.35)",
                 }
               : {
                   background: "transparent",
-                  color: "#00C2C8",
-                  border: "1px solid rgba(0,194,200,0.3)",
+                  color: "#38b1ed",
+                  border: "1px solid rgba(56,177,237,0.3)",
                 }
           }
         >
@@ -142,7 +142,7 @@ function PlanCard({ plan, index, isAnnual }: { plan: HostingPlan; index: number;
             >
               <Check
                 className="w-3.5 h-3.5 mt-0.5 shrink-0"
-                style={{ color: plan.highlight ? "#00C2C8" : "#334E68" }}
+                style={{ color: plan.highlight ? "#38b1ed" : "#334E68" }}
                 strokeWidth={2.5}
               />
               <span className="text-sm leading-snug" style={{ color: plan.highlight ? "#CBD5E1" : "#64748B" }}>
@@ -164,8 +164,8 @@ export function HostingPlans() {
   return (
     <section className="py-20 bg-[#080E1B] relative overflow-hidden" id="hosting-plans">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,194,200,0.25), transparent)" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full opacity-[0.07]" style={{ background: "radial-gradient(ellipse, #00C2C8 0%, transparent 70%)", filter: "blur(80px)" }} />
+        <div className="absolute top-0 left-0 w-full h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(56,177,237,0.25), transparent)" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] rounded-full opacity-[0.07]" style={{ background: "radial-gradient(ellipse, #38b1ed 0%, transparent 70%)", filter: "blur(80px)" }} />
       </div>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -175,9 +175,9 @@ export function HostingPlans() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00C2C8] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#38b1ed] animate-pulse" />
             Transparent Pricing
           </motion.div>
 
@@ -210,13 +210,13 @@ export function HostingPlans() {
           >
             <button
               onClick={() => setIsAnnual(false)}
-              className={`text-sm font-bold transition-colors px-3 py-1 rounded-full ${!isAnnual ? "bg-[#00C2C8]/15 text-white" : "text-[#475569]"}`}
+              className={`text-sm font-bold transition-colors px-3 py-1 rounded-full ${!isAnnual ? "bg-[#38b1ed]/15 text-white" : "text-[#475569]"}`}
             >
               Monthly
             </button>
             <button
               onClick={() => setIsAnnual(true)}
-              className={`text-sm font-bold transition-colors px-3 py-1 rounded-full flex items-center gap-1.5 ${isAnnual ? "bg-[#00C2C8]/15 text-white" : "text-[#475569]"}`}
+              className={`text-sm font-bold transition-colors px-3 py-1 rounded-full flex items-center gap-1.5 ${isAnnual ? "bg-[#38b1ed]/15 text-white" : "text-[#475569]"}`}
             >
               Annual
               <span className="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded border border-emerald-500/25">

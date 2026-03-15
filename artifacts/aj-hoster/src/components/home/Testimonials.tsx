@@ -17,22 +17,22 @@ export function Testimonials() {
           className="bg-white rounded-2xl shadow-sm flex flex-wrap justify-around items-center p-4 mb-10 border border-gray-100"
         >
           <div className="text-center px-4 py-2">
-            <div className="text-2xl font-display font-bold text-[#00C2C8] mb-0.5">{t.statRating}</div>
+            <div className="text-2xl font-display font-bold text-[#38b1ed] mb-0.5">{t.statRating}</div>
             <div className="text-[#111827] font-bold text-xs">Rating</div>
           </div>
           <div className="w-px h-8 bg-gray-200 hidden sm:block" />
           <div className="text-center px-4 py-2">
-            <div className="text-2xl font-display font-bold text-[#00C2C8] mb-0.5">{t.statCustomers}</div>
+            <div className="text-2xl font-display font-bold text-[#38b1ed] mb-0.5">{t.statCustomers}</div>
             <div className="text-[#111827] font-bold text-xs">Customers</div>
           </div>
           <div className="w-px h-8 bg-gray-200 hidden md:block" />
           <div className="text-center px-4 py-2">
-            <div className="text-2xl font-display font-bold text-[#00C2C8] mb-0.5">Verified</div>
+            <div className="text-2xl font-display font-bold text-[#38b1ed] mb-0.5">Verified</div>
             <div className="text-[#111827] font-bold text-xs">All Reviews</div>
           </div>
           <div className="w-px h-8 bg-gray-200 hidden sm:block" />
           <div className="text-center px-4 py-2">
-            <div className="text-2xl font-display font-bold text-[#00C2C8] mb-0.5">{t.statRenewal}</div>
+            <div className="text-2xl font-display font-bold text-[#38b1ed] mb-0.5">{t.statRenewal}</div>
             <div className="text-[#111827] font-bold text-xs">Renewal Rate</div>
           </div>
         </motion.div>
@@ -45,7 +45,7 @@ export function Testimonials() {
             className="text-2xl md:text-4xl font-display font-bold text-[#111827] mb-3"
           >
             {t.sectionTitle.split(" ").slice(0, -2).join(" ")}{" "}
-            <span className="text-[#00C2C8]">{t.sectionTitle.split(" ").slice(-2).join(" ")}</span>
+            <span className="text-[#38b1ed]">{t.sectionTitle.split(" ").slice(-2).join(" ")}</span>
           </motion.h2>
           <p className="text-sm text-[#6B7280] font-medium">{t.sectionSubtitle}</p>
         </div>
@@ -60,7 +60,7 @@ export function Testimonials() {
               transition={{ delay: idx * 0.1 }}
               className="bg-white rounded-2xl p-6 relative overflow-hidden group transition-all duration-300 shadow-sm hover:shadow-md border border-gray-100 flex flex-col h-full"
             >
-              <div className="absolute top-3 right-5 text-[100px] font-serif leading-none text-[#00C2C8]/8 select-none pointer-events-none">❝</div>
+              <div className="absolute top-3 right-5 text-[100px] font-serif leading-none text-[#38b1ed]/8 select-none pointer-events-none">❝</div>
 
               <div className="relative z-10 flex-1 flex flex-col">
                 <p className="text-[#4B5563] leading-relaxed font-medium mb-5 text-sm flex-1">
@@ -81,7 +81,7 @@ export function Testimonials() {
                     <div className="font-bold text-[#111827] text-sm">{test.name}</div>
                     <div className="text-xs text-[#6B7280] font-medium">{test.role}</div>
                   </div>
-                  <div className="text-[#00C2C8] text-xs font-bold">✓ Verified</div>
+                  <div className="text-[#38b1ed] text-xs font-bold">✓ Verified</div>
                 </div>
               </div>
             </motion.div>

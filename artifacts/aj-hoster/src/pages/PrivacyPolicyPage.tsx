@@ -7,7 +7,7 @@ import { Shield, Database, Eye, Globe, Lock, Bell, UserCheck, Mail, ChevronRight
 
 const sections = [
   {
-    id: "collect", icon: Database, color: "#00C2C8", title: "Information We Collect",
+    id: "collect", icon: Database, color: "#38b1ed", title: "Information We Collect",
     content: [
       { h: "Account Information", p: "When you register for an account, we collect your name, email address, phone number, and billing address. This information is required to provide our services and process your orders." },
       { h: "Payment Information", p: "We collect payment card details or bank account information to process transactions. All payment data is encrypted using TLS and processed through PCI-DSS compliant payment processors. We do not store full card numbers on our servers." },
@@ -67,7 +67,7 @@ const sections = [
     ]
   },
   {
-    id: "contact", icon: Mail, color: "#00C2C8", title: "Contact & Updates",
+    id: "contact", icon: Mail, color: "#38b1ed", title: "Contact & Updates",
     content: [
       { h: "Privacy Inquiries", p: "For any privacy-related questions, requests to exercise your rights, or concerns about our data practices, please contact: privacy@ajhoster.com or submit a support ticket through your client area." },
       { h: "Policy Updates", p: "We may update this Privacy Policy from time to time. We will notify you of significant changes by email and by posting a notice on our website at least 30 days before the changes take effect." },
@@ -106,9 +106,9 @@ export default function PrivacyPolicyPage() {
       <main className="flex-1">
         {/* Hero */}
         <section className="pt-36 pb-14 bg-[#080E1B] relative overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[250px] opacity-8 rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse,#00C2C8 0%,transparent 70%)", filter: "blur(80px)" }} />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[250px] opacity-8 rounded-full pointer-events-none" style={{ background: "radial-gradient(ellipse,#38b1ed 0%,transparent 70%)", filter: "blur(80px)" }} />
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-6">
+            <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-6">
               <Shield className="w-3 h-3" /> Last Updated: March 2025
             </motion.div>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="text-4xl md:text-5xl font-display font-black text-white mb-4">

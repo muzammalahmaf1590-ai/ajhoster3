@@ -9,7 +9,7 @@ import { useCurrency } from "@/contexts/CurrencyContext";
 
 const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } };
 const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
-const C = "#00C2C8"; const C2 = "#00E0E6";
+const C = "#38b1ed"; const C2 = "#62c8f7";
 
 function Hero() {
   const { content } = useContent();

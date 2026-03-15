@@ -50,7 +50,7 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold">
             <Link href="/"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#00C2C8] transition-colors">
+              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
               Home
             </Link>
 
@@ -60,7 +60,7 @@ export function Navbar() {
               onMouseEnter={() => setActiveDropdown("hosting")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#00C2C8] transition-colors">
+              <button className="flex items-center gap-1 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
                 Hosting <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
               </button>
               <AnimatePresence>
@@ -79,11 +79,11 @@ export function Navbar() {
                           href={link.href}
                           className="flex items-start gap-4 p-3 rounded-xl hover:bg-gray-50 transition-colors group/link"
                         >
-                          <div className="w-10 h-10 rounded-lg bg-[#00C2C8]/10 flex items-center justify-center text-[#00C2C8] group-hover/link:bg-[#00C2C8] group-hover/link:text-white transition-colors shrink-0">
+                          <div className="w-10 h-10 rounded-lg bg-[#38b1ed]/10 flex items-center justify-center text-[#38b1ed] group-hover/link:bg-[#38b1ed] group-hover/link:text-white transition-colors shrink-0">
                             <link.icon className="w-5 h-5" />
                           </div>
                           <div>
-                            <div className="text-gray-900 font-bold mb-0.5 group-hover/link:text-[#00C2C8] transition-colors text-sm">{link.name}</div>
+                            <div className="text-gray-900 font-bold mb-0.5 group-hover/link:text-[#38b1ed] transition-colors text-sm">{link.name}</div>
                             <div className="text-xs text-gray-500">{link.desc}</div>
                           </div>
                         </Link>
@@ -95,15 +95,15 @@ export function Navbar() {
             </div>
 
             <Link href="/domains"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#00C2C8] transition-colors">
+              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
               Domains
             </Link>
             <Link href="/about"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#00C2C8] transition-colors">
+              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
               About
             </Link>
             <Link href="/contact"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#00C2C8] transition-colors">
+              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
               Contact
             </Link>
           </nav>
@@ -112,13 +112,13 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <CurrencySelector />
             <a href={nav.loginLink}
-              className="text-sm font-bold text-gray-700 hover:text-[#00C2C8] transition-colors">
+              className="text-sm font-bold text-gray-700 hover:text-[#38b1ed] transition-colors">
               {nav.loginText}
             </a>
             <a
               href={nav.ctaLink}
               className="px-5 py-2.5 rounded-xl font-bold text-sm text-black hover:opacity-90 transition-all duration-200 hover:-translate-y-0.5"
-              style={{ background: "linear-gradient(135deg,#00C2C8,#00D9E0)" }}
+              style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)" }}
             >
               {nav.ctaText}
             </a>
@@ -149,11 +149,11 @@ export function Navbar() {
                 Home
               </Link>
               <div className="py-2 border-b border-gray-100">
-                <div className="text-[#00C2C8] mb-3 text-xs uppercase tracking-widest font-bold">Hosting</div>
+                <div className="text-[#38b1ed] mb-3 text-xs uppercase tracking-widest font-bold">Hosting</div>
                 <div className="flex flex-col gap-3 pl-2">
                   {hostingLinks.map(l => (
                     <Link key={l.name} href={l.href} onClick={() => setMobileMenuOpen(false)}
-                      className="text-sm text-gray-600 hover:text-[#00C2C8] transition-colors">
+                      className="text-sm text-gray-600 hover:text-[#38b1ed] transition-colors">
                       {l.name}
                     </Link>
                   ))}
@@ -172,7 +172,7 @@ export function Navbar() {
                 </a>
                 <a href={nav.ctaLink}
                   className="w-full py-3 text-center rounded-xl font-bold text-black transition-opacity hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg,#00C2C8,#00D9E0)" }}>
+                  style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)" }}>
                   {nav.ctaText}
                 </a>
               </div>

@@ -39,7 +39,7 @@ export function Footer() {
                 <a
                   key={href}
                   href={href}
-                  className="w-10 h-10 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400 hover:text-[#00C2C8] hover:border-[#00C2C8]/40 hover:bg-[#00C2C8]/6 transition-colors"
+                  className="w-10 h-10 rounded-xl bg-gray-100 border border-gray-200 flex items-center justify-center text-gray-400 hover:text-[#38b1ed] hover:border-[#38b1ed]/40 hover:bg-[#38b1ed]/6 transition-colors"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
@@ -59,14 +59,14 @@ export function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-gray-500 hover:text-[#00C2C8] font-medium transition-colors text-sm"
+                        className="text-gray-500 hover:text-[#38b1ed] font-medium transition-colors text-sm"
                       >
                         {link.text}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-gray-500 hover:text-[#00C2C8] font-medium transition-colors text-sm"
+                        className="text-gray-500 hover:text-[#38b1ed] font-medium transition-colors text-sm"
                       >
                         {link.text}
                       </Link>
@@ -86,11 +86,11 @@ export function Footer() {
               <input
                 type="email"
                 placeholder="Email address"
-                className="w-full bg-gray-50 border border-gray-300 rounded-l-lg px-4 py-2 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#00C2C8] text-sm transition-colors"
+                className="w-full bg-gray-50 border border-gray-300 rounded-l-lg px-4 py-2 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#38b1ed] text-sm transition-colors"
               />
               <button
                 className="text-black font-bold px-4 py-2 rounded-r-lg hover:opacity-90 text-sm transition-opacity"
-                style={{ background: "linear-gradient(135deg,#00C2C8,#00D9E0)" }}
+                style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)" }}
               >
                 Subscribe
               </button>
@@ -99,9 +99,9 @@ export function Footer() {
 
           <div className="flex flex-wrap justify-center gap-5 text-sm text-gray-400 font-medium">
             <span className="text-gray-500">© {new Date().getFullYear()} {f.copyright}</span>
-            <Link href="/privacy"  className="hover:text-[#00C2C8] transition-colors">Privacy Policy</Link>
-            <Link href="/terms"    className="hover:text-[#00C2C8] transition-colors">Terms of Service</Link>
-            <Link href="/refund"   className="hover:text-[#00C2C8] transition-colors">Refund Policy</Link>
+            <Link href="/privacy"  className="hover:text-[#38b1ed] transition-colors">Privacy Policy</Link>
+            <Link href="/terms"    className="hover:text-[#38b1ed] transition-colors">Terms of Service</Link>
+            <Link href="/refund"   className="hover:text-[#38b1ed] transition-colors">Refund Policy</Link>
           </div>
         </div>
       </div>

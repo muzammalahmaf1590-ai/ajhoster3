@@ -38,7 +38,7 @@ function Field({ label, value, onChange, textarea = false, type = "text", hint }
   label: string; value: string; onChange: (v: string) => void;
   textarea?: boolean; type?: string; hint?: string;
 }) {
-  const cls = "w-full bg-[#0D1526] border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm placeholder-[#475569] focus:outline-none focus:border-[#00C2C8]/60 transition-colors";
+  const cls = "w-full bg-[#0D1526] border border-white/10 rounded-xl px-4 py-2.5 text-white text-sm placeholder-[#475569] focus:outline-none focus:border-[#38b1ed]/60 transition-colors";
   return (
     <div className="space-y-1.5">
       <label className="text-xs font-bold text-[#94A3B8] uppercase tracking-wide">{label}</label>
@@ -53,7 +53,7 @@ function Field({ label, value, onChange, textarea = false, type = "text", hint }
 function SaveBar({ onSave, saving, saved }: { onSave: () => void; saving: boolean; saved: boolean }) {
   return (
     <div className="flex items-center gap-3 pt-4">
-      <button onClick={onSave} disabled={saving} className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00C2C8] text-black font-bold text-sm hover:bg-[#00D0D6] transition-colors disabled:opacity-60">
+      <button onClick={onSave} disabled={saving} className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38b1ed] text-black font-bold text-sm hover:bg-[#00D0D6] transition-colors disabled:opacity-60">
         <Save className="w-4 h-4" />
         {saving ? "Saving…" : "Save Changes"}
       </button>
@@ -84,7 +84,7 @@ function SectionHeader({ title, desc }: { title: string; desc: string }) {
   );
 }
 
-function PlanEditor({ plans, onChange, accentColor = "#00C2C8" }: {
+function PlanEditor({ plans, onChange, accentColor = "#38b1ed" }: {
   plans: HostingPlan[];
   onChange: (plans: HostingPlan[]) => void;
   accentColor?: string;
@@ -111,18 +111,18 @@ function PlanEditor({ plans, onChange, accentColor = "#00C2C8" }: {
             {plan.features.map((feat, fi) => (
               <div key={fi} className="flex gap-2">
                 <input value={feat} onChange={e => { const next = [...plan.features]; next[fi] = e.target.value; updatePlan(i, "features", next); }}
-                  className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                  className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                 <button onClick={() => updatePlan(i, "features", plan.features.filter((_, j) => j !== fi))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors">
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             ))}
-            <button onClick={() => updatePlan(i, "features", [...plan.features, "New feature"])} className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline mt-1">
+            <button onClick={() => updatePlan(i, "features", [...plan.features, "New feature"])} className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline mt-1">
               <Plus className="w-3.5 h-3.5" /> Add Feature
             </button>
           </div>
           <div className="flex items-center gap-3">
-            <input type="checkbox" id={`hl-${i}`} checked={plan.highlight} onChange={e => updatePlan(i, "highlight", e.target.checked)} className="w-4 h-4 accent-[#00C2C8]" />
+            <input type="checkbox" id={`hl-${i}`} checked={plan.highlight} onChange={e => updatePlan(i, "highlight", e.target.checked)} className="w-4 h-4 accent-[#38b1ed]" />
             <label htmlFor={`hl-${i}`} className="text-sm text-[#94A3B8] font-medium">Mark as "Most Popular"</label>
           </div>
         </Card>
@@ -245,8 +245,8 @@ export default function AdminPage() {
       <div className="min-h-screen bg-[#050810] flex items-center justify-center px-4">
         <div className="w-full max-w-sm">
           <div className="text-center mb-8">
-            <div className="w-14 h-14 rounded-2xl bg-[#00C2C8]/15 border border-[#00C2C8]/30 flex items-center justify-center mx-auto mb-4">
-              <Lock className="w-7 h-7 text-[#00C2C8]" />
+            <div className="w-14 h-14 rounded-2xl bg-[#38b1ed]/15 border border-[#38b1ed]/30 flex items-center justify-center mx-auto mb-4">
+              <Lock className="w-7 h-7 text-[#38b1ed]" />
             </div>
             <h1 className="text-2xl font-display font-black text-white mb-1">Admin Dashboard</h1>
             <p className="text-[#64748B] text-sm">Enter your password to continue</p>
@@ -255,13 +255,13 @@ export default function AdminPage() {
             <div className="relative">
               <input type={showPw ? "text" : "password"} placeholder="Admin password" value={pw}
                 onChange={e => setPw(e.target.value)} onKeyDown={e => e.key === "Enter" && handleLogin()}
-                className="w-full bg-[#060A14] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60 pr-10" />
+                className="w-full bg-[#060A14] border border-white/10 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60 pr-10" />
               <button onClick={() => setShowPw(!showPw)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#94A3B8]">
                 {showPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
             {loginError && <p className="text-red-400 text-xs font-medium">{loginError}</p>}
-            <button onClick={handleLogin} className="w-full py-3 rounded-xl bg-[#00C2C8] text-black font-bold text-sm hover:bg-[#00D0D6] transition-colors">Sign In</button>
+            <button onClick={handleLogin} className="w-full py-3 rounded-xl bg-[#38b1ed] text-black font-bold text-sm hover:bg-[#00D0D6] transition-colors">Sign In</button>
             <p className="text-center text-[#475569] text-xs">Default password: <span className="text-[#94A3B8] font-mono">ajhoster@admin</span></p>
           </div>
         </div>
@@ -281,10 +281,10 @@ export default function AdminPage() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {nav.filter(n => n.id !== "overview").map(item => (
                 <button key={item.id} onClick={() => setSection(item.id)}
-                  className="bg-[#0D1526] border border-white/8 rounded-2xl p-5 text-left hover:border-[#00C2C8]/40 hover:bg-[#0D2035] transition-all group">
-                  <item.icon className="w-6 h-6 text-[#00C2C8] mb-3" />
+                  className="bg-[#0D1526] border border-white/8 rounded-2xl p-5 text-left hover:border-[#38b1ed]/40 hover:bg-[#0D2035] transition-all group">
+                  <item.icon className="w-6 h-6 text-[#38b1ed] mb-3" />
                   <div className="font-bold text-white text-sm mb-1">{item.label}</div>
-                  <div className="flex items-center gap-1 text-[#475569] text-xs font-medium group-hover:text-[#00C2C8] transition-colors">
+                  <div className="flex items-center gap-1 text-[#475569] text-xs font-medium group-hover:text-[#38b1ed] transition-colors">
                     Edit content <ChevronRight className="w-3 h-3" />
                   </div>
                 </button>
@@ -347,13 +347,13 @@ export default function AdminPage() {
               {hero.featureItems.map((item, i) => (
                 <div key={i} className="flex gap-2">
                   <input value={item} onChange={e => { const next = [...hero.featureItems]; next[i] = e.target.value; setHero(p => ({ ...p, featureItems: next })); }}
-                    className="flex-1 bg-[#0D1526] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                    className="flex-1 bg-[#0D1526] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                   <button onClick={() => setHero(p => ({ ...p, featureItems: p.featureItems.filter((_, j) => j !== i) }))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors">
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
               ))}
-              <button onClick={() => setHero(p => ({ ...p, featureItems: [...p.featureItems, "New Feature"] }))} className="flex items-center gap-2 text-[#00C2C8] text-sm font-medium hover:underline">
+              <button onClick={() => setHero(p => ({ ...p, featureItems: [...p.featureItems, "New Feature"] }))} className="flex items-center gap-2 text-[#38b1ed] text-sm font-medium hover:underline">
                 <Plus className="w-4 h-4" /> Add Feature
               </button>
             </Card>
@@ -386,18 +386,18 @@ export default function AdminPage() {
                   {plan.features.map((feat, fi) => (
                     <div key={fi} className="flex gap-2">
                       <input value={feat} onChange={e => { const next = [...plan.features]; next[fi] = e.target.value; updateHostingPlan(i, "features", next); }}
-                        className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                        className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                       <button onClick={() => updateHostingPlan(i, "features", plan.features.filter((_, j) => j !== fi))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors">
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   ))}
-                  <button onClick={() => updateHostingPlan(i, "features", [...plan.features, "New feature"])} className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline mt-1">
+                  <button onClick={() => updateHostingPlan(i, "features", [...plan.features, "New feature"])} className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline mt-1">
                     <Plus className="w-3.5 h-3.5" /> Add Feature
                   </button>
                 </div>
                 <div className="flex items-center gap-3">
-                  <input type="checkbox" id={`hp-hl-${i}`} checked={plan.highlight} onChange={e => updateHostingPlan(i, "highlight", e.target.checked)} className="w-4 h-4 accent-[#00C2C8]" />
+                  <input type="checkbox" id={`hp-hl-${i}`} checked={plan.highlight} onChange={e => updateHostingPlan(i, "highlight", e.target.checked)} className="w-4 h-4 accent-[#38b1ed]" />
                   <label htmlFor={`hp-hl-${i}`} className="text-sm text-[#94A3B8] font-medium">Mark as "Most Popular"</label>
                 </div>
               </Card>
@@ -453,7 +453,7 @@ export default function AdminPage() {
               </Card>
             ))}
             <button onClick={() => setTestimonials(p => ({ ...p, items: [...p.items, { name: "New Reviewer", role: "Role", initials: "NR", text: "Review text here." }] }))}
-              className="flex items-center gap-2 text-[#00C2C8] text-sm font-medium border border-[#00C2C8]/30 rounded-xl px-4 py-2.5 hover:bg-[#00C2C8]/10 transition-colors">
+              className="flex items-center gap-2 text-[#38b1ed] text-sm font-medium border border-[#38b1ed]/30 rounded-xl px-4 py-2.5 hover:bg-[#38b1ed]/10 transition-colors">
               <Plus className="w-4 h-4" /> Add New Review
             </button>
             <SaveBar onSave={() => doSave("testimonials", testimonials)} saving={saving} saved={saved} />
@@ -484,17 +484,17 @@ export default function AdminPage() {
                   {col.links.map((link, li) => (
                     <div key={li} className="grid grid-cols-2 gap-2 items-center">
                       <input value={link.text} onChange={e => updateColumnLink(ci, li, "text", e.target.value)} placeholder="Link Text"
-                        className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
+                        className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#38b1ed]/60" />
                       <div className="flex gap-2">
                         <input value={link.href} onChange={e => updateColumnLink(ci, li, "href", e.target.value)} placeholder="URL or /path"
-                          className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
+                          className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#38b1ed]/60" />
                         <button onClick={() => removeColumnLink(ci, li)} className="p-1.5 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors shrink-0">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
                   ))}
-                  <button onClick={() => addColumnLink(ci)} className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline mt-1">
+                  <button onClick={() => addColumnLink(ci)} className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline mt-1">
                     <Plus className="w-3.5 h-3.5" /> Add Link
                   </button>
                 </div>
@@ -503,7 +503,7 @@ export default function AdminPage() {
                 </button>
               </Card>
             ))}
-            <button onClick={addColumn} className="flex items-center gap-2 text-[#00C2C8] text-sm font-medium border border-[#00C2C8]/30 rounded-xl px-4 py-2.5 hover:bg-[#00C2C8]/10 transition-colors">
+            <button onClick={addColumn} className="flex items-center gap-2 text-[#38b1ed] text-sm font-medium border border-[#38b1ed]/30 rounded-xl px-4 py-2.5 hover:bg-[#38b1ed]/10 transition-colors">
               <Plus className="w-4 h-4" /> Add Footer Column
             </button>
             <SaveBar onSave={() => doSave("footer", footer)} saving={saving} saved={saved} />
@@ -545,13 +545,13 @@ export default function AdminPage() {
                 {domains.tlds.map((tld, i) => (
                   <div key={i} className="grid grid-cols-5 gap-2 items-center">
                     <input value={tld.ext} onChange={e => updateTLD(i, "ext", e.target.value)} placeholder=".com"
-                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60 font-mono" />
+                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#38b1ed]/60 font-mono" />
                     <input type="number" min="0" value={tld.register} onChange={e => updateTLD(i, "register", e.target.value)} placeholder="2775"
-                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#38b1ed]/60" />
                     <input type="number" min="0" value={tld.renew} onChange={e => updateTLD(i, "renew", e.target.value)} placeholder="3055"
-                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#38b1ed]/60" />
                     <input type="number" min="0" value={tld.transfer} onChange={e => updateTLD(i, "transfer", e.target.value)} placeholder="2775"
-                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#38b1ed]/60" />
                     <button onClick={() => setDomains(p => ({ ...p, tlds: p.tlds.filter((_, j) => j !== i) }))} className="p-1.5 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors justify-self-center">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -561,7 +561,7 @@ export default function AdminPage() {
                   <span>Extension</span><span>Register</span><span>Renew</span><span>Transfer</span><span></span>
                 </div>
                 <button onClick={() => setDomains(p => ({ ...p, tlds: [...p.tlds, { ext: ".new", register: 0, renew: 0, transfer: 0 }] }))}
-                  className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
+                  className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Add TLD Row
                 </button>
               </div>
@@ -582,7 +582,7 @@ export default function AdminPage() {
                 </div>
               ))}
               <button onClick={() => setDomains(p => ({ ...p, featureItems: [...p.featureItems, { title: "New Feature", desc: "Feature description." }] }))}
-                className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
+                className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline">
                 <Plus className="w-3.5 h-3.5" /> Add Feature
               </button>
             </Card>
@@ -594,14 +594,14 @@ export default function AdminPage() {
                 {domains.whySection.items.map((item, i) => (
                   <div key={i} className="flex gap-2">
                     <input value={item} onChange={e => { const next = [...domains.whySection.items]; next[i] = e.target.value; setDomains(p => ({ ...p, whySection: { ...p.whySection, items: next } })); }}
-                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-4 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                     <button onClick={() => setDomains(p => ({ ...p, whySection: { ...p.whySection, items: p.whySection.items.filter((_, j) => j !== i) } }))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
                 <button onClick={() => setDomains(p => ({ ...p, whySection: { ...p.whySection, items: [...p.whySection.items, "New reason"] } }))}
-                  className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
+                  className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Add Item
                 </button>
               </div>
@@ -636,13 +636,13 @@ export default function AdminPage() {
                 {sharedHosting.hero.features.map((f, i) => (
                   <div key={i} className="flex gap-2">
                     <input value={f} onChange={e => { const next = [...sharedHosting.hero.features]; next[i] = e.target.value; setSharedHosting(p => ({ ...p, hero: { ...p.hero, features: next } })); }}
-                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                     <button onClick={() => setSharedHosting(p => ({ ...p, hero: { ...p.hero, features: p.hero.features.filter((_, j) => j !== i) } }))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
-                <button onClick={() => setSharedHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
+                <button onClick={() => setSharedHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Add Feature
                 </button>
               </div>
@@ -682,13 +682,13 @@ export default function AdminPage() {
                 {vpsHosting.hero.features.map((f, i) => (
                   <div key={i} className="flex gap-2">
                     <input value={f} onChange={e => { const next = [...vpsHosting.hero.features]; next[i] = e.target.value; setVpsHosting(p => ({ ...p, hero: { ...p.hero, features: next } })); }}
-                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                     <button onClick={() => setVpsHosting(p => ({ ...p, hero: { ...p.hero, features: p.hero.features.filter((_, j) => j !== i) } }))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
-                <button onClick={() => setVpsHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
+                <button onClick={() => setVpsHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Add Feature
                 </button>
               </div>
@@ -728,13 +728,13 @@ export default function AdminPage() {
                 {wordpressHosting.hero.features.map((f, i) => (
                   <div key={i} className="flex gap-2">
                     <input value={f} onChange={e => { const next = [...wordpressHosting.hero.features]; next[i] = e.target.value; setWordpressHosting(p => ({ ...p, hero: { ...p.hero, features: next } })); }}
-                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                     <button onClick={() => setWordpressHosting(p => ({ ...p, hero: { ...p.hero, features: p.hero.features.filter((_, j) => j !== i) } }))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
-                <button onClick={() => setWordpressHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
+                <button onClick={() => setWordpressHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Add Feature
                 </button>
               </div>
@@ -774,13 +774,13 @@ export default function AdminPage() {
                 {resellerHosting.hero.features.map((f, i) => (
                   <div key={i} className="flex gap-2">
                     <input value={f} onChange={e => { const next = [...resellerHosting.hero.features]; next[i] = e.target.value; setResellerHosting(p => ({ ...p, hero: { ...p.hero, features: next } })); }}
-                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60" />
+                      className="flex-1 bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-sm focus:outline-none focus:border-[#38b1ed]/60" />
                     <button onClick={() => setResellerHosting(p => ({ ...p, hero: { ...p.hero, features: p.hero.features.filter((_, j) => j !== i) } }))} className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
-                <button onClick={() => setResellerHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
+                <button onClick={() => setResellerHosting(p => ({ ...p, hero: { ...p.hero, features: [...p.hero.features, "New feature"] } }))} className="flex items-center gap-1.5 text-[#38b1ed] text-xs font-medium hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Add Feature
                 </button>
               </div>
@@ -836,7 +836,7 @@ export default function AdminPage() {
                 await saveSection("adminPassword", newPw);
                 setNewPw(""); setConfirmPw(""); setPwMsg("Password changed successfully!");
                 setTimeout(() => setPwMsg(""), 3000);
-              }} className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#00C2C8] text-black font-bold text-sm hover:bg-[#00D0D6] transition-colors">
+              }} className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#38b1ed] text-black font-bold text-sm hover:bg-[#00D0D6] transition-colors">
                 <Lock className="w-4 h-4" /> Update Password
               </button>
             </Card>
@@ -870,7 +870,7 @@ export default function AdminPage() {
                   <div className="px-3 pt-3 pb-1 text-[10px] font-black text-[#334155] uppercase tracking-widest">{item.group}</div>
                 )}
                 <button onClick={() => setSection(item.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${section === item.id ? "bg-[#00C2C8]/15 text-[#00C2C8]" : "text-[#64748B] hover:text-white hover:bg-white/5"}`}>
+                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${section === item.id ? "bg-[#38b1ed]/15 text-[#38b1ed]" : "text-[#64748B] hover:text-white hover:bg-white/5"}`}>
                   <item.icon className="w-4 h-4 shrink-0" />
                   {sidebarOpen && <span className="truncate">{item.label}</span>}
                 </button>
@@ -893,7 +893,7 @@ export default function AdminPage() {
           <ChevronRight className="w-3.5 h-3.5 text-[#475569]" />
           <span className="text-white text-sm font-bold">{currentNav?.label}</span>
           <div className="ml-auto flex items-center gap-3">
-            <a href="/" target="_blank" className="flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#00C2C8] font-medium transition-colors">
+            <a href="/" target="_blank" className="flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#38b1ed] font-medium transition-colors">
               <Eye className="w-3.5 h-3.5" /> View Site
             </a>
           </div>

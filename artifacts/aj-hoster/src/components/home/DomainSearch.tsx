@@ -73,11 +73,11 @@ export function DomainSearch() {
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div
           className="absolute -top-40 -left-40 w-[600px] h-[600px] rounded-full opacity-[0.06]"
-          style={{ background: "radial-gradient(circle, #00C4CA, transparent 70%)", animation: "pulse 6s ease-in-out infinite" }}
+          style={{ background: "radial-gradient(circle, #38b1ed, transparent 70%)", animation: "pulse 6s ease-in-out infinite" }}
         />
         <div
           className="absolute -bottom-40 -right-40 w-[600px] h-[600px] rounded-full opacity-[0.06]"
-          style={{ background: "radial-gradient(circle, #00C4CA, transparent 70%)", animation: "pulse 8s ease-in-out infinite 2s" }}
+          style={{ background: "radial-gradient(circle, #38b1ed, transparent 70%)", animation: "pulse 8s ease-in-out infinite 2s" }}
         />
         {/* Grid lines */}
         <div
@@ -98,16 +98,16 @@ export function DomainSearch() {
           viewport={{ once: true }}
           className="text-center mb-10"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#00C4CA]/10 border border-[#00C4CA]/30 text-[#00C4CA] text-xs font-bold uppercase tracking-widest mb-5">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/30 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5">
             <Zap className="w-3 h-3" /> Instant Domain Availability
           </div>
           <h2 className="text-4xl md:text-5xl font-display font-extrabold text-white mb-3">
             Find Your{" "}
             <span className="relative inline-block">
-              <span className="text-[#00C4CA]">Perfect Domain</span>
+              <span className="text-[#38b1ed]">Perfect Domain</span>
               <span
                 className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full"
-                style={{ background: "linear-gradient(90deg, #00C4CA, #00E5EA)" }}
+                style={{ background: "linear-gradient(90deg, #38b1ed, #65ccf7)" }}
               />
             </span>
           </h2>
@@ -123,9 +123,9 @@ export function DomainSearch() {
           onSubmit={handleSearch}
           className="relative mb-6"
         >
-          <div className="flex items-center bg-[#0E1628] border border-[#1E2D4A] rounded-2xl shadow-[0_0_0_1px_rgba(0,196,202,0)] focus-within:border-[#00C4CA]/60 focus-within:shadow-[0_0_0_4px_rgba(0,196,202,0.12)] transition-all duration-300 overflow-hidden">
+          <div className="flex items-center bg-[#0E1628] border border-[#1E2D4A] rounded-2xl shadow-[0_0_0_1px_rgba(0,196,202,0)] focus-within:border-[#38b1ed]/60 focus-within:shadow-[0_0_0_4px_rgba(0,196,202,0.12)] transition-all duration-300 overflow-hidden">
             <div className="pl-5 flex items-center shrink-0">
-              <Globe className="w-6 h-6 text-[#00C4CA]" />
+              <Globe className="w-6 h-6 text-[#38b1ed]" />
             </div>
             <input
               ref={inputRef}
@@ -140,7 +140,7 @@ export function DomainSearch() {
                 type="submit"
                 disabled={!domain.trim()}
                 className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-extrabold text-black text-base transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,196,202,0.35)] active:translate-y-0"
-                style={{ background: "linear-gradient(135deg, #00C4CA, #00E5EA)" }}
+                style={{ background: "linear-gradient(135deg, #38b1ed, #65ccf7)" }}
               >
                 <Search className="w-5 h-5" />
                 <span className="hidden sm:inline">Check</span>
@@ -162,7 +162,7 @@ export function DomainSearch() {
                   });
                   inputRef.current?.focus();
                 }}
-                className="px-3 py-1 rounded-lg bg-[#0E1628] border border-[#1E2D4A] hover:border-[#00C4CA]/50 hover:text-[#00C4CA] text-[#94A3B8] text-xs font-bold transition-all"
+                className="px-3 py-1 rounded-lg bg-[#0E1628] border border-[#1E2D4A] hover:border-[#38b1ed]/50 hover:text-[#38b1ed] text-[#94A3B8] text-xs font-bold transition-all"
               >
                 {tld} <span className="opacity-60">{formatPrice(TLD_PRICES_PKR[tld] ?? 0)}</span>
               </button>
@@ -188,7 +188,7 @@ export function DomainSearch() {
                     <span className="text-white font-bold">{baseDomainName}</span>
                   </span>
                   {checkedCount > 0 && checkedCount < TLDS.length && (
-                    <span className="text-xs text-[#00C4CA] font-bold animate-pulse">
+                    <span className="text-xs text-[#38b1ed] font-bold animate-pulse">
                       Scanning...
                     </span>
                   )}
@@ -236,7 +236,7 @@ export function DomainSearch() {
                       transition={{ duration: 0.3, delay: idx * 0.04 }}
                       className={`group flex items-center gap-4 px-5 py-3.5 transition-colors ${
                         isAvailable
-                          ? "hover:bg-[#00C4CA]/5"
+                          ? "hover:bg-[#38b1ed]/5"
                           : isTaken
                           ? "opacity-50 hover:opacity-70"
                           : "opacity-60"
@@ -262,7 +262,7 @@ export function DomainSearch() {
                           }`}
                         >
                           <span className="text-[#94A3B8] font-medium">{baseDomainName}</span>
-                          <span className={isAvailable ? "text-[#00C4CA]" : ""}>{tld}</span>
+                          <span className={isAvailable ? "text-[#38b1ed]" : ""}>{tld}</span>
                         </span>
                       </div>
 
@@ -301,7 +301,7 @@ export function DomainSearch() {
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-extrabold text-black transition-all hover:shadow-[0_4px_14px_rgba(0,196,202,0.4)] hover:-translate-y-0.5 active:translate-y-0"
-                            style={{ background: "linear-gradient(135deg, #00C4CA, #00E5EA)" }}
+                            style={{ background: "linear-gradient(135deg, #38b1ed, #65ccf7)" }}
                           >
                             Register <ArrowRight className="w-3.5 h-3.5" />
                           </a>
@@ -345,7 +345,7 @@ export function DomainSearch() {
                     href="https://ajhoster.com/clientarea/index.php?rp=/store/domains"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs text-[#00C4CA] font-bold hover:underline"
+                    className="text-xs text-[#38b1ed] font-bold hover:underline"
                   >
                     Browse all TLDs →
                   </a>
@@ -366,7 +366,7 @@ export function DomainSearch() {
           >
             {["Free WHOIS Privacy", "Instant Activation", "Free DNS Management", "Auto-Renewal"].map((t) => (
               <span key={t} className="flex items-center gap-1.5">
-                <span className="w-1 h-1 rounded-full bg-[#00C4CA]" />
+                <span className="w-1 h-1 rounded-full bg-[#38b1ed]" />
                 {t}
               </span>
             ))}

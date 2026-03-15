@@ -47,8 +47,8 @@ function FeatureRow({ row, index }: { row: typeof rows[0]; index: number }) {
         className="flex items-center gap-2.5 justify-end"
       >
         <span className="text-sm font-semibold text-white text-right leading-tight">{row.us}</span>
-        <div className="w-6 h-6 rounded-full bg-[#00C2C8]/15 border border-[#00C2C8]/40 flex items-center justify-center shrink-0 group-hover:bg-[#00C2C8]/25 transition-colors">
-          <Check className="w-3.5 h-3.5 text-[#00C2C8]" strokeWidth={2.5} />
+        <div className="w-6 h-6 rounded-full bg-[#38b1ed]/15 border border-[#38b1ed]/40 flex items-center justify-center shrink-0 group-hover:bg-[#38b1ed]/25 transition-colors">
+          <Check className="w-3.5 h-3.5 text-[#38b1ed]" strokeWidth={2.5} />
         </div>
       </motion.div>
 
@@ -88,10 +88,10 @@ export function CompareHosting() {
     <section className="py-16 bg-[#050810] relative overflow-hidden">
       {/* Background elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,194,200,0.3), transparent)" }} />
-        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(0,194,200,0.2), transparent)" }} />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-[0.04]" style={{ background: "radial-gradient(circle, #00C2C8 0%, transparent 70%)" }} />
-        <div className="absolute left-1/2 top-0 bottom-0 w-px opacity-20" style={{ background: "linear-gradient(180deg, transparent, #00C2C8 30%, #00C2C8 70%, transparent)" }} />
+        <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(56,177,237,0.3), transparent)" }} />
+        <div className="absolute bottom-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg, transparent, rgba(56,177,237,0.2), transparent)" }} />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-[0.04]" style={{ background: "radial-gradient(circle, #38b1ed 0%, transparent 70%)" }} />
+        <div className="absolute left-1/2 top-0 bottom-0 w-px opacity-20" style={{ background: "linear-gradient(180deg, transparent, #38b1ed 30%, #38b1ed 70%, transparent)" }} />
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -102,7 +102,7 @@ export function CompareHosting() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-5"
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#38b1ed]/10 border border-[#38b1ed]/20 text-[#38b1ed] text-xs font-bold uppercase tracking-widest mb-5"
           >
             <Award className="w-3.5 h-3.5" />
             Why Ajhoster Wins
@@ -138,22 +138,22 @@ export function CompareHosting() {
             viewport={{ once: true }}
             className="rounded-2xl p-5 border"
             style={{
-              background: "linear-gradient(145deg, rgba(0,194,200,0.1), rgba(0,224,230,0.04))",
-              borderColor: "rgba(0,194,200,0.3)",
-              boxShadow: "0 0 30px rgba(0,194,200,0.1)",
+              background: "linear-gradient(145deg, rgba(56,177,237,0.1), rgba(0,224,230,0.04))",
+              borderColor: "rgba(56,177,237,0.3)",
+              boxShadow: "0 0 30px rgba(56,177,237,0.1)",
             }}
           >
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-7 h-7 rounded-lg bg-[#00C2C8]/15 flex items-center justify-center">
-                <Award className="w-3.5 h-3.5 text-[#00C2C8]" />
+              <div className="w-7 h-7 rounded-lg bg-[#38b1ed]/15 flex items-center justify-center">
+                <Award className="w-3.5 h-3.5 text-[#38b1ed]" />
               </div>
               <span className="text-sm font-bold text-white">Ajhoster</span>
             </div>
             <div className="text-4xl font-display font-black text-white mb-1">
               8<span className="text-lg text-[#64748B] font-bold">/8</span>
             </div>
-            <ScoreBar score={8} total={8} color="linear-gradient(90deg, #00C2C8, #00E0E6)" delay={0.3} />
-            <p className="text-xs text-[#00C2C8] font-bold mt-2">All Features Included ✓</p>
+            <ScoreBar score={8} total={8} color="linear-gradient(90deg, #38b1ed, #62c8f7)" delay={0.3} />
+            <p className="text-xs text-[#38b1ed] font-bold mt-2">All Features Included ✓</p>
           </motion.div>
 
           <motion.div
@@ -185,7 +185,7 @@ export function CompareHosting() {
           className="grid grid-cols-[1fr_auto_1fr] gap-4 mb-2 px-2"
         >
           <div className="text-right">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#00C2C8]">Ajhoster</span>
+            <span className="text-xs font-extrabold uppercase tracking-wider text-[#38b1ed]">Ajhoster</span>
           </div>
           <div className="w-36" />
           <div className="text-left">
@@ -215,8 +215,8 @@ export function CompareHosting() {
         >
           <a
             href="https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting"
-            className="group flex items-center gap-2 px-7 py-3 rounded-xl font-bold text-sm text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(0,194,200,0.4)] hover:scale-105"
-            style={{ background: "linear-gradient(135deg, #00C2C8, #00E0E6)" }}
+            className="group flex items-center gap-2 px-7 py-3 rounded-xl font-bold text-sm text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(56,177,237,0.4)] hover:scale-105"
+            style={{ background: "linear-gradient(135deg, #38b1ed, #62c8f7)" }}
           >
             Start with Ajhoster Today
             <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />

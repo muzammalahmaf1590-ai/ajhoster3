@@ -35,7 +35,7 @@ export function ServerLocations() {
 
         <div className="relative w-full max-w-4xl mx-auto mb-10 aspect-[2/1]">
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-            <svg viewBox="0 0 1000 500" className="w-full h-full opacity-15" style={{fill: 'none', stroke: '#00C2C8', strokeWidth: '0.5'}}>
+            <svg viewBox="0 0 1000 500" className="w-full h-full opacity-15" style={{fill: 'none', stroke: '#38b1ed', strokeWidth: '0.5'}}>
               <path d="M50,80 L80,60 L120,70 L160,90 L180,130 L200,160 L220,200 L200,250 L180,280 L160,260 L130,280 L100,260 L80,240 L60,210 L40,180 L30,140 L50,80 Z" />
               <path d="M200,280 L240,270 L270,290 L280,330 L270,380 L250,420 L230,440 L210,430 L200,400 L190,360 L190,320 L200,280 Z" />
               <path d="M440,60 L480,50 L520,70 L530,110 L510,140 L490,150 L470,140 L450,120 L440,90 L440,60 Z" />
@@ -56,11 +56,11 @@ export function ServerLocations() {
               style={{ top: loc.top, left: loc.left }}
             >
               <div className="relative flex items-center justify-center cursor-pointer">
-                <div className="absolute w-9 h-9 bg-[#00C2C8]/30 rounded-full animate-ping" />
-                <div className="relative w-3 h-3 bg-[#00C2C8] rounded-full shadow-[0_0_8px_#00C2C8]" />
-                <div className="absolute bottom-full mb-2 -translate-x-1/2 left-1/2 bg-[#0D1526] border border-[#00C2C8]/30 px-2.5 py-1.5 rounded-lg whitespace-nowrap z-20 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+                <div className="absolute w-9 h-9 bg-[#38b1ed]/30 rounded-full animate-ping" />
+                <div className="relative w-3 h-3 bg-[#38b1ed] rounded-full shadow-[0_0_8px_#38b1ed]" />
+                <div className="absolute bottom-full mb-2 -translate-x-1/2 left-1/2 bg-[#0D1526] border border-[#38b1ed]/30 px-2.5 py-1.5 rounded-lg whitespace-nowrap z-20 shadow-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
                   <div className="font-bold text-white text-xs">{loc.name}</div>
-                  <div className="text-[#00C2C8] text-[10px] font-mono">{loc.latency}</div>
+                  <div className="text-[#38b1ed] text-[10px] font-mono">{loc.latency}</div>
                 </div>
               </div>
             </motion.div>
@@ -71,7 +71,7 @@ export function ServerLocations() {
           {locations.map((loc, i) => (
             <div key={i} className="bg-[#0D1526] border border-[#1E2D4A] rounded-xl p-3 text-center">
               <div className="text-white font-bold mb-0.5 text-xs">{loc.name}</div>
-              <div className="text-[#00C2C8] font-mono text-xs font-semibold">{loc.latency}</div>
+              <div className="text-[#38b1ed] font-mono text-xs font-semibold">{loc.latency}</div>
               <div className="flex items-center justify-center gap-1 mt-1.5">
                 <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
                 <div className="text-[10px] text-green-400 font-bold uppercase tracking-wider">Online</div>
@@ -89,7 +89,7 @@ export function ServerLocations() {
               { val: "<100ms", label: "Avg Latency", teal: true },
             ].map((s) => (
               <div key={s.label} className="text-center w-full pt-3 md:pt-0 first:pt-0">
-                <div className={`text-xl font-bold mb-0.5 ${s.teal ? "text-[#00C2C8]" : "text-white"}`}>{s.val}</div>
+                <div className={`text-xl font-bold mb-0.5 ${s.teal ? "text-[#38b1ed]" : "text-white"}`}>{s.val}</div>
                 <div className="text-[10px] text-[#94A3B8] uppercase tracking-wider font-bold">{s.label}</div>
               </div>
             ))}
