@@ -4,17 +4,13 @@ import { useContent } from "@/contexts/ContentContext";
 
 export function TopBar() {
   const { content } = useContent();
-  const { promoText, phone, email } = content.topbar;
+  const { promoText, promoCode, phone, email } = content.topbar;
 
   const [beat, setBeat] = useState(0);
   const [promoVisible, setPromoVisible] = useState(true);
   const [promoIdx, setPromoIdx] = useState(0);
 
-  const promos = [
-    promoText,
-    "⚡ Free domain with every annual plan — Limited time!",
-    "🔒 Enterprise SSL now free on all hosting plans.",
-  ];
+  const promos = [promoText];
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -57,6 +53,30 @@ export function TopBar() {
     </div>
   );
 
+  function renderPromo(text: string) {
+    if (!promoCode || !text || !text.includes(promoCode)) {
+      return <span className="text-[#94A3B8]">{text}</span>;
+    }
+    const parts = text.split(promoCode);
+    return (
+      <>
+        {parts.map((part, i) => (
+          <span key={i}>
+            <span className="text-[#94A3B8]">{part}</span>
+            {i < parts.length - 1 && (
+              <span
+                className="inline-flex items-center px-1.5 py-0 rounded font-black text-[10px] text-black mx-0.5 tracking-wide"
+                style={{ background: "linear-gradient(90deg,#38b1ed,#00e0e6)", verticalAlign: "middle" }}
+              >
+                {promoCode}
+              </span>
+            )}
+          </span>
+        ))}
+      </>
+    );
+  }
+
   return (
     <>
       {/* ── MOBILE: offer strip only ── */}
@@ -68,13 +88,13 @@ export function TopBar() {
         <div className="flex items-center gap-2 px-4 w-full justify-center">
           {offerBadge}
           <span
-            className="text-[11px] font-medium text-[#94A3B8] truncate transition-all duration-300"
+            className="text-[11px] font-medium truncate transition-all duration-300"
             style={{
               opacity: promoVisible ? 1 : 0,
               transform: promoVisible ? "translateY(0)" : "translateY(-4px)",
             }}
           >
-            {promos[promoIdx]}
+            {renderPromo(promos[promoIdx])}
           </span>
         </div>
       </div>
@@ -128,13 +148,13 @@ export function TopBar() {
             <div className="flex items-center gap-2.5">
               {offerBadge}
               <span
-                className="text-[11px] font-medium text-[#94A3B8] truncate max-w-[340px] transition-all duration-300"
+                className="text-[11px] font-medium truncate max-w-[340px] transition-all duration-300"
                 style={{
                   opacity: promoVisible ? 1 : 0,
                   transform: promoVisible ? "translateY(0)" : "translateY(-4px)",
                 }}
               >
-                {promos[promoIdx]}
+                {renderPromo(promos[promoIdx])}
               </span>
             </div>
           </div>

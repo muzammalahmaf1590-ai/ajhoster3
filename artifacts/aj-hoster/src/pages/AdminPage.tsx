@@ -299,6 +299,9 @@ export default function AdminPage() {
             <SectionHeader title="Top Bar" desc="The announcement bar at the very top of every page." />
             <Card title="Promo Message">
               <Field label="Promo Text" value={topbar.promoText} onChange={v => setTopbar(p => ({ ...p, promoText: v }))} hint="Scrolling marquee text shown in the top bar" />
+              <Field label="Promo Code" value={topbar.promoCode} onChange={v => setTopbar(p => ({ ...p, promoCode: v }))} hint="Discount code highlighted inside the promo badge" />
+            </Card>
+            <Card title="Contact Details (Top Bar)">
               <Field label="Phone Number" value={topbar.phone} onChange={v => setTopbar(p => ({ ...p, phone: v }))} />
               <Field label="Email Address" value={topbar.email} onChange={v => setTopbar(p => ({ ...p, email: v }))} />
             </Card>
