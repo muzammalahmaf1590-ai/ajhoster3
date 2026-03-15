@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown, Server, HardDrive, LayoutTemplate, Users } from "
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useContent } from "@/contexts/ContentContext";
+import { CurrencySelector } from "@/components/ui/CurrencySelector";
 
 const hostingLinks = [
   { name: "Shared Hosting", icon: Server, desc: "Perfect for beginners and small sites", href: "/hosting/shared" },
@@ -107,7 +108,8 @@ export function Navbar() {
           </nav>
 
           {/* CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-4">
+          <div className="hidden lg:flex items-center gap-3">
+            <CurrencySelector />
             <a href={nav.loginLink} className="text-sm font-bold text-white hover:text-[#00C4CA] transition-colors">
               {nav.loginText}
             </a>

@@ -235,7 +235,8 @@ export default function AdminPage() {
   /* TLD helpers */
   function updateTLD(i: number, key: keyof TLDItem, value: string) {
     const next = [...domains.tlds];
-    next[i] = { ...next[i], [key]: value };
+    const numericKeys: (keyof TLDItem)[] = ["register", "renew", "transfer"];
+    next[i] = { ...next[i], [key]: numericKeys.includes(key) ? (parseFloat(value) || 0) : value };
     setDomains(p => ({ ...p, tlds: next }));
   }
 
@@ -545,11 +546,11 @@ export default function AdminPage() {
                   <div key={i} className="grid grid-cols-5 gap-2 items-center">
                     <input value={tld.ext} onChange={e => updateTLD(i, "ext", e.target.value)} placeholder=".com"
                       className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60 font-mono" />
-                    <input value={tld.register} onChange={e => updateTLD(i, "register", e.target.value)} placeholder="$9.99"
+                    <input type="number" min="0" value={tld.register} onChange={e => updateTLD(i, "register", e.target.value)} placeholder="2775"
                       className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
-                    <input value={tld.renew} onChange={e => updateTLD(i, "renew", e.target.value)} placeholder="$12.99"
+                    <input type="number" min="0" value={tld.renew} onChange={e => updateTLD(i, "renew", e.target.value)} placeholder="3055"
                       className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
-                    <input value={tld.transfer} onChange={e => updateTLD(i, "transfer", e.target.value)} placeholder="$9.99"
+                    <input type="number" min="0" value={tld.transfer} onChange={e => updateTLD(i, "transfer", e.target.value)} placeholder="2775"
                       className="bg-[#060A14] border border-white/10 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#00C2C8]/60" />
                     <button onClick={() => setDomains(p => ({ ...p, tlds: p.tlds.filter((_, j) => j !== i) }))} className="p-1.5 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors justify-self-center">
                       <Trash2 className="w-3.5 h-3.5" />
@@ -559,7 +560,7 @@ export default function AdminPage() {
                 <div className="grid grid-cols-5 gap-2 text-[10px] text-[#475569] font-bold uppercase tracking-wider px-1">
                   <span>Extension</span><span>Register</span><span>Renew</span><span>Transfer</span><span></span>
                 </div>
-                <button onClick={() => setDomains(p => ({ ...p, tlds: [...p.tlds, { ext: ".new", register: "$0.00", renew: "$0.00", transfer: "$0.00" }] }))}
+                <button onClick={() => setDomains(p => ({ ...p, tlds: [...p.tlds, { ext: ".new", register: 0, renew: 0, transfer: 0 }] }))}
                   className="flex items-center gap-1.5 text-[#00C2C8] text-xs font-medium hover:underline">
                   <Plus className="w-3.5 h-3.5" /> Add TLD Row
                 </button>

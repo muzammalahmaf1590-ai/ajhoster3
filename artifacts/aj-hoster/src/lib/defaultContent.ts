@@ -28,9 +28,9 @@ export interface FooterColumn {
 
 export interface TLDItem {
   ext: string;
-  register: string;
-  renew: string;
-  transfer: string;
+  register: number;
+  renew: number;
+  transfer: number;
 }
 
 export interface SiteContent {
@@ -238,8 +238,8 @@ export const defaultContent: SiteContent = {
     headline1: "Launch Your",
     headline2: "Website on the",
     headline3: "World's Fastest Grid",
-    subtitle: "Enterprise-grade LiteSpeed servers across 6 global data centers. NVMe SSD, free SSL, and 99.9% uptime — all from $2.99/mo.",
-    ctaPrimaryText: "Get Started — $2.99/mo",
+    subtitle: "Enterprise-grade LiteSpeed servers across 6 global data centers. NVMe SSD, free SSL, and 99.9% uptime — all starting from ₨829/mo.",
+    ctaPrimaryText: "Get Started Today",
     ctaPrimaryLink: "#hosting-plans",
     ctaSecondaryText: "View All Plans",
     ctaSecondaryLink: "#hosting-plans",
@@ -258,9 +258,9 @@ export const defaultContent: SiteContent = {
     sectionTitle: "Simple, Transparent Pricing",
     sectionSubtitle: "No hidden fees. No price hikes. Pick the plan that grows with you — all backed by our 30-day money-back guarantee.",
     plans: [
-      { name: "Starter", tagline: "Personal sites & blogs", priceMonthly: 2.99, priceAnnual: 2.09, highlight: false, features: ["1 Website", "5 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL Certificate", "5 Email Accounts", "cPanel Included"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
-      { name: "Business", tagline: "Ideal for growing businesses", priceMonthly: 5.99, priceAnnual: 4.19, highlight: true, features: ["10 Websites", "50 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Free Domain", "Unlimited Emails", "Daily Backups"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
-      { name: "Pro", tagline: "Agencies & power users", priceMonthly: 9.99, priceAnnual: 6.99, highlight: false, features: ["Unlimited Websites", "200 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Free Domain", "Priority Support", "Advanced Backups"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
+      { name: "Starter", tagline: "Personal sites & blogs", priceMonthly: 829, priceAnnual: 580, highlight: false, features: ["1 Website", "5 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL Certificate", "5 Email Accounts", "cPanel Included"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
+      { name: "Business", tagline: "Ideal for growing businesses", priceMonthly: 1665, priceAnnual: 1165, highlight: true, features: ["10 Websites", "50 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Free Domain", "Unlimited Emails", "Daily Backups"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
+      { name: "Pro", tagline: "Agencies & power users", priceMonthly: 2775, priceAnnual: 1942, highlight: false, features: ["Unlimited Websites", "200 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Free Domain", "Priority Support", "Advanced Backups"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
       { name: "Enterprise", tagline: "Custom solutions at scale", priceMonthly: null, priceAnnual: null, highlight: false, features: ["Unlimited Websites", "Unlimited Storage", "Unlimited Bandwidth", "Wildcard SSL", "Dedicated Account Manager", "Custom SLA & Solutions"], cta: "Contact Sales", link: "https://ajhoster.com/clientarea/contact.php" },
     ],
   },
@@ -344,14 +344,14 @@ export const defaultContent: SiteContent = {
       subtitle: "Transparent pricing with no hidden renewal hikes. All prices include free WHOIS privacy.",
     },
     tlds: [
-      { ext: ".com", register: "$9.99", renew: "$12.99", transfer: "$9.99" },
-      { ext: ".net", register: "$11.99", renew: "$13.99", transfer: "$11.99" },
-      { ext: ".org", register: "$10.99", renew: "$12.99", transfer: "$10.99" },
-      { ext: ".pk", register: "$4.99", renew: "$5.99", transfer: "$4.99" },
-      { ext: ".store", register: "$2.99", renew: "$29.99", transfer: "$2.99" },
-      { ext: ".online", register: "$1.99", renew: "$24.99", transfer: "$1.99" },
-      { ext: ".io", register: "$39.99", renew: "$44.99", transfer: "$39.99" },
-      { ext: ".co", register: "$19.99", renew: "$24.99", transfer: "$19.99" },
+      { ext: ".com", register: 2775, renew: 3610, transfer: 2775 },
+      { ext: ".net", register: 3333, renew: 3889, transfer: 3333 },
+      { ext: ".org", register: 3055, renew: 3610, transfer: 3055 },
+      { ext: ".pk", register: 1387, renew: 1664, transfer: 1387 },
+      { ext: ".store", register: 831, renew: 8330, transfer: 831 },
+      { ext: ".online", register: 553, renew: 6942, transfer: 553 },
+      { ext: ".io", register: 11110, renew: 12497, transfer: 11110 },
+      { ext: ".co", register: 5555, renew: 6942, transfer: 5555 },
     ],
     featuresSection: {
       title: "Everything Included with Every Domain",
@@ -381,7 +381,7 @@ export const defaultContent: SiteContent = {
     },
     ctaSection: {
       title: "Register Your Domain Today",
-      subtitle: "Start with a .com from $9.99/year. No hidden fees, no price hikes at renewal.",
+      subtitle: "Start with a .com from ₨2,775/year. No hidden fees, no price hikes at renewal.",
       primaryText: "Search Available Domains",
       primaryLink: "https://ajhoster.com/clientarea/cart.php?a=add&domain=register",
       secondaryText: "Transfer Your Domain",
@@ -402,12 +402,12 @@ export const defaultContent: SiteContent = {
     },
     plansSection: { title: "Shared Hosting Plans", subtitle: "All plans include cPanel, free SSL, LiteSpeed web server, and 30-day money-back guarantee." },
     plans: [
-      { name: "Starter", tagline: "Personal sites & blogs", priceMonthly: 2.99, priceAnnual: 2.09, highlight: false, features: ["1 Website", "5 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL", "5 Email Accounts", "1 MySQL Database", "cPanel Included"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
-      { name: "Business", tagline: "Growing businesses", priceMonthly: 5.99, priceAnnual: 4.19, highlight: true, features: ["10 Websites", "50 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Domain", "Unlimited Emails", "10 MySQL Databases", "Daily Backups"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
-      { name: "Pro", tagline: "Agencies & power users", priceMonthly: 9.99, priceAnnual: 6.99, highlight: false, features: ["Unlimited Websites", "200 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Domain", "Unlimited Emails", "Unlimited Databases", "Priority Support"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
+      { name: "Starter", tagline: "Personal sites & blogs", priceMonthly: 829, priceAnnual: 580, highlight: false, features: ["1 Website", "5 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL", "5 Email Accounts", "1 MySQL Database", "cPanel Included"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
+      { name: "Business", tagline: "Growing businesses", priceMonthly: 1665, priceAnnual: 1165, highlight: true, features: ["10 Websites", "50 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Domain", "Unlimited Emails", "10 MySQL Databases", "Daily Backups"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
+      { name: "Pro", tagline: "Agencies & power users", priceMonthly: 2775, priceAnnual: 1942, highlight: false, features: ["Unlimited Websites", "200 GB NVMe SSD", "Unlimited Bandwidth", "Free SSL + Domain", "Unlimited Emails", "Unlimited Databases", "Priority Support"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" },
       { name: "Enterprise", tagline: "Custom solutions at scale", priceMonthly: null, priceAnnual: null, highlight: false, features: ["Unlimited Everything", "Dedicated Resources", "Wildcard SSL", "Dedicated IP", "Custom Solutions", "Dedicated Account Mgr"], cta: "Contact Sales", link: "https://ajhoster.com/clientarea/contact.php" },
     ],
-    cta: { title: "Launch Your Website Today", subtitle: "Join 500,000+ websites powered by Ajhoster's LiteSpeed infrastructure. Setup in under 5 minutes.", primaryText: "Start Hosting — From $2.99/mo", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
+    cta: { title: "Launch Your Website Today", subtitle: "Join 500,000+ websites powered by Ajhoster's LiteSpeed infrastructure. Setup in under 5 minutes.", primaryText: "Start Hosting Today", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
   },
   vpsHosting: {
     hero: {
@@ -423,12 +423,12 @@ export const defaultContent: SiteContent = {
     },
     plansSection: { title: "VPS Hosting Plans", subtitle: "Fully managed or self-managed VPS with AMD EPYC CPUs, DDR5 RAM, and pure NVMe SSD storage." },
     plans: [
-      { name: "VPS-1", tagline: "Entry level VPS", priceMonthly: 9.99, priceAnnual: 6.99, highlight: false, features: ["1 vCPU", "2 GB RAM", "50 GB NVMe", "2 TB Bandwidth", "1 IPv4 Address", "Full Root Access"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
-      { name: "VPS-2", tagline: "Most popular VPS", priceMonthly: 19.99, priceAnnual: 13.99, highlight: true, features: ["2 vCPU", "4 GB RAM", "100 GB NVMe", "4 TB Bandwidth", "1 IPv4 Address", "Full Root Access"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
-      { name: "VPS-3", tagline: "High performance", priceMonthly: 39.99, priceAnnual: 27.99, highlight: false, features: ["4 vCPU", "8 GB RAM", "200 GB NVMe", "8 TB Bandwidth", "1 IPv4 Address", "Dedicated Support"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
-      { name: "VPS-4", tagline: "Maximum power", priceMonthly: 79.99, priceAnnual: 55.99, highlight: false, features: ["8 vCPU", "16 GB RAM", "400 GB NVMe", "16 TB Bandwidth", "2 IPv4 Addresses", "Priority Support"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
+      { name: "VPS-1", tagline: "Entry level VPS", priceMonthly: 2775, priceAnnual: 1942, highlight: false, features: ["1 vCPU", "2 GB RAM", "50 GB NVMe", "2 TB Bandwidth", "1 IPv4 Address", "Full Root Access"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
+      { name: "VPS-2", tagline: "Most popular VPS", priceMonthly: 5555, priceAnnual: 3888, highlight: true, features: ["2 vCPU", "4 GB RAM", "100 GB NVMe", "4 TB Bandwidth", "1 IPv4 Address", "Full Root Access"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
+      { name: "VPS-3", tagline: "High performance", priceMonthly: 11110, priceAnnual: 7778, highlight: false, features: ["4 vCPU", "8 GB RAM", "200 GB NVMe", "8 TB Bandwidth", "1 IPv4 Address", "Dedicated Support"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
+      { name: "VPS-4", tagline: "Maximum power", priceMonthly: 22220, priceAnnual: 15554, highlight: false, features: ["8 vCPU", "16 GB RAM", "400 GB NVMe", "16 TB Bandwidth", "2 IPv4 Addresses", "Priority Support"], cta: "Deploy Now", link: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" },
     ],
-    cta: { title: "Deploy Your VPS in Seconds", subtitle: "Full root access, AMD EPYC CPU, DDR5 RAM and NVMe SSD — all in one click.", primaryText: "Deploy VPS Now — From $9.99/mo", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
+    cta: { title: "Deploy Your VPS in Seconds", subtitle: "Full root access, AMD EPYC CPU, DDR5 RAM and NVMe SSD — all in one click.", primaryText: "Deploy VPS Now", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
   },
   wordpressHosting: {
     hero: {
@@ -444,12 +444,12 @@ export const defaultContent: SiteContent = {
     },
     plansSection: { title: "WordPress Plans Built for Speed", subtitle: "All plans pre-configured with LiteSpeed Cache, object caching, and WordPress-optimized PHP settings." },
     plans: [
-      { name: "WP Starter", tagline: "Single WordPress site", priceMonthly: 3.99, priceAnnual: 2.79, highlight: false, features: ["1 WP Site", "10 GB NVMe", "Free SSL", "1-Click Install", "LiteSpeed Cache", "Auto Updates"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
-      { name: "WP Business", tagline: "Multiple sites & staging", priceMonthly: 6.99, priceAnnual: 4.89, highlight: true, features: ["5 WP Sites", "50 GB NVMe", "Free SSL + Domain", "Staging Environment", "Daily Backups", "Advanced Cache"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
-      { name: "WP Agency", tagline: "Agencies & developers", priceMonthly: 14.99, priceAnnual: 10.49, highlight: false, features: ["Unlimited WP Sites", "200 GB NVMe", "Free SSL + Domain", "Staging + Dev", "Priority Support", "WP-CLI Access"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
-      { name: "WP Managed", tagline: "Full managed service", priceMonthly: 29.99, priceAnnual: 20.99, highlight: false, features: ["Unlimited WP Sites", "500 GB NVMe", "Wildcard SSL", "Full Management", "Malware Removal", "Dedicated Support"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
+      { name: "WP Starter", tagline: "Single WordPress site", priceMonthly: 1110, priceAnnual: 776, highlight: false, features: ["1 WP Site", "10 GB NVMe", "Free SSL", "1-Click Install", "LiteSpeed Cache", "Auto Updates"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
+      { name: "WP Business", tagline: "Multiple sites & staging", priceMonthly: 1942, priceAnnual: 1359, highlight: true, features: ["5 WP Sites", "50 GB NVMe", "Free SSL + Domain", "Staging Environment", "Daily Backups", "Advanced Cache"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
+      { name: "WP Agency", tagline: "Agencies & developers", priceMonthly: 4167, priceAnnual: 2917, highlight: false, features: ["Unlimited WP Sites", "200 GB NVMe", "Free SSL + Domain", "Staging + Dev", "Priority Support", "WP-CLI Access"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
+      { name: "WP Managed", tagline: "Full managed service", priceMonthly: 8330, priceAnnual: 5830, highlight: false, features: ["Unlimited WP Sites", "500 GB NVMe", "Wildcard SSL", "Full Management", "Malware Removal", "Dedicated Support"], cta: "Get Started", link: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting" },
     ],
-    cta: { title: "Launch Your WordPress Site Today", subtitle: "Pre-optimized WordPress hosting with LiteSpeed Cache. Your site will load in under 1 second.", primaryText: "Start WordPress — From $3.99/mo", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
+    cta: { title: "Launch Your WordPress Site Today", subtitle: "Pre-optimized WordPress hosting with LiteSpeed Cache. Your site will load in under 1 second.", primaryText: "Start WordPress Today", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/wordpress-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
   },
   resellerHosting: {
     hero: {
@@ -465,12 +465,12 @@ export const defaultContent: SiteContent = {
     },
     plansSection: { title: "Reseller Plans Built for Profit", subtitle: "All plans include white-label branding. You set your own prices and keep 100% of the profit." },
     plans: [
-      { name: "Bronze", tagline: "Start your hosting business", priceMonthly: 19.99, priceAnnual: 13.99, highlight: false, features: ["20 cPanel Accounts", "50 GB NVMe", "500 GB Bandwidth", "White Label cPanel", "Free SSL for Clients", "Email Hosting"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
-      { name: "Silver", tagline: "Growing reseller business", priceMonthly: 29.99, priceAnnual: 20.99, highlight: true, features: ["50 cPanel Accounts", "100 GB NVMe", "1 TB Bandwidth", "White Label cPanel/WHM", "Free SSL for Clients", "WHMCS Integration"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
-      { name: "Gold", tagline: "Established resellers", priceMonthly: 49.99, priceAnnual: 34.99, highlight: false, features: ["100 cPanel Accounts", "250 GB NVMe", "3 TB Bandwidth", "White Label cPanel/WHM", "Free SSL for All", "WHMCS + Billing"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
-      { name: "Platinum", tagline: "Maximum scale", priceMonthly: 99.99, priceAnnual: 69.99, highlight: false, features: ["Unlimited Accounts", "Unlimited NVMe", "Unlimited Bandwidth", "Full White Label", "Free SSL + Domain", "Custom WHMCS Theme"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
+      { name: "Bronze", tagline: "Start your hosting business", priceMonthly: 5555, priceAnnual: 3888, highlight: false, features: ["20 cPanel Accounts", "50 GB NVMe", "500 GB Bandwidth", "White Label cPanel", "Free SSL for Clients", "Email Hosting"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
+      { name: "Silver", tagline: "Growing reseller business", priceMonthly: 8330, priceAnnual: 5830, highlight: true, features: ["50 cPanel Accounts", "100 GB NVMe", "1 TB Bandwidth", "White Label cPanel/WHM", "Free SSL for Clients", "WHMCS Integration"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
+      { name: "Gold", tagline: "Established resellers", priceMonthly: 13888, priceAnnual: 9722, highlight: false, features: ["100 cPanel Accounts", "250 GB NVMe", "3 TB Bandwidth", "White Label cPanel/WHM", "Free SSL for All", "WHMCS + Billing"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
+      { name: "Platinum", tagline: "Maximum scale", priceMonthly: 27775, priceAnnual: 19442, highlight: false, features: ["Unlimited Accounts", "Unlimited NVMe", "Unlimited Bandwidth", "Full White Label", "Free SSL + Domain", "Custom WHMCS Theme"], cta: "Start Reselling", link: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting" },
     ],
-    cta: { title: "Start Your Hosting Business Today", subtitle: "White-label hosting infrastructure ready in minutes. Your brand, your clients, your profits.", primaryText: "Start Reselling — From $19.99/mo", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
+    cta: { title: "Start Your Hosting Business Today", subtitle: "White-label hosting infrastructure ready in minutes. Your brand, your clients, your profits.", primaryText: "Start Reselling Today", primaryLink: "https://ajhoster.com/clientarea/index.php?rp=/store/reseller-hosting", secondaryText: "Talk to an Expert", secondaryLink: "https://ajhoster.com/clientarea/contact.php" },
   },
   pages: {
     about: {

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Check, Zap, ArrowRight, Shield, Globe, HardDrive, Headphones, RotateCcw, Server, ChevronRight, TrendingUp, Clock, Users, Sparkles } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
+import { useCurrency } from "@/contexts/CurrencyContext";
 
 const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } };
 const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
@@ -92,6 +93,7 @@ function Stats() {
 
 function Plans() {
   const { content } = useContent();
+  const { formatPrice } = useCurrency();
   const { plansSection, plans } = content.sharedHosting;
   const [annual, setAnnual] = useState(false);
   return (
@@ -113,7 +115,7 @@ function Plans() {
                 {plan.highlight&&<div className="text-center py-1.5 text-[11px] font-black uppercase tracking-widest" style={{background:`linear-gradient(135deg,${C},${C2})`,color:"#000"}}>⭐ Most Popular</div>}
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="text-white font-black text-xl mb-1">{plan.name}</h3><p className="text-[#475569] text-xs mb-6">{plan.tagline}</p>
-                  <div className="mb-6">{plan.priceMonthly===null?<div className="text-3xl font-black text-white">Custom</div>:<div className="flex items-end gap-1"><span className="text-5xl font-black text-white">${annual&&plan.priceAnnual!==null?plan.priceAnnual:plan.priceMonthly}</span><span className="text-[#475569] text-sm mb-2">/mo</span></div>}{annual&&plan.priceAnnual!==null&&<div className="text-xs text-green-400 font-bold mt-1">Billed yearly · Save 30%</div>}</div>
+                  <div className="mb-6">{plan.priceMonthly===null?<div className="text-3xl font-black text-white">Custom</div>:<div className="flex items-end gap-1"><span className="text-5xl font-black text-white">{formatPrice(annual&&plan.priceAnnual!==null?plan.priceAnnual:(plan.priceMonthly??0))}</span><span className="text-[#475569] text-sm mb-2">/mo</span></div>}{annual&&plan.priceAnnual!==null&&<div className="text-xs text-green-400 font-bold mt-1">Billed yearly · Save 30%</div>}</div>
                   <ul className="space-y-3 mb-8 flex-1">{plan.features.map((feat,fi)=>(<li key={fi} className="flex items-center gap-2.5 text-sm text-[#94A3B8]"><div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0" style={{background:`${C}20`}}><Check className="w-2.5 h-2.5" style={{color:C}} strokeWidth={3}/></div>{feat}</li>))}</ul>
                   <a href={plan.link} className="block w-full py-3.5 rounded-2xl font-bold text-sm text-center transition-all hover:scale-[1.02]" style={plan.highlight?{background:`linear-gradient(135deg,${C},${C2})`,color:"#000",boxShadow:`0 8px 30px ${C}40`}:{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",color:"#94A3B8"}}>{plan.cta} <ChevronRight className="inline w-3.5 h-3.5"/></a>
                 </div>

@@ -2,22 +2,30 @@ import { motion, useInView, useMotionValue, useSpring, useTransform, AnimatePres
 import { useRef, useEffect, useState } from "react";
 import { Check, Zap, ArrowRight, Star } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
+import { useCurrency } from "@/contexts/CurrencyContext";
 import type { HostingPlan } from "@/lib/defaultContent";
 
-function AnimatedPrice({ to }: { to: number }) {
+function AnimatedPrice({ pkrAmount }: { pkrAmount: number }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
+  const { formatPrice, currency, rates } = useCurrency();
+  const rate = rates[currency.code] ?? 1;
+  const targetVal = pkrAmount * rate;
   const count = useMotionValue(0);
   const spring = useSpring(count, { duration: 1000, bounce: 0 });
-  const display = useTransform(spring, (v) => v.toFixed(2));
-  useEffect(() => { if (isInView) count.set(to); }, [isInView, to, count]);
+  const display = useTransform(spring, (v) => {
+    if (currency.code === "PKR" || targetVal >= 100) return Math.round(v).toLocaleString();
+    return v.toFixed(2);
+  });
+  useEffect(() => { if (isInView) count.set(targetVal); }, [isInView, targetVal]);
   return <motion.span ref={ref}>{display}</motion.span>;
 }
 
 function PlanCard({ plan, index, isAnnual }: { plan: HostingPlan; index: number; isAnnual: boolean }) {
-  const price = plan.priceMonthly
+  const { currency } = useCurrency();
+  const pkrPrice = plan.priceMonthly
     ? isAnnual
-      ? plan.priceMonthly * 0.7
+      ? (plan.priceAnnual ?? plan.priceMonthly * 0.7)
       : plan.priceMonthly
     : null;
 
@@ -70,12 +78,12 @@ function PlanCard({ plan, index, isAnnual }: { plan: HostingPlan; index: number;
         </div>
 
         <div className="mb-6">
-          {price !== null ? (
+          {pkrPrice !== null ? (
             <>
               <div className="flex items-end gap-0.5 leading-none">
-                <span className="text-2xl font-bold text-[#00C2C8] leading-none mb-1">$</span>
-                <span className="text-6xl font-display font-black text-white tracking-tighter leading-none">
-                  <AnimatedPrice to={price} />
+                <span className="text-lg font-bold text-[#00C2C8] leading-none mb-2">{currency.symbol}</span>
+                <span className="text-5xl font-display font-black text-white tracking-tighter leading-none">
+                  <AnimatedPrice pkrAmount={pkrPrice} />
                 </span>
                 <span className="text-[#475569] text-sm font-medium leading-none mb-2 ml-1">/mo</span>
               </div>

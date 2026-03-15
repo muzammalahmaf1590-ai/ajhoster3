@@ -206,7 +206,7 @@ Ajhoster key details:
 - Email: technical@ajhoster.com  
 - Services: Shared Hosting, VPS Hosting, WordPress Hosting, Reseller Hosting
 - Features: LiteSpeed servers, NVMe SSD, free SSL, 99.9% uptime SLA, daily backups, 6 global data centers
-- Starting price: $2.99/mo
+- Starting price: PKR 829/mo (prices shown in user's local currency on the website)
 - Portal: dashboard.ajhoster.com`;
 
 const WELCOME_MESSAGE: Message = {

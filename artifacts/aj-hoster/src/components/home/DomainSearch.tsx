@@ -1,18 +1,19 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, CheckCircle2, XCircle, AlertCircle, Globe, ArrowRight, Zap } from "lucide-react";
 import { useState, useRef } from "react";
+import { useCurrency } from "@/contexts/CurrencyContext";
 
 const TLDS = [".com", ".net", ".org", ".pk", ".info", ".co", ".io", ".tech"];
 
-const TLD_PRICES: Record<string, string> = {
-  ".com": "9.99",
-  ".net": "10.99",
-  ".org": "8.99",
-  ".pk": "3.99",
-  ".info": "5.99",
-  ".co": "24.99",
-  ".io": "39.99",
-  ".tech": "9.99",
+const TLD_PRICES_PKR: Record<string, number> = {
+  ".com": 2775,
+  ".net": 3055,
+  ".org": 2498,
+  ".pk": 1110,
+  ".info": 1665,
+  ".co": 6942,
+  ".io": 11110,
+  ".tech": 2775,
 };
 
 type ResultState = {
@@ -20,15 +21,10 @@ type ResultState = {
   loading: boolean;
 };
 
-const POPULAR = [
-  { tld: ".com", price: "$9.99" },
-  { tld: ".pk", price: "$3.99" },
-  { tld: ".io", price: "$39.99" },
-  { tld: ".net", price: "$10.99" },
-  { tld: ".tech", price: "$9.99" },
-];
+const POPULAR_TLDS = [".com", ".pk", ".io", ".net", ".tech"];
 
 export function DomainSearch() {
+  const { formatPrice } = useCurrency();
   const [domain, setDomain] = useState("");
   const [hasSearched, setHasSearched] = useState(false);
   const [results, setResults] = useState<Record<string, ResultState>>({});
@@ -155,7 +151,7 @@ export function DomainSearch() {
           {/* Popular TLD pills below input */}
           <div className="flex flex-wrap items-center gap-2 mt-3 px-1">
             <span className="text-[#3A4A6B] text-xs font-bold uppercase tracking-wider">Popular:</span>
-            {POPULAR.map(({ tld, price }) => (
+            {POPULAR_TLDS.map((tld) => (
               <button
                 key={tld}
                 type="button"
@@ -168,7 +164,7 @@ export function DomainSearch() {
                 }}
                 className="px-3 py-1 rounded-lg bg-[#0E1628] border border-[#1E2D4A] hover:border-[#00C4CA]/50 hover:text-[#00C4CA] text-[#94A3B8] text-xs font-bold transition-all"
               >
-                {tld} <span className="opacity-60">{price}</span>
+                {tld} <span className="opacity-60">{formatPrice(TLD_PRICES_PKR[tld] ?? 0)}</span>
               </button>
             ))}
           </div>
@@ -292,7 +288,7 @@ export function DomainSearch() {
                       {/* Price */}
                       {isAvailable && (
                         <div className="shrink-0 text-right hidden md:block">
-                          <span className="text-white font-extrabold">${TLD_PRICES[tld]}</span>
+                          <span className="text-white font-extrabold">{formatPrice(TLD_PRICES_PKR[tld] ?? 0)}</span>
                           <span className="text-[#4A5A7A] text-xs">/yr</span>
                         </div>
                       )}

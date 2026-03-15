@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ContentProvider } from "@/contexts/ContentContext";
+import { CurrencyProvider } from "@/contexts/CurrencyContext";
 import HomePage from "@/pages/HomePage";
 import SharedHostingPage from "@/pages/SharedHostingPage";
 import VPSHostingPage from "@/pages/VPSHostingPage";
@@ -45,11 +46,13 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <ContentProvider>
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <Router />
-          </WouterRouter>
-          <ChatBot />
-          <Toaster />
+          <CurrencyProvider>
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Router />
+            </WouterRouter>
+            <ChatBot />
+            <Toaster />
+          </CurrencyProvider>
         </ContentProvider>
       </TooltipProvider>
     </QueryClientProvider>

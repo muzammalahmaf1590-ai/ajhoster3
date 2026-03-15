@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Check, Briefcase, ArrowRight, Users, Settings, Globe, Shield, Zap, ChevronRight, BarChart3, Lock, DollarSign, Headphones, Package, TrendingUp, Sparkles } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
+import { useCurrency } from "@/contexts/CurrencyContext";
 
 const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } };
 const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
@@ -44,10 +45,10 @@ function Hero() {
               <div className="relative rounded-3xl overflow-hidden" style={{ background:"rgba(5,8,16,0.97)", backdropFilter:"blur(20px)", border:"1px solid rgba(255,255,255,0.08)" }}>
                 <div className="flex items-center justify-between px-5 py-4 border-b border-white/5" style={{background:"rgba(255,255,255,0.02)"}}><div className="flex items-center gap-2.5"><Briefcase className="w-4 h-4" style={{color:A}}/><span className="text-xs text-[#64748B]">Reseller Dashboard</span></div><span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{background:`${A}15`,color:A}}>WHM / cPanel</span></div>
                 <div className="p-5 grid grid-cols-2 gap-3 border-b border-white/5">
-                  {[{v:"47",l:"Active Clients",c:A},{v:"$1,240",l:"Monthly Revenue",c:"#10B981"},{v:"100%",l:"Profit Yours",c:"#60A5FA"},{v:"Private",l:"Brand Label",c:A2}].map((s,i)=>(<motion.div key={i} initial={{opacity:0,scale:0.8}} animate={{opacity:1,scale:1}} transition={{delay:0.8+i*0.1}} className="text-center p-3 rounded-xl" style={{background:`${s.c}10`,border:`1px solid ${s.c}25`}}><div className="text-xl font-black" style={{color:s.c}}>{s.v}</div><div className="text-[10px] text-[#475569] mt-0.5">{s.l}</div></motion.div>))}
+                  {[{v:"47",l:"Active Clients",c:A},{v:"₨3,45,200",l:"Monthly Revenue",c:"#10B981"},{v:"100%",l:"Profit Yours",c:"#60A5FA"},{v:"Private",l:"Brand Label",c:A2}].map((s,i)=>(<motion.div key={i} initial={{opacity:0,scale:0.8}} animate={{opacity:1,scale:1}} transition={{delay:0.8+i*0.1}} className="text-center p-3 rounded-xl" style={{background:`${s.c}10`,border:`1px solid ${s.c}25`}}><div className="text-xl font-black" style={{color:s.c}}>{s.v}</div><div className="text-[10px] text-[#475569] mt-0.5">{s.l}</div></motion.div>))}
                 </div>
                 <div className="p-5 space-y-3">
-                  {[{l:"Active Client Accounts",v:"47 / 50",p:94,c:A},{l:"Disk Space",v:"62 / 100 GB",p:62,c:"#10B981"},{l:"Monthly Revenue",v:"$1,240 MRR",p:80,c:"#60A5FA"}].map((bar,i)=>(<motion.div key={i} initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} transition={{delay:0.9+i*0.12}}><div className="flex justify-between text-xs mb-1.5"><span className="text-[#64748B]">{bar.l}</span><span style={{color:bar.c}} className="font-bold">{bar.v}</span></div><div className="h-1.5 rounded-full" style={{background:"rgba(255,255,255,0.05)"}}><motion.div className="h-full rounded-full" style={{background:`linear-gradient(90deg,${bar.c},${bar.c}80)`}} initial={{width:0}} animate={{width:`${bar.p}%`}} transition={{delay:1.2+i*0.15,duration:1.2,ease:"easeOut"}}/></div></motion.div>))}
+                  {[{l:"Active Client Accounts",v:"47 / 50",p:94,c:A},{l:"Disk Space",v:"62 / 100 GB",p:62,c:"#10B981"},{l:"Monthly Revenue",v:"₨3,45,200 MRR",p:80,c:"#60A5FA"}].map((bar,i)=>(<motion.div key={i} initial={{opacity:0,x:20}} animate={{opacity:1,x:0}} transition={{delay:0.9+i*0.12}}><div className="flex justify-between text-xs mb-1.5"><span className="text-[#64748B]">{bar.l}</span><span style={{color:bar.c}} className="font-bold">{bar.v}</span></div><div className="h-1.5 rounded-full" style={{background:"rgba(255,255,255,0.05)"}}><motion.div className="h-full rounded-full" style={{background:`linear-gradient(90deg,${bar.c},${bar.c}80)`}} initial={{width:0}} animate={{width:`${bar.p}%`}} transition={{delay:1.2+i*0.15,duration:1.2,ease:"easeOut"}}/></div></motion.div>))}
                 </div>
               </div>
             </div>
@@ -95,6 +96,7 @@ function HowItWorks() {
 
 function Plans() {
   const { content } = useContent();
+  const { formatPrice } = useCurrency();
   const { plansSection, plans } = content.resellerHosting;
   const [annual, setAnnual] = useState(false);
   return (
@@ -116,7 +118,7 @@ function Plans() {
                 {plan.highlight&&<div className="text-center py-1.5 text-[11px] font-black uppercase tracking-widest" style={{background:`linear-gradient(135deg,${A},${A2})`,color:"#000"}}>⭐ Most Popular</div>}
                 <div className="p-6 flex flex-col flex-1">
                   <h3 className="text-white font-black text-xl mb-1">{plan.name}</h3><p className="text-[#475569] text-xs mb-6">{plan.tagline}</p>
-                  <div className="mb-6">{plan.priceMonthly===null?<div className="text-3xl font-black text-white">Custom</div>:<div className="flex items-end gap-1"><span className="text-5xl font-black text-white">${annual&&plan.priceAnnual!==null?plan.priceAnnual:plan.priceMonthly}</span><span className="text-[#475569] text-sm mb-2">/mo</span></div>}{annual&&plan.priceAnnual!==null&&<div className="text-xs text-green-400 font-bold mt-1">Billed yearly · Save 30%</div>}</div>
+                  <div className="mb-6">{plan.priceMonthly===null?<div className="text-3xl font-black text-white">Custom</div>:<div className="flex items-end gap-1"><span className="text-5xl font-black text-white">{formatPrice(annual&&plan.priceAnnual!==null?plan.priceAnnual:(plan.priceMonthly??0))}</span><span className="text-[#475569] text-sm mb-2">/mo</span></div>}{annual&&plan.priceAnnual!==null&&<div className="text-xs text-green-400 font-bold mt-1">Billed yearly · Save 30%</div>}</div>
                   <ul className="space-y-3 mb-8 flex-1">{plan.features.map((feat,fi)=>(<li key={fi} className="flex items-center gap-2.5 text-sm text-[#94A3B8]"><div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0" style={{background:`${A}20`}}><Check className="w-2.5 h-2.5" style={{color:A}} strokeWidth={3}/></div>{feat}</li>))}</ul>
                   <a href={plan.link} className="block w-full py-3.5 rounded-2xl font-bold text-sm text-center transition-all hover:scale-[1.02]" style={plan.highlight?{background:`linear-gradient(135deg,${A},${A2})`,color:"#000",boxShadow:`0 8px 30px ${A}40`}:{background:"rgba(255,255,255,0.04)",border:"1px solid rgba(255,255,255,0.1)",color:"#94A3B8"}}>{plan.cta} <ChevronRight className="inline w-3.5 h-3.5"/></a>
                 </div>
@@ -205,7 +207,7 @@ function BusinessTools() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const flow = [
-    { icon: Package, label: "Choose Plan", sub: "From $19.99/mo", c: A },
+    { icon: Package, label: "Choose Plan", sub: "From ₨5,555/mo", c: A },
     { icon: Users, label: "Get Clients", sub: "10–100+", c: A2 },
     { icon: DollarSign, label: "Charge Clients", sub: "Set your price", c: "#10B981" },
     { icon: TrendingUp, label: "Keep Profit", sub: "100% yours", c: "#60A5FA" },
@@ -244,18 +246,18 @@ function BusinessTools() {
         <motion.div initial={{opacity:0,y:20}} animate={inView?{opacity:1,y:0}:{}} transition={{delay:0.5,duration:0.7}} className="relative overflow-hidden p-8 rounded-3xl mb-12" style={{ background:"linear-gradient(135deg,rgba(20,12,0,0.95),rgba(5,8,16,0.9))", border:`1px solid ${A}25`, boxShadow:`0 20px 60px ${A}10` }}>
           <div className="absolute inset-0" style={{ background:`radial-gradient(circle at 100% 0%,${A}08,transparent 50%)` }}/>
           <div className="relative z-10">
-            <div className="text-xs font-black uppercase tracking-widest mb-6" style={{color:A}}>💰 Example Monthly Earnings at $15/client</div>
+            <div className="text-xs font-black uppercase tracking-widest mb-6" style={{color:A}}>💰 Example Monthly Earnings at ₨4,000/client</div>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              {[{c:10,cost:19.99,earn:150,profit:130},{c:20,cost:19.99,earn:300,profit:280},{c:50,cost:29.99,earn:750,profit:720},{c:100,cost:49.99,earn:1500,profit:1450}].map((row,i)=>(
+              {[{c:10,profit:34445},{c:20,profit:74445},{c:50,profit:191670},{c:100,profit:386112}].map((row,i)=>(
                 <div key={i} className="p-5 rounded-2xl text-center" style={{ background:`${A}08`, border:`1px solid ${A}15` }}>
                   <div className="text-2xl font-black text-white mb-1">{row.c}</div>
                   <div className="text-[10px] text-[#64748B] mb-3">clients</div>
-                  <div className="text-xl font-black" style={{color:"#10B981"}}>${row.profit}/mo</div>
+                  <div className="text-xl font-black" style={{color:"#10B981"}}>₨{row.profit.toLocaleString()}/mo</div>
                   <div className="text-[10px] text-[#64748B]">est. profit</div>
                 </div>
               ))}
             </div>
-            <p className="text-[10px] text-[#475569] mt-4 text-center">*Estimates based on charging $15/client/mo. Actual margins depend on your pricing strategy.</p>
+            <p className="text-[10px] text-[#475569] mt-4 text-center">*Estimates based on charging ₨4,000/client/mo. Actual margins depend on your pricing strategy.</p>
           </div>
         </motion.div>
 
@@ -288,7 +290,7 @@ function ResellerCTA() {
       name: "Starter Partner",
       tag: "Begin Here",
       clients: "1–20",
-      earn: "$200–$600",
+      earn: "₨56,000–₨1,67,000",
       earnPct: 42,
       color: "#60A5FA",
       features: ["Up to 20 cPanel accounts","White label cPanel/WHM","Private nameservers","Email support","Free SSL for all clients"],
@@ -299,7 +301,7 @@ function ResellerCTA() {
       name: "Growth Partner",
       tag: "⭐ Most Popular",
       clients: "21–60",
-      earn: "$700–$1,800",
+      earn: "₨1,95,000–₨5,00,000",
       earnPct: 72,
       color: A,
       features: ["Up to 60 cPanel accounts","Priority partner support","WHMCS billing included","Custom cPanel theme","Dedicated account manager"],
@@ -310,7 +312,7 @@ function ResellerCTA() {
       name: "Enterprise Partner",
       tag: "Maximum Earnings",
       clients: "60+",
-      earn: "$2,000+",
+      earn: "₨5,56,000+",
       earnPct: 100,
       color: A2,
       features: ["Unlimited cPanel accounts","SLA-backed uptime","Direct infrastructure line","Co-branded marketing kit","Custom pricing negotiable"],
@@ -321,7 +323,7 @@ function ResellerCTA() {
 
   const trust = [
     { val: "1,200+", label: "Active Partners", c: A },
-    { val: "$2,400", label: "Avg Monthly Profit", c: "#10B981" },
+    { val: "₨6,65,000", label: "Avg Monthly Profit", c: "#10B981" },
     { val: "< 60s", label: "Account Setup", c: "#60A5FA" },
     { val: "5★", label: "Partner Rating", c: A2 },
   ];

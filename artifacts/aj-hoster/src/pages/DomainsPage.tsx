@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Search, Globe, Lock, RefreshCw, Mail, Shield, ArrowRight, Check, Zap, ChevronRight } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
+import { useCurrency } from "@/contexts/CurrencyContext";
 
 // ── 1. HERO ───────────────────────────────────────────────────────────────────
 function Hero() {
@@ -68,6 +69,7 @@ function Hero() {
 // ── 2. TLD PRICING ────────────────────────────────────────────────────────────
 function TLDPricing() {
   const { content } = useContent();
+  const { formatPrice } = useCurrency();
   const { tldSection, tlds } = content.domains;
 
   return (
@@ -101,15 +103,15 @@ function TLDPricing() {
                 <span className="text-white font-mono font-bold">{tld.ext}</span>
               </div>
               <div className="text-center">
-                <span className="text-[#00C2C8] font-bold">{tld.register}</span>
+                <span className="text-[#00C2C8] font-bold">{formatPrice(tld.register)}</span>
                 <span className="text-[#475569] text-xs">/yr</span>
               </div>
               <div className="text-center">
-                <span className="text-[#94A3B8] font-medium">{tld.renew}</span>
+                <span className="text-[#94A3B8] font-medium">{formatPrice(tld.renew)}</span>
                 <span className="text-[#475569] text-xs">/yr</span>
               </div>
               <div className="text-center">
-                <span className="text-[#94A3B8] font-medium">{tld.transfer}</span>
+                <span className="text-[#94A3B8] font-medium">{formatPrice(tld.transfer)}</span>
                 <span className="text-[#475569] text-xs">/yr</span>
               </div>
             </motion.div>
