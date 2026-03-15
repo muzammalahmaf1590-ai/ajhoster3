@@ -3,77 +3,90 @@ import { useRef, useState } from "react";
 import { TopBar } from "@/components/layout/TopBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Check, Briefcase, ArrowRight, Star, Users, Settings, Globe, Shield, Zap, ChevronRight, BarChart3, Lock, DollarSign, Headphones, Package, TrendingUp } from "lucide-react";
+import { Check, Briefcase, ArrowRight, Star, Users, Settings, Globe, Shield, Zap, ChevronRight, BarChart3, Lock, DollarSign, Headphones, Package, TrendingUp, Sparkles } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
 
-const fadeUp = { hidden: { opacity: 0, y: 32 }, visible: { opacity: 1, y: 0 } };
-const fadeIn = { hidden: { opacity: 0 }, visible: { opacity: 1 } };
+const fadeUp = { hidden: { opacity: 0, y: 40 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } } };
+const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
+const A = "#F59E0B";
+const A2 = "#EF4444";
 
 function Hero() {
   const { content } = useContent();
   const h = content.resellerHosting.hero;
   return (
-    <section className="min-h-[88vh] bg-[#080E1B] flex items-center relative overflow-hidden pt-28">
+    <section className="min-h-screen bg-[#020509] flex items-center relative overflow-hidden pt-24">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(245,158,11,1) 1px,transparent 1px),linear-gradient(90deg,rgba(245,158,11,1) 1px,transparent 1px)", backgroundSize: "50px 50px" }} />
-        <div className="absolute top-1/3 right-1/4 w-[900px] h-[500px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#F59E0B 0%,transparent 70%)", filter: "blur(100px)" }} />
-        <motion.div animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-24 left-24 w-40 h-40 rounded-full border border-amber-500/15" />
+        <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.12, 0.25, 0.12] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-40 right-1/3 w-[700px] h-[700px] rounded-full" style={{ background: `radial-gradient(circle, ${A}30 0%, transparent 70%)`, filter: "blur(80px)" }} />
+        <motion.div animate={{ scale: [1.2, 1, 1.2], opacity: [0.08, 0.15, 0.08] }} transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full" style={{ background: `radial-gradient(circle, ${A2}20 0%, transparent 70%)`, filter: "blur(80px)" }} />
+        <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)`, backgroundSize: "32px 32px" }} />
+        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent 60%, #020509 100%)" }} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-14 items-center">
-          <div>
-            <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ duration: 0.5 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-widest mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" /> {h.badge}
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <motion.div initial="hidden" animate="visible" variants={stagger}>
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full mb-8 text-xs font-bold uppercase tracking-widest"
+              style={{ background: `linear-gradient(135deg, ${A}20, ${A}08)`, border: `1px solid ${A}40`, color: A, boxShadow: `0 0 20px ${A}15` }}>
+              <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: A }} /><span className="relative inline-flex rounded-full h-2 w-2" style={{ background: A }} /></span>
+              {h.badge}
             </motion.div>
-            <motion.h1 variants={fadeUp} initial="hidden" animate="visible" transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-black text-white leading-tight mb-5">
-              {h.title1}<br /><span style={{ background: "linear-gradient(135deg,#F59E0B,#EF4444)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{h.title2}</span>
+            <motion.h1 variants={fadeUp} className="text-5xl md:text-7xl font-black text-white leading-[1.05] tracking-tight mb-6">
+              {h.title1}<br />
+              <span style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{h.title2}</span>
             </motion.h1>
-            <motion.p variants={fadeIn} initial="hidden" animate="visible" transition={{ delay: 0.2 }} className="text-[#94A3B8] text-base mb-7 max-w-lg leading-relaxed">{h.subtitle}</motion.p>
-            <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ delay: 0.3 }} className="flex flex-wrap gap-3 mb-8">
-              <a href={h.primaryLink} className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all shadow-lg shadow-amber-500/20" style={{ background: "linear-gradient(135deg,#F59E0B,#EF4444)" }}>
-                <Briefcase className="w-4 h-4" /> {h.primaryText} <ArrowRight className="w-4 h-4" />
+            <motion.p variants={fadeUp} className="text-[#94A3B8] text-lg mb-8 max-w-lg leading-relaxed">{h.subtitle}</motion.p>
+            <motion.div variants={fadeUp} className="flex flex-wrap gap-3 mb-10">
+              <a href={h.primaryLink} className="group relative flex items-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-sm text-black overflow-hidden"
+                style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, boxShadow: `0 0 30px ${A}50` }}>
+                <Briefcase className="w-4 h-4" /> {h.primaryText} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </a>
-              <a href={h.secondaryLink} className="flex items-center gap-2 px-7 py-3.5 rounded-xl font-bold text-sm text-amber-400 border border-amber-500/30 hover:bg-amber-500/10 transition-all">{h.secondaryText}</a>
+              <a href={h.secondaryLink} className="flex items-center gap-2 px-7 py-3.5 rounded-2xl font-bold text-sm hover:bg-white/5 transition-all"
+                style={{ border: "1px solid rgba(255,255,255,0.12)", color: "#CBD5E1" }}>
+                {h.secondaryText}
+              </a>
             </motion.div>
-            <motion.div variants={fadeIn} initial="hidden" animate="visible" transition={{ delay: 0.4 }} className="grid grid-cols-2 gap-2 max-w-md">
-              {h.features.map((feat, i) => (
-                <div key={i} className="flex items-center gap-2 text-sm text-[#94A3B8]">
-                  <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" strokeWidth={2.5} /> {feat}
+            <motion.div variants={fadeUp} className="grid grid-cols-2 gap-2.5 max-w-sm">
+              {h.features.map((f, i) => (
+                <div key={i} className="flex items-center gap-2 text-sm text-[#64748B]">
+                  <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0" style={{ background: `${A}20` }}>
+                    <Check className="w-2.5 h-2.5" style={{ color: A }} strokeWidth={3} />
+                  </div>
+                  {f}
                 </div>
               ))}
             </motion.div>
-          </div>
-          <motion.div variants={fadeUp} initial="hidden" animate="visible" transition={{ delay: 0.35, duration: 0.6 }} className="relative hidden lg:block">
-            <div className="rounded-2xl overflow-hidden border border-amber-500/20 shadow-2xl shadow-amber-500/10" style={{ background: "linear-gradient(135deg,#0D1526,#080E1B)" }}>
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/5">
-                <div className="flex items-center gap-2">
-                  <Briefcase className="w-4 h-4 text-amber-400" />
-                  <span className="text-xs text-[#94A3B8]">Reseller Dashboard</span>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.4, duration: 0.8, ease: [0.22, 1, 0.36, 1] }} className="hidden lg:block">
+            <div className="relative">
+              <div className="absolute -inset-1 rounded-3xl" style={{ background: `linear-gradient(135deg, ${A}50, transparent, ${A2}30)`, filter: "blur(1px)" }} />
+              <div className="relative rounded-3xl overflow-hidden" style={{ background: "rgba(5,8,16,0.97)", backdropFilter: "blur(20px)", border: "1px solid rgba(255,255,255,0.08)" }}>
+                <div className="flex items-center justify-between px-5 py-4 border-b border-white/5" style={{ background: "rgba(255,255,255,0.02)" }}>
+                  <div className="flex items-center gap-2.5">
+                    <Briefcase className="w-4 h-4" style={{ color: A }} />
+                    <span className="text-xs text-[#64748B]">Reseller Dashboard</span>
+                  </div>
+                  <span className="text-xs font-bold px-2 py-0.5 rounded-full" style={{ background: `${A}15`, color: A }}>WHM / cPanel</span>
                 </div>
-                <span className="text-xs text-amber-400 font-bold">WHM / cPanel</span>
-              </div>
-              <div className="p-6 space-y-4">
-                {[
-                  { label: "Active Client Accounts", val: "47 / 50", pct: 94, color: "#F59E0B" },
-                  { label: "Disk Space Used", val: "62 / 100 GB", pct: 62, color: "#10B981" },
-                  { label: "Monthly Revenue", val: "$1,240", pct: 80, color: "#60A5FA" },
-                ].map((s, i) => (
-                  <motion.div key={i} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.7 + i * 0.13 }}>
-                    <div className="flex justify-between text-xs mb-1.5">
-                      <span className="text-[#94A3B8]">{s.label}</span>
-                      <span className="font-bold" style={{ color: s.color }}>{s.val}</span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-white/5">
-                      <motion.div className="h-full rounded-full" style={{ background: s.color }} initial={{ width: 0 }} animate={{ width: `${s.pct}%` }} transition={{ delay: 1 + i * 0.13, duration: 1, ease: "easeOut" }} />
-                    </div>
-                  </motion.div>
-                ))}
-                <div className="grid grid-cols-2 gap-3 pt-2">
-                  {[{ v: "100%", l: "Profit Yours" }, { v: "Private", l: "Brand Name" }, { v: "Free", l: "SSL for Clients" }, { v: "24/7", l: "Backend Support" }].map((s, i) => (
-                    <motion.div key={i} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 1.3 + i * 0.08 }}
-                      className="text-center p-3 rounded-xl border border-white/5" style={{ background: "rgba(245,158,11,0.05)" }}>
-                      <div className="text-sm font-black text-amber-400">{s.v}</div>
-                      <div className="text-[10px] text-[#64748B]">{s.l}</div>
+                <div className="p-5 grid grid-cols-2 gap-3 border-b border-white/5">
+                  {[{ v: "47", l: "Active Clients", c: A }, { v: "$1,240", l: "Monthly Revenue", c: "#10B981" }, { v: "100%", l: "Profit Yours", c: "#60A5FA" }, { v: "Private", l: "Brand Label", c: A2 }].map((s, i) => (
+                    <motion.div key={i} initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.8 + i * 0.1 }}
+                      className="text-center p-3 rounded-xl" style={{ background: `${s.c}10`, border: `1px solid ${s.c}25` }}>
+                      <div className="text-xl font-black" style={{ color: s.c }}>{s.v}</div>
+                      <div className="text-[10px] text-[#475569] mt-0.5">{s.l}</div>
+                    </motion.div>
+                  ))}
+                </div>
+                <div className="p-5 space-y-3">
+                  {[{ l: "Active Client Accounts", v: "47 / 50", p: 94, c: A }, { l: "Disk Space", v: "62 / 100 GB", p: 62, c: "#10B981" }, { l: "Monthly Revenue", v: "$1,240 MRR", p: 80, c: "#60A5FA" }].map((bar, i) => (
+                    <motion.div key={i} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.9 + i * 0.12 }}>
+                      <div className="flex justify-between text-xs mb-1.5"><span className="text-[#64748B]">{bar.l}</span><span style={{ color: bar.c }} className="font-bold">{bar.v}</span></div>
+                      <div className="h-1.5 rounded-full" style={{ background: "rgba(255,255,255,0.05)" }}>
+                        <motion.div className="h-full rounded-full" style={{ background: `linear-gradient(90deg, ${bar.c}, ${bar.c}80)` }}
+                          initial={{ width: 0 }} animate={{ width: `${bar.p}%` }} transition={{ delay: 1.2 + i * 0.15, duration: 1.2, ease: "easeOut" }} />
+                      </div>
                     </motion.div>
                   ))}
                 </div>
@@ -88,37 +101,45 @@ function Hero() {
 
 function HowItWorks() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-100px" });
   const steps = [
-    { num: "01", icon: Package, title: "Choose a Reseller Plan", desc: "Pick the plan that fits your growth stage. Start small with 20 accounts and scale all the way to unlimited.", color: "#F59E0B" },
-    { num: "02", icon: Settings, title: "Brand It as Your Own", desc: "Upload your logo, set your company name in WHM, create custom packages, and set your own pricing in minutes.", color: "#EF4444" },
-    { num: "03", icon: Users, title: "Onboard Your Clients", desc: "Create cPanel accounts for each client. They see only your brand — Ajhoster is completely invisible to them.", color: "#10B981" },
-    { num: "04", icon: DollarSign, title: "Keep 100% of Profit", desc: "You set the prices, you collect the payments, you keep everything. Bill monthly or annually — your business, your rules.", color: "#60A5FA" },
+    { num: "01", icon: Package, title: "Choose a Plan", desc: "Pick the reseller plan that fits your growth. Start small with 20 accounts and scale to unlimited.", color: A },
+    { num: "02", icon: Settings, title: "Brand as Your Own", desc: "Upload your logo, set your company name in WHM, create custom packages, and set your own pricing in minutes.", color: "#EC4899" },
+    { num: "03", icon: Users, title: "Onboard Your Clients", desc: "Create cPanel accounts for each client. They only see your brand — Ajhoster is completely invisible.", color: "#10B981" },
+    { num: "04", icon: DollarSign, title: "Keep 100% Profit", desc: "Set your own prices, collect payments your way, keep everything. Bill monthly or annually — your rules.", color: "#60A5FA" },
   ];
   return (
-    <section ref={ref} className="py-24 bg-[#050810] border-y border-white/5">
+    <section ref={ref} className="py-28" style={{ background: "linear-gradient(180deg, #020509 0%, #0A0602 100%)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <motion.p variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} className="text-amber-400 text-xs font-bold uppercase tracking-widest mb-3">Getting Started</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-black text-white mb-4">
-            Your Hosting Business<br /><span style={{ background: "linear-gradient(135deg,#F59E0B,#EF4444)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Live in 4 Steps</span>
+        <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger} className="text-center mb-16">
+          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5" style={{ background: `${A}12`, border: `1px solid ${A}25`, color: A }}>Getting Started</motion.div>
+          <motion.h2 variants={fadeUp} className="text-4xl md:text-6xl font-black text-white mb-4 tracking-tight">
+            Your Business Live in{" "}
+            <span style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>4 Steps</span>
           </motion.h2>
-          <motion.p variants={fadeIn} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.2 }} className="text-[#64748B] max-w-xl mx-auto">We handle all the infrastructure. You focus on winning clients and growing your recurring revenue.</motion.p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <motion.p variants={fadeUp} className="text-[#64748B] max-w-xl mx-auto text-lg">We handle all the infrastructure. You focus on winning clients and growing your recurring revenue.</motion.p>
+        </motion.div>
+        <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {steps.map((s, i) => (
-            <motion.div key={i} variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: i * 0.12 }}
-              whileHover={{ y: -4 }}
-              className="relative p-7 rounded-2xl border border-white/5 hover:border-amber-500/25 transition-all group" style={{ background: "rgba(13,21,38,0.7)" }}>
-              <div className="text-6xl font-black absolute top-5 right-5 select-none" style={{ color: `${s.color}10` }}>{s.num}</div>
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform" style={{ background: `${s.color}15` }}>
-                <s.icon className="w-7 h-7" style={{ color: s.color }} />
+            <motion.div key={i} variants={fadeUp} whileHover={{ y: -6 }}
+              className="relative group p-8 rounded-3xl overflow-hidden"
+              style={{ background: "linear-gradient(135deg, rgba(10,16,30,0.95), rgba(5,8,16,0.9))", border: "1px solid rgba(255,255,255,0.06)" }}>
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ background: `radial-gradient(circle at 50% 0%, ${s.color}12, transparent 60%)` }} />
+              <div className="absolute top-5 right-5 text-6xl font-black select-none" style={{ color: `${s.color}10` }}>{s.num}</div>
+              <div className="relative z-10">
+                <div className="relative mb-6">
+                  <div className="absolute inset-0 rounded-2xl" style={{ background: `linear-gradient(135deg, ${s.color}, ${s.color}80)`, filter: "blur(10px)", opacity: 0.4 }} />
+                  <div className="relative w-14 h-14 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300"
+                    style={{ background: `linear-gradient(135deg, ${s.color}30, ${s.color}10)`, border: `1px solid ${s.color}40` }}>
+                    <s.icon className="w-7 h-7" style={{ color: s.color }} />
+                  </div>
+                </div>
+                <h3 className="text-white font-black text-lg mb-3">{s.title}</h3>
+                <p className="text-[#64748B] text-sm leading-relaxed">{s.desc}</p>
               </div>
-              <h3 className="text-white font-black text-base mb-2">{s.title}</h3>
-              <p className="text-[#64748B] text-sm leading-relaxed">{s.desc}</p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -129,53 +150,72 @@ function Plans() {
   const { plansSection, plans } = content.resellerHosting;
   const [annual, setAnnual] = useState(false);
   return (
-    <section id="reseller-plans" className="py-24 bg-[#080E1B]">
+    <section id="reseller-plans" className="py-28" style={{ background: "linear-gradient(180deg, #0A0602 0%, #020509 100%)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
-          <motion.p variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} className="text-amber-400 text-xs font-bold uppercase tracking-widest mb-3">Pricing</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-black text-white mb-4">{plansSection.title}</motion.h2>
-          <motion.p variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-[#64748B] max-w-xl mx-auto mb-8">{plansSection.subtitle}</motion.p>
-          <motion.div variants={fadeIn} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: 0.25 }} className="inline-flex items-center bg-[#0D1526] border border-white/10 rounded-xl p-1.5 gap-1">
-            <button onClick={() => setAnnual(false)} className={`px-6 py-2 rounded-lg text-sm font-bold transition-all ${!annual ? "bg-amber-500 text-black" : "text-[#64748B] hover:text-white"}`}>Monthly</button>
-            <button onClick={() => setAnnual(true)} className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${annual ? "bg-amber-500 text-black" : "text-[#64748B] hover:text-white"}`}>
-              Annual {!annual && <span className="text-xs text-green-400 font-bold">Save 30%</span>}
-            </button>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
+          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5" style={{ background: `${A}12`, border: `1px solid ${A}25`, color: A }}>
+            <Sparkles className="w-3 h-3" /> Reseller Pricing
           </motion.div>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <motion.h2 variants={fadeUp} className="text-4xl md:text-6xl font-black text-white mb-4 tracking-tight">{plansSection.title}</motion.h2>
+          <motion.p variants={fadeUp} className="text-[#64748B] max-w-xl mx-auto text-lg mb-8">{plansSection.subtitle}</motion.p>
+          <motion.div variants={fadeUp} className="inline-flex items-center p-1 rounded-2xl gap-1" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}>
+            {["Monthly", "Annual"].map((label, i) => (
+              <button key={i} onClick={() => setAnnual(i === 1)} className="relative px-6 py-2.5 rounded-xl text-sm font-bold transition-all">
+                {((i === 0 && !annual) || (i === 1 && annual)) && (
+                  <motion.div layoutId="resellerPlanTab" className="absolute inset-0 rounded-xl" style={{ background: `linear-gradient(135deg, ${A}, ${A2})` }} />
+                )}
+                <span className="relative z-10" style={{ color: ((i === 0 && !annual) || (i === 1 && annual)) ? "#000" : "#64748B" }}>{label}</span>
+                {i === 1 && !annual && <span className="relative z-10 ml-2 text-[10px] font-black text-green-400">-30%</span>}
+              </button>
+            ))}
+          </motion.div>
+        </motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
           {plans.map((plan, i) => (
-            <motion.div key={plan.name} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} transition={{ delay: i * 0.08 }}
-              className="rounded-2xl overflow-hidden relative flex flex-col"
-              style={plan.highlight ? { background: "linear-gradient(160deg,#1C1003,#120A01)", border: "1px solid rgba(245,158,11,0.4)", boxShadow: "0 24px 60px rgba(245,158,11,0.15)", transform: "scale(1.04)", zIndex: 10 } : { background: "rgba(13,21,38,0.8)", border: "1px solid rgba(255,255,255,0.07)" }}>
-              {plan.highlight && <div className="absolute top-0 left-0 right-0 h-0.5" style={{ background: "linear-gradient(90deg,#F59E0B,#EF4444)" }} />}
-              <div className="p-6 flex flex-col flex-1">
-                {plan.highlight && <div className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-black uppercase tracking-wider mb-3 w-fit"><Star className="w-3 h-3" /> Most Popular</div>}
-                <h3 className="text-white font-black text-xl mb-1">{plan.name}</h3>
-                <p className="text-[#64748B] text-xs mb-5">{plan.tagline}</p>
-                <div className="mb-6">
-                  {plan.priceMonthly === null ? <div className="text-2xl font-black text-white">Custom</div> : (
-                    <>
-                      <span className="text-4xl font-black text-white">${annual && plan.priceAnnual !== null ? plan.priceAnnual : plan.priceMonthly}</span>
-                      <span className="text-[#64748B] text-xs ml-1">/mo</span>
-                      {annual && plan.priceAnnual !== null && <div className="text-green-400 text-xs font-bold mt-1">Billed annually · Save 30%</div>}
-                    </>
-                  )}
+            <motion.div key={plan.name} variants={fadeUp} whileHover={{ y: -6 }} className="relative rounded-3xl overflow-hidden flex flex-col group">
+              {plan.highlight && <div className="absolute -inset-0.5 rounded-3xl z-0" style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, opacity: 0.7 }} />}
+              <div className="relative z-10 flex flex-col flex-1 rounded-3xl overflow-hidden"
+                style={plan.highlight
+                  ? { background: "linear-gradient(160deg, #1C1003, #120801)", boxShadow: `0 30px 80px ${A}25` }
+                  : { background: "rgba(10,16,30,0.9)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                {plan.highlight && (
+                  <div className="text-center py-1.5 text-[11px] font-black uppercase tracking-widest" style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, color: "#000" }}>
+                    ⭐ Most Popular
+                  </div>
+                )}
+                <div className="p-6 flex flex-col flex-1">
+                  <h3 className="text-white font-black text-xl mb-1">{plan.name}</h3>
+                  <p className="text-[#475569] text-xs mb-6">{plan.tagline}</p>
+                  <div className="mb-6">
+                    {plan.priceMonthly === null ? <div className="text-3xl font-black text-white">Custom</div> : (
+                      <div className="flex items-end gap-1">
+                        <span className="text-5xl font-black text-white">${annual && plan.priceAnnual !== null ? plan.priceAnnual : plan.priceMonthly}</span>
+                        <span className="text-[#475569] text-sm mb-2">/mo</span>
+                      </div>
+                    )}
+                    {annual && plan.priceAnnual !== null && <div className="text-xs text-green-400 font-bold mt-1">Billed yearly · Save 30%</div>}
+                  </div>
+                  <ul className="space-y-3 mb-8 flex-1">
+                    {plan.features.map((feat, fi) => (
+                      <li key={fi} className="flex items-center gap-2.5 text-sm text-[#94A3B8]">
+                        <div className="w-4 h-4 rounded-full flex items-center justify-center shrink-0" style={{ background: `${A}20` }}>
+                          <Check className="w-2.5 h-2.5" style={{ color: A }} strokeWidth={3} />
+                        </div>
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={plan.link} className="block w-full py-3.5 rounded-2xl font-bold text-sm text-center transition-all hover:scale-[1.02]"
+                    style={plan.highlight
+                      ? { background: `linear-gradient(135deg, ${A}, ${A2})`, color: "#000", boxShadow: `0 8px 30px ${A}40` }
+                      : { background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "#94A3B8" }}>
+                    {plan.cta} <ChevronRight className="inline w-3.5 h-3.5" />
+                  </a>
                 </div>
-                <ul className="space-y-2.5 mb-6 flex-1">
-                  {plan.features.map((feat, fi) => (
-                    <li key={fi} className="flex items-center gap-2 text-xs text-[#94A3B8]">
-                      <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" strokeWidth={2.5} /> {feat}
-                    </li>
-                  ))}
-                </ul>
-                <a href={plan.link} className="block w-full py-3 rounded-xl font-bold text-sm text-center transition-all hover:scale-105"
-                  style={plan.highlight ? { background: "linear-gradient(135deg,#F59E0B,#EF4444)", color: "#000" } : { border: "1px solid rgba(245,158,11,0.3)", color: "#F59E0B" }}>
-                  {plan.cta} <ChevronRight className="inline w-3.5 h-3.5 ml-1" />
-                </a>
               </div>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -183,38 +223,44 @@ function Plans() {
 
 function WhiteLabel() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-100px" });
   const features = [
-    { icon: Globe, title: "Your Brand, Your Logo", desc: "Replace every Ajhoster reference with your company name and logo inside WHM and client-facing cPanel dashboards.", color: "#F59E0B" },
-    { icon: Lock, title: "Private Nameservers", desc: "Host DNS under ns1.yourdomain.com and ns2.yourdomain.com. Clients never see any third-party nameservers.", color: "#EF4444" },
-    { icon: Shield, title: "100% Anonymous Reselling", desc: "Your clients will never know you're reselling. All emails, tickets, and panels show only your brand identity.", color: "#10B981" },
-    { icon: Settings, title: "Custom cPanel Themes", desc: "Apply custom themes and branding to your clients' cPanel interface. Full CSS control over their hosting portal.", color: "#60A5FA" },
-    { icon: Users, title: "Client Sub-accounts", desc: "Create, manage, suspend, and delete client cPanel accounts from a single WHM dashboard — full control.", color: "#A78BFA" },
-    { icon: BarChart3, title: "Resource Allocation Control", desc: "Set per-client disk quotas, email limits, and bandwidth caps. Upsell resource upgrades for extra revenue.", color: "#F59E0B" },
+    { icon: Globe, title: "Your Brand, Your Logo", desc: "Replace every Ajhoster reference with your company name and logo inside WHM and client-facing cPanel.", color: A, big: true },
+    { icon: Lock, title: "Private Nameservers", desc: "ns1.yourdomain.com & ns2.yourdomain.com. Clients never see third-party servers.", color: A2, big: false },
+    { icon: Shield, title: "100% Anonymous", desc: "Your clients will never know Ajhoster powers the infrastructure. All emails show your brand.", color: "#10B981", big: false },
+    { icon: Settings, title: "Custom cPanel Themes", desc: "Full CSS control over your clients' cPanel interface for complete brand consistency.", color: "#60A5FA", big: false },
+    { icon: Users, title: "Full Client Management", desc: "Create, suspend, delete cPanel accounts from a single WHM dashboard with complete control over every account.", color: "#A78BFA", big: true },
+    { icon: BarChart3, title: "Resource Control", desc: "Set per-client disk quotas, email limits, and bandwidth caps. Upsell upgrades for extra revenue.", color: A, big: false },
   ];
   return (
-    <section ref={ref} className="py-24 bg-[#050810]">
+    <section ref={ref} className="py-28" style={{ background: "linear-gradient(180deg, #020509 0%, #0A0602 100%)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-14">
-          <motion.p variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} className="text-amber-400 text-xs font-bold uppercase tracking-widest mb-3">White Label Features</motion.p>
-          <motion.h2 variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-black text-white mb-4">
-            Your Brand on<br /><span style={{ background: "linear-gradient(135deg,#F59E0B,#EF4444)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Everything</span>
+        <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger} className="text-center mb-16">
+          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5" style={{ background: `${A}12`, border: `1px solid ${A}25`, color: A }}>White Label Features</motion.div>
+          <motion.h2 variants={fadeUp} className="text-4xl md:text-6xl font-black text-white mb-4 tracking-tight">
+            Your Brand on{" "}
+            <span style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Everything</span>
           </motion.h2>
-          <motion.p variants={fadeIn} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.2 }} className="text-[#64748B] max-w-2xl mx-auto">Complete white-label control. Your clients interact only with your brand — Ajhoster powers everything invisibly behind the scenes.</motion.p>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.p variants={fadeUp} className="text-[#64748B] max-w-2xl mx-auto text-lg">Complete white-label control. Your clients only interact with your brand — Ajhoster powers it all invisibly.</motion.p>
+        </motion.div>
+        <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger} className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {features.map((f, i) => (
-            <motion.div key={i} variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: i * 0.09 }}
-              whileHover={{ y: -3 }}
-              className="p-7 rounded-2xl border border-white/5 hover:border-amber-500/25 transition-all group" style={{ background: "rgba(13,21,38,0.6)" }}>
-              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform" style={{ background: `${f.color}15` }}>
-                <f.icon className="w-7 h-7" style={{ color: f.color }} />
+            <motion.div key={i} variants={fadeUp} whileHover={{ y: -4, scale: 1.01 }}
+              className={`relative group overflow-hidden rounded-3xl p-7 ${f.big ? "md:col-span-2" : ""}`}
+              style={{ background: "linear-gradient(135deg, rgba(10,16,30,0.95), rgba(5,8,16,0.9))", border: "1px solid rgba(255,255,255,0.06)" }}>
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-3xl"
+                style={{ background: `radial-gradient(circle at 30% 30%, ${f.color}12, transparent 60%)` }} />
+              <div className="relative z-10">
+                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300"
+                  style={{ background: `linear-gradient(135deg, ${f.color}25, ${f.color}08)`, border: `1px solid ${f.color}30`, boxShadow: `0 0 20px ${f.color}15` }}>
+                  <f.icon className="w-6 h-6" style={{ color: f.color }} />
+                </div>
+                <h3 className="text-white font-black text-lg mb-2">{f.title}</h3>
+                <p className="text-[#64748B] text-sm leading-relaxed">{f.desc}</p>
               </div>
-              <h3 className="text-white font-black text-base mb-2">{f.title}</h3>
-              <p className="text-[#64748B] text-sm leading-relaxed">{f.desc}</p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
@@ -222,51 +268,62 @@ function WhiteLabel() {
 
 function BusinessTools() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-100px" });
   const tools = [
-    { icon: DollarSign, title: "WHMCS Billing Integration", desc: "Automate invoicing, payments, and provisioning with WHMCS. Accept PayPal, Stripe, and bank transfers automatically.", color: "#F59E0B" },
-    { icon: TrendingUp, title: "Revenue Tracking Dashboard", desc: "Monitor monthly recurring revenue, churn rate, and account growth from a clean reseller analytics dashboard.", color: "#10B981" },
-    { icon: Headphones, title: "Backend Partner Support", desc: "While your clients contact you, you have direct access to our 24/7 expert team for any infrastructure issue.", color: "#60A5FA" },
-    { icon: Zap, title: "Instant Account Provisioning", desc: "New client accounts are created in under 60 seconds. No manual intervention needed — fully automated pipeline.", color: "#A78BFA" },
+    { icon: DollarSign, title: "WHMCS Billing Integration", desc: "Automate invoicing, payments, and provisioning. Accept PayPal, Stripe, and bank transfers automatically.", color: A },
+    { icon: TrendingUp, title: "Revenue Tracking", desc: "Monitor MRR, churn rate, and account growth from a clean reseller analytics dashboard.", color: "#10B981" },
+    { icon: Headphones, title: "Partner-Level Support", desc: "While your clients contact you, you have direct 24/7 access to our expert infrastructure team.", color: "#60A5FA" },
+    { icon: Zap, title: "Instant Provisioning", desc: "New client accounts created in under 60 seconds. Fully automated — zero manual intervention.", color: "#A78BFA" },
   ];
   return (
-    <section ref={ref} className="py-24 bg-[#080E1B] relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 30% 50%, rgba(245,158,11,0.04) 0%, transparent 60%)" }} />
+    <section ref={ref} className="py-28 relative overflow-hidden" style={{ background: "linear-gradient(180deg, #0A0602 0%, #020509 100%)" }}>
+      <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at 30% 50%, ${A}05, transparent 60%)` }} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-14 items-center">
-          <div>
-            <motion.p variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} className="text-amber-400 text-xs font-bold uppercase tracking-widest mb-3">Business Tools</motion.p>
-            <motion.h2 variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.1 }} className="text-3xl md:text-4xl font-black text-white mb-5">
-              Everything You Need to<br /><span style={{ background: "linear-gradient(135deg,#F59E0B,#EF4444)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Run a Profitable Business</span>
+          <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger}>
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-5" style={{ background: `${A}12`, border: `1px solid ${A}25`, color: A }}>Business Tools</motion.div>
+            <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-black text-white mb-5 tracking-tight leading-tight">
+              Everything to Run a{" "}
+              <span style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Profitable Business</span>
             </motion.h2>
-            <motion.p variants={fadeIn} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.2 }} className="text-[#64748B] leading-relaxed mb-8">From automated billing to partner-level support, we give you every tool to run a professional hosting company without operational complexity.</motion.p>
-            <motion.div variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.3 }}>
-              <div className="p-5 rounded-2xl border border-amber-500/20" style={{ background: "rgba(245,158,11,0.05)" }}>
-                <div className="text-amber-400 text-xs font-bold uppercase tracking-widest mb-3">Estimated Monthly Earnings</div>
-                {[{ clients: 10, price: 15, rev: "$150" }, { clients: 30, price: 15, rev: "$450" }, { clients: 50, price: 15, rev: "$750+" }].map((r, i) => (
-                  <div key={i} className="flex justify-between items-center py-2 border-b border-white/5 last:border-0">
-                    <span className="text-sm text-[#94A3B8]">{r.clients} clients @ ${r.price}/mo each</span>
-                    <span className="text-sm font-black text-amber-400">{r.rev}/mo</span>
+            <motion.p variants={fadeUp} className="text-[#64748B] leading-relaxed mb-8 text-lg">From automated billing to partner-level support — every tool to run a professional hosting company without operational complexity.</motion.p>
+
+            {/* Revenue calculator card */}
+            <motion.div variants={fadeUp} className="relative overflow-hidden p-6 rounded-3xl"
+              style={{ background: "linear-gradient(135deg, rgba(15,10,3,0.95), rgba(5,8,16,0.9))", border: `1px solid ${A}25`, boxShadow: `0 20px 60px ${A}10` }}>
+              <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 100% 0%, ${A}10, transparent 50%)` }} />
+              <div className="relative z-10">
+                <div className="text-xs font-black uppercase tracking-widest mb-4" style={{ color: A }}>💰 Estimated Monthly Earnings</div>
+                {[{ c: 10, p: 15, rev: "$150" }, { c: 30, p: 15, rev: "$450" }, { c: 50, p: 15, rev: "$750+" }].map((r, i) => (
+                  <div key={i} className="flex justify-between items-center py-3 border-b last:border-0" style={{ borderColor: "rgba(255,255,255,0.05)" }}>
+                    <span className="text-sm text-[#94A3B8]">{r.c} clients @ ${r.p}/mo each</span>
+                    <span className="text-sm font-black" style={{ color: A }}>{r.rev}/mo</span>
                   </div>
                 ))}
-                <p className="text-[#475569] text-xs mt-3">*Based on Silver plan cost of $29.99/mo. Actual margins depend on your pricing strategy.</p>
+                <p className="text-[10px] text-[#475569] mt-3">*Based on Silver plan. Margins depend on your pricing strategy.</p>
               </div>
             </motion.div>
-          </div>
-          <div className="grid grid-cols-1 gap-5">
+          </motion.div>
+
+          <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger} className="space-y-4">
             {tools.map((t, i) => (
-              <motion.div key={i} variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.2 + i * 0.1 }}
-                className="flex gap-5 p-5 rounded-2xl border border-white/5 hover:border-amber-500/25 transition-all group" style={{ background: "rgba(13,21,38,0.7)" }}>
-                <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform" style={{ background: `${t.color}15` }}>
-                  <t.icon className="w-6 h-6" style={{ color: t.color }} />
+              <motion.div key={i} variants={fadeUp} whileHover={{ x: 4 }}
+                className="flex gap-5 p-6 rounded-2xl group transition-all"
+                style={{ background: "rgba(10,16,30,0.8)", border: "1px solid rgba(255,255,255,0.06)" }}>
+                <div className="relative">
+                  <div className="absolute inset-0 rounded-xl" style={{ background: t.color, filter: "blur(8px)", opacity: 0.3 }} />
+                  <div className="relative w-12 h-12 rounded-xl flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300"
+                    style={{ background: `linear-gradient(135deg, ${t.color}25, ${t.color}08)`, border: `1px solid ${t.color}30` }}>
+                    <t.icon className="w-6 h-6" style={{ color: t.color }} />
+                  </div>
                 </div>
                 <div>
-                  <h3 className="text-white font-bold text-sm mb-1">{t.title}</h3>
-                  <p className="text-[#64748B] text-xs leading-relaxed">{t.desc}</p>
+                  <h3 className="text-white font-black text-base mb-1">{t.title}</h3>
+                  <p className="text-[#64748B] text-sm leading-relaxed">{t.desc}</p>
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
@@ -279,22 +336,33 @@ function CTA() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
   return (
-    <section ref={ref} className="py-28 bg-[#050810] relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at center, rgba(245,158,11,0.09) 0%, transparent 70%)" }} />
-      <div className="max-w-3xl mx-auto px-4 text-center relative z-10">
-        <motion.div variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold uppercase tracking-widest mb-6">
-          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" /> Start Earning Recurring Revenue
-        </motion.div>
-        <motion.h2 variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.1 }} className="text-3xl md:text-5xl font-black text-white mb-5">{c.title}</motion.h2>
-        <motion.p variants={fadeIn} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.2 }} className="text-[#64748B] mb-10 text-lg">{c.subtitle}</motion.p>
-        <motion.div variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.3 }} className="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href={c.primaryLink} className="flex items-center justify-center gap-2 px-9 py-4 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all shadow-lg shadow-amber-500/25" style={{ background: "linear-gradient(135deg,#F59E0B,#EF4444)" }}>
-            <Briefcase className="w-4 h-4" /> {c.primaryText}
-          </a>
-          <a href={c.secondaryLink} className="flex items-center justify-center gap-2 px-9 py-4 rounded-xl font-bold text-sm text-amber-400 border border-amber-500/30 hover:bg-amber-500/10 transition-all">{c.secondaryText}</a>
-        </motion.div>
-        <motion.div variants={fadeIn} initial="hidden" animate={inView ? "visible" : "hidden"} transition={{ delay: 0.45 }} className="mt-8 flex flex-wrap justify-center gap-6 text-xs text-[#475569] font-medium">
-          {["✅ White Label Ready", "⚡ Instant Setup", "🔒 Private Nameservers", "💬 24/7 Support", "💰 100% Profit Yours"].map((t, i) => <span key={i}>{t}</span>)}
+    <section ref={ref} className="py-28 relative overflow-hidden" style={{ background: "linear-gradient(180deg, #020509 0%, #0A0602 100%)" }}>
+      <div className="absolute inset-0 pointer-events-none">
+        <motion.div animate={{ scale: [1, 1.3, 1], opacity: [0.2, 0.4, 0.2] }} transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full" style={{ background: `radial-gradient(circle, ${A}20 0%, transparent 70%)`, filter: "blur(60px)" }} />
+        <div className="absolute inset-0" style={{ backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.03) 1px, transparent 1px)`, backgroundSize: "40px 40px" }} />
+      </div>
+      <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
+        <motion.div initial="hidden" animate={inView ? "visible" : "hidden"} variants={stagger}>
+          <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest mb-8"
+            style={{ background: `${A}15`, border: `1px solid ${A}30`, color: A, boxShadow: `0 0 30px ${A}20` }}>
+            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: A }} /> Start Earning Recurring Revenue
+          </motion.div>
+          <motion.h2 variants={fadeUp} className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight">{c.title}</motion.h2>
+          <motion.p variants={fadeUp} className="text-[#64748B] mb-12 text-xl max-w-2xl mx-auto">{c.subtitle}</motion.p>
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+            <a href={c.primaryLink} className="group relative flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold text-black overflow-hidden"
+              style={{ background: `linear-gradient(135deg, ${A}, ${A2})`, boxShadow: `0 0 40px ${A}50` }}>
+              <Briefcase className="w-5 h-5" /> {c.primaryText}
+            </a>
+            <a href={c.secondaryLink} className="flex items-center justify-center gap-2 px-10 py-4 rounded-2xl font-bold hover:bg-white/5 transition-all"
+              style={{ border: "1px solid rgba(255,255,255,0.1)", color: "#94A3B8" }}>
+              {c.secondaryText}
+            </a>
+          </motion.div>
+          <motion.div variants={fadeUp} className="flex flex-wrap justify-center gap-8 text-sm text-[#475569]">
+            {["✓ White Label Ready", "✓ Instant Setup", "✓ Private Nameservers", "✓ 24/7 Support", "✓ 100% Profit Yours"].map((t, i) => <span key={i} className="font-medium">{t}</span>)}
+          </motion.div>
         </motion.div>
       </div>
     </section>
@@ -303,7 +371,7 @@ function CTA() {
 
 export default function ResellerHostingPage() {
   return (
-    <div className="min-h-screen bg-[#080E1B] flex flex-col font-sans">
+    <div className="min-h-screen bg-[#020509] flex flex-col font-sans">
       <TopBar /><Navbar />
       <main className="flex-1"><Hero /><HowItWorks /><Plans /><WhiteLabel /><BusinessTools /><CTA /></main>
       <Footer />
