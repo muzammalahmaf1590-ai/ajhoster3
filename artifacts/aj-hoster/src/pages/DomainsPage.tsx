@@ -1,25 +1,37 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { TopBar } from "@/components/layout/TopBar";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Search, Globe, Lock, RefreshCw, Mail, Shield, ArrowRight, Check, Zap, ChevronRight } from "lucide-react";
+import { Globe, Lock, RefreshCw, Mail, Shield, ArrowRight, Check, Zap, ChevronRight } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
 import { useCurrency } from "@/contexts/CurrencyContext";
+import { DomainSearch } from "@/components/home/DomainSearch";
+
+// Safe PKR parser — handles both legacy string ("$9.99") and new number (2775) formats
+function parsePKR(v: unknown): number {
+  if (typeof v === "number" && !isNaN(v) && v > 0) return v;
+  if (typeof v === "string") {
+    const n = parseFloat(v.replace(/[^0-9.]/g, ""));
+    if (!isNaN(n) && n > 0) {
+      // Legacy: small value = USD price → convert to PKR at fixed reference rate
+      return n < 500 ? Math.round(n * 278) : n;
+    }
+  }
+  return 0;
+}
 
 // ── 1. HERO ───────────────────────────────────────────────────────────────────
 function Hero() {
   const { content } = useContent();
   const h = content.domains.hero;
-  const [query, setQuery] = useState("");
 
   return (
-    <section className="min-h-[80vh] bg-[#080E1B] flex items-center relative overflow-hidden pt-28">
+    <section className="min-h-[50vh] bg-[#080E1B] flex items-center relative overflow-hidden pt-28 pb-8">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 opacity-[0.025]" style={{ backgroundImage: "linear-gradient(rgba(0,194,200,1) 1px,transparent 1px),linear-gradient(90deg,rgba(0,194,200,1) 1px,transparent 1px)", backgroundSize: "50px 50px" }} />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full opacity-10" style={{ background: "radial-gradient(ellipse,#00C2C8 0%,transparent 70%)", filter: "blur(80px)" }} />
       </div>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-16 text-center relative z-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-10 text-center relative z-10">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold uppercase tracking-widest mb-6">
           <span className="w-1.5 h-1.5 rounded-full bg-[#00C2C8] animate-pulse" /> {h.badge}
         </motion.div>
@@ -28,38 +40,13 @@ function Hero() {
             <span key={i} className={i === 1 ? "block text-gradient" : "block"}>{line}</span>
           ))}
         </motion.h1>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-[#94A3B8] text-base mb-8 max-w-xl mx-auto">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="text-[#94A3B8] text-base mb-6 max-w-xl mx-auto">
           {h.subtitle}
         </motion.p>
-
-        {/* Domain search bar */}
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex max-w-xl mx-auto mb-6">
-          <div className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#475569]" />
-            <input
-              type="text"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder="Search for your domain name…"
-              className="w-full bg-[#0D1526] border border-white/10 rounded-l-xl pl-11 pr-4 py-4 text-white text-sm focus:outline-none focus:border-[#00C2C8]/60 placeholder-[#475569]"
-            />
-          </div>
-          <a
-            href={`${h.primaryLink}${query ? `&query=${encodeURIComponent(query)}` : ""}`}
-            className="flex items-center gap-2 px-6 py-4 rounded-r-xl font-bold text-sm text-black"
-            style={{ background: "linear-gradient(135deg,#00C2C8,#00E0E6)" }}
-          >
-            {h.primaryText}
-          </a>
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="flex flex-wrap justify-center gap-3">
-          {[".com", ".net", ".org", ".pk", ".store", ".io"].map(ext => (
-            <span key={ext} className="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[#94A3B8] text-xs font-mono font-bold hover:border-[#00C2C8]/40 hover:text-[#00C2C8] transition-colors cursor-pointer">{ext}</span>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="flex flex-wrap justify-center gap-2 text-xs text-[#475569] font-bold">
+          {["✅ Free WHOIS Privacy", "⚡ Instant Activation", "🔒 Domain Lock", "↻ Auto-Renewal"].map((t, i) => (
+            <span key={i} className="px-3 py-1.5 rounded-full bg-white/4 border border-white/8">{t}</span>
           ))}
-          <a href={h.secondaryLink} className="px-3 py-1.5 rounded-full bg-[#00C2C8]/10 border border-[#00C2C8]/20 text-[#00C2C8] text-xs font-bold hover:bg-[#00C2C8]/20 transition-colors">
-            {h.secondaryText} →
-          </a>
         </motion.div>
       </div>
     </section>
@@ -103,15 +90,15 @@ function TLDPricing() {
                 <span className="text-white font-mono font-bold">{tld.ext}</span>
               </div>
               <div className="text-center">
-                <span className="text-[#00C2C8] font-bold">{formatPrice(tld.register)}</span>
+                <span className="text-[#00C2C8] font-bold">{formatPrice(parsePKR(tld.register))}</span>
                 <span className="text-[#475569] text-xs">/yr</span>
               </div>
               <div className="text-center">
-                <span className="text-[#94A3B8] font-medium">{formatPrice(tld.renew)}</span>
+                <span className="text-[#94A3B8] font-medium">{formatPrice(parsePKR(tld.renew))}</span>
                 <span className="text-[#475569] text-xs">/yr</span>
               </div>
               <div className="text-center">
-                <span className="text-[#94A3B8] font-medium">{formatPrice(tld.transfer)}</span>
+                <span className="text-[#94A3B8] font-medium">{formatPrice(parsePKR(tld.transfer))}</span>
                 <span className="text-[#475569] text-xs">/yr</span>
               </div>
             </motion.div>
@@ -198,7 +185,6 @@ function WhyChoose() {
             </div>
           </div>
 
-          {/* Stats visual */}
           <motion.div initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} className="grid grid-cols-2 gap-4">
             {[
               { val: "100K+", label: "Domains Registered", color: "#00C2C8" },
@@ -228,7 +214,7 @@ function WhyChoose() {
 // ── 5. HOW IT WORKS ───────────────────────────────────────────────────────────
 function HowItWorks() {
   const steps = [
-    { num: "01", title: "Search Your Domain", desc: "Type your preferred domain name and check availability across hundreds of extensions instantly." },
+    { num: "01", title: "Search Your Domain", desc: "Type your preferred domain name and check availability across 8 extensions in real time — results in seconds." },
     { num: "02", title: "Choose & Configure", desc: "Pick your TLD, set registration period, enable WHOIS privacy and additional DNS options." },
     { num: "03", title: "Complete Registration", desc: "Checkout securely. Your domain is live within seconds and ready to point to any server." },
   ];
@@ -306,6 +292,7 @@ export default function DomainsPage() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <DomainSearch />
         <TLDPricing />
         <DomainFeatures />
         <WhyChoose />

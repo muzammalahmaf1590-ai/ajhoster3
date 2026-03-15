@@ -26,9 +26,47 @@ if (!basePath) {
   );
 }
 
+const domainCheckPlugin = {
+  name: "domain-check-api",
+  configureServer(server: import("vite").ViteDevServer) {
+    server.middlewares.use(async (req, res, next) => {
+      if (!req.url?.includes("/api/domains/check")) return next();
+      try {
+        const urlObj = new URL(req.url, "http://localhost");
+        const domain = (urlObj.searchParams.get("domain") ?? "").toLowerCase();
+        if (!domain || !/^[a-z0-9-]+\.[a-z]{2,}$/.test(domain)) {
+          res.statusCode = 400;
+          res.setHeader("Content-Type", "application/json");
+          return res.end(JSON.stringify({ error: "Invalid domain" }));
+        }
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 7000);
+        let available: boolean | null = null;
+        try {
+          const r = await fetch(`https://rdap.org/domain/${domain}`, {
+            signal: ctrl.signal,
+            headers: { Accept: "application/rdap+json,application/json" },
+            redirect: "follow",
+          });
+          clearTimeout(timer);
+          if (r.status === 404) available = true;
+          else if (r.status === 200) available = false;
+        } catch {
+          clearTimeout(timer);
+        }
+        res.setHeader("Content-Type", "application/json");
+        res.end(JSON.stringify({ domain, available }));
+      } catch {
+        next();
+      }
+    });
+  },
+};
+
 export default defineConfig({
   base: basePath,
   plugins: [
+    domainCheckPlugin,
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
