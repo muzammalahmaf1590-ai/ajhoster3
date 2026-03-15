@@ -21,7 +21,7 @@ export function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => setIsScrolled(window.scrollY > 40);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -29,10 +29,10 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 md:top-10 left-0 right-0 z-50 transition-all duration-300 border-b",
+        "fixed left-0 right-0 z-50 transition-all duration-300 border-b",
         isScrolled
-          ? "md:top-0 bg-[#080E1B]/80 backdrop-blur-xl border-[#00C2C8]/20 shadow-lg shadow-black/40 py-3"
-          : "bg-transparent border-transparent py-5"
+          ? "top-0 bg-[#080E1B]/80 backdrop-blur-xl border-[#00C2C8]/20 shadow-lg shadow-black/40 py-3"
+          : "top-9 md:top-10 bg-transparent border-transparent py-5"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
