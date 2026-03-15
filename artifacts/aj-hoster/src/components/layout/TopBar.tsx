@@ -1,51 +1,133 @@
-import { Phone, Mail } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Phone, Mail, Zap } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
 
 export function TopBar() {
   const { content } = useContent();
   const { promoText, phone, email } = content.topbar;
 
-  return (
-    <div className="bg-[#00C2C8]/10 border-b border-[#00C2C8]/20 text-sm hidden md:block w-full overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+  const [beat, setBeat] = useState(0);
+  const [promoVisible, setPromoVisible] = useState(true);
+  const [promoIdx, setPromoIdx] = useState(0);
 
-        <div className="flex-1 flex items-center overflow-hidden mr-4">
-          <div className="bg-[#00C2C8]/20 text-[#00C2C8] text-[10px] px-2 py-0.5 rounded-sm mr-3 uppercase tracking-wider font-bold whitespace-nowrap z-10 relative shrink-0">
-            PROMO
+  const promos = [
+    promoText,
+    "⚡ Free domain with every annual plan — Limited time!",
+    "🔒 Enterprise SSL now free on all hosting plans.",
+  ];
+
+  // Cycle promo messages with fade
+  useEffect(() => {
+    const id = setInterval(() => {
+      setPromoVisible(false);
+      const timer = setTimeout(() => {
+        setPromoIdx((i) => (i + 1) % promos.length);
+        setPromoVisible(true);
+      }, 350);
+      return () => clearTimeout(timer);
+    }, 4500);
+    return () => clearInterval(id);
+  }, [promoText]);
+
+  // Signal bar animation
+  useEffect(() => {
+    const id = setInterval(() => setBeat((b) => (b + 1) % 8), 600);
+    return () => clearInterval(id);
+  }, []);
+
+  const barHeights = [6, 9, 12, 9, 6, 10, 7, 11];
+
+  return (
+    <div className="hidden md:flex w-full items-center relative overflow-hidden" style={{ background: "linear-gradient(90deg,#030712 0%,#070D1A 50%,#030712 100%)", height: "40px", borderBottom: "1px solid rgba(0,194,200,0.12)" }}>
+
+      {/* Subtle top shimmer line */}
+      <div className="absolute top-0 left-0 right-0 h-px" style={{ background: "linear-gradient(90deg,transparent 0%,rgba(0,194,200,0.3) 30%,rgba(0,194,200,0.5) 50%,rgba(0,194,200,0.3) 70%,transparent 100%)" }} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center w-full h-full gap-0">
+
+        {/* ── LEFT: Live status ── */}
+        <div className="flex items-center gap-3 shrink-0">
+
+          {/* Pulsing live dot */}
+          <div className="flex items-center gap-1.5">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+            </span>
+            <span className="text-[10px] font-black text-emerald-400 uppercase tracking-[0.15em]">Live</span>
           </div>
-          <div className="relative flex overflow-x-hidden w-full whitespace-nowrap">
-            <div className="animate-marquee inline-block text-foreground/80 font-medium">
-              {promoText}
+
+          <div className="w-px h-3.5 bg-white/8 shrink-0" />
+
+          {/* Animated signal bars */}
+          <div className="flex items-end gap-[2px] h-3.5">
+            {barHeights.map((h, i) => (
+              <div
+                key={i}
+                className="w-[3px] rounded-sm transition-all duration-300"
+                style={{
+                  height: `${h}px`,
+                  background: i === beat % barHeights.length
+                    ? "#00C2C8"
+                    : i < (beat % barHeights.length)
+                    ? "rgba(0,194,200,0.45)"
+                    : "rgba(255,255,255,0.08)",
+                }}
+              />
+            ))}
+          </div>
+
+          <div className="w-px h-3.5 bg-white/8 shrink-0" />
+
+          <span className="text-[10px] text-[#475569] font-mono tracking-wide">99.98% uptime</span>
+        </div>
+
+        {/* ── CENTER: Promo ── */}
+        <div className="flex-1 flex items-center justify-center px-6 min-w-0 overflow-hidden">
+          <div className="flex items-center gap-2.5">
+            {/* Zap icon badge */}
+            <div className="flex items-center gap-1 px-2 py-0.5 rounded-full shrink-0" style={{ background: "linear-gradient(135deg,rgba(0,194,200,0.2),rgba(0,224,230,0.1))", border: "1px solid rgba(0,194,200,0.25)" }}>
+              <Zap className="w-2.5 h-2.5 text-[#00C2C8]" strokeWidth={2.5} />
+              <span className="text-[9px] font-black text-[#00C2C8] uppercase tracking-[0.12em]">Offer</span>
             </div>
-            <div className="absolute top-0 animate-marquee2 inline-block text-foreground/80 font-medium pl-[100%]">
-              {promoText}
-            </div>
+
+            {/* Fading promo text */}
+            <span
+              className="text-[11px] font-medium text-[#94A3B8] truncate max-w-[340px] transition-all duration-300"
+              style={{ opacity: promoVisible ? 1 : 0, transform: promoVisible ? "translateY(0)" : "translateY(-4px)" }}
+            >
+              {promos[promoIdx]}
+            </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-6 text-muted-foreground font-medium shrink-0">
-          <a href={`tel:${phone.replace(/\s/g, "")}`} className="flex items-center gap-2 hover:text-[#00C2C8] transition-colors">
-            <Phone className="w-3.5 h-3.5" />
+        {/* ── RIGHT: Contact ── */}
+        <div className="flex items-center gap-1 shrink-0">
+          <a
+            href={`tel:${phone.replace(/\s/g, "")}`}
+            className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] text-[#64748B] font-mono transition-all duration-200 hover:text-[#00C2C8]"
+            style={{ border: "1px solid transparent" }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,194,200,0.2)"; (e.currentTarget as HTMLElement).style.background = "rgba(0,194,200,0.06)"; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "transparent"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+          >
+            <Phone className="w-3 h-3 text-[#00C2C8] shrink-0" />
             {phone}
           </a>
-          <a href={`mailto:${email}`} className="flex items-center gap-2 hover:text-[#00C2C8] transition-colors">
-            <Mail className="w-3.5 h-3.5" />
+
+          <div className="w-px h-3.5 bg-white/8 mx-0.5" />
+
+          <a
+            href={`mailto:${email}`}
+            className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] text-[#64748B] transition-all duration-200 hover:text-[#00C2C8]"
+            style={{ border: "1px solid transparent" }}
+            onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,194,200,0.2)"; (e.currentTarget as HTMLElement).style.background = "rgba(0,194,200,0.06)"; }}
+            onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.borderColor = "transparent"; (e.currentTarget as HTMLElement).style.background = "transparent"; }}
+          >
+            <Mail className="w-3 h-3 text-[#00C2C8] shrink-0" />
             {email}
           </a>
         </div>
       </div>
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes marquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-100%); }
-        }
-        @keyframes marquee2 {
-          0% { transform: translateX(100%); }
-          100% { transform: translateX(0%); }
-        }
-        .animate-marquee { animation: marquee 25s linear infinite; }
-        .animate-marquee2 { animation: marquee2 25s linear infinite; }
-      `}} />
     </div>
   );
 }
