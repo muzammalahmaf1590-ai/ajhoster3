@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For premium smooth scroll animations, hero entrances, and interactive hover states"
+  "clsx": "For conditional class name merging"
+  "tailwind-merge": "For merging tailwind classes without conflicts"
+
+images:
+  - path: "artifacts/ajhoster/public/images/hero-bg.png"
+    description: "Abstract 3D mesh gradient background in deep space navy, electric blue, and vibrant purple. High-tech, glowing particles, dark mode aesthetic, smooth flowing curves."
+    aspect_ratio: "16:9"
+  - path: "artifacts/ajhoster/public/images/cta-bg.png"
+    description: "Abstract geometric background with subtle neon blue and purple light leaks on a dark background, elegant and tech-forward."
+    aspect_ratio: "21:9"
+
+notes:
+  - No backend is required for this UI build.
+  - Domain search is purely a UI presentation element.
+  - "Buy Now" buttons in the hosting plans hardcode the link to the provided Ajhoster WHMCS portal.

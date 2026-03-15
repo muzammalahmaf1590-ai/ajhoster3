@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AJ Hoster Main Website"
+version = "1.0.0"
+id = "artifacts/aj-hoster"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 20464
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/aj-hoster run dev"
+
+[services.env]
+PORT = "20464"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/aj-hoster", "run", "build"]
+publicDir = "artifacts/aj-hoster/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
