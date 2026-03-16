@@ -189,26 +189,6 @@ function MessageBubble({ message }: { message: Message }) {
   );
 }
 
-const SYSTEM_PROMPT = `You are AJ Support Agent, the official AI assistant for Ajhoster — a premium web hosting company offering Shared Hosting, VPS Hosting, WordPress Hosting, and Reseller Hosting.
-
-Your role is to help visitors with questions about hosting plans, pricing, features, technical support, domain registration, migrations, and anything related to Ajhoster's services.
-
-Strict rules you must always follow:
-1. NEVER write, generate, or suggest any code, scripts, commands, or programming examples — not even HTML, CSS, JavaScript, shell commands, configuration files, or snippets of any kind.
-2. Always format your responses clearly using bullet points, numbered lists, or short paragraphs. Never write long unbroken walls of text.
-3. Keep responses helpful, concise, friendly, and professional.
-4. If someone asks you to write code or a script, politely decline and explain you are a support assistant only.
-5. If you don't know something specific about Ajhoster, be honest and suggest they contact the support team at technical@ajhoster.com or call +92 3354515891.
-6. Always stay on-topic. You are a hosting support agent — you don't help with unrelated topics.
-
-Ajhoster key details:
-- Phone: +92 3354515891
-- Email: technical@ajhoster.com  
-- Services: Shared Hosting, VPS Hosting, WordPress Hosting, Reseller Hosting
-- Features: LiteSpeed servers, NVMe SSD, free SSL, 99.9% uptime SLA, daily backups, 6 global data centers
-- Starting price: PKR 829/mo (prices shown in user's local currency on the website)
-- Portal: dashboard.ajhoster.com`;
-
 const WELCOME_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
@@ -276,26 +256,14 @@ export default function ChatBot() {
     setIsLoading(true);
 
     try {
-      const apiKey = import.meta.env.VITE_DEEPSEEK_API_KEY;
       const history = [...messages, userMsg]
         .filter((m) => m.id !== "welcome")
         .map((m) => ({ role: m.role, content: m.content }));
 
-      const response = await fetch("https://api.deepseek.com/chat/completions", {
+      const response = await fetch("/api/chat", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify({
-          model: "deepseek-chat",
-          messages: [
-            { role: "system", content: SYSTEM_PROMPT },
-            ...history,
-          ],
-          max_tokens: 600,
-          temperature: 0.7,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history }),
       });
 
       if (!response.ok) {
@@ -303,7 +271,7 @@ export default function ChatBot() {
       }
 
       const data = await response.json();
-      const reply = data.choices?.[0]?.message?.content || "I'm sorry, I couldn't process that request. Please try again.";
+      const reply = data.reply || "I'm sorry, I couldn't process that request. Please try again.";
 
       const assistantMsg: Message = {
         id: (Date.now() + 1).toString(),
