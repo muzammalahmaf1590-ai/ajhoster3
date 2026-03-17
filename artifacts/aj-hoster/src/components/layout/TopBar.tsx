@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Phone, Mail, Zap } from "lucide-react";
 import { useContent } from "@/contexts/ContentContext";
+import { CurrencySelector } from "@/components/ui/CurrencySelector";
 
 export function TopBar() {
   const { content } = useContent();
@@ -79,16 +80,17 @@ export function TopBar() {
 
   return (
     <>
-      {/* ── MOBILE: offer strip only ── */}
+      {/* ── MOBILE: promo left · currency right ── */}
       <div
-        className="flex md:hidden w-full items-center justify-center relative overflow-hidden"
+        className="flex md:hidden w-full items-center justify-between relative overflow-visible"
         style={{ ...sharedStyle, height: "36px" }}
       >
         {shimmer}
-        <div className="flex items-center gap-2 px-4 w-full justify-center">
+        {/* Promo */}
+        <div className="flex items-center gap-2 px-3 min-w-0 overflow-hidden">
           {offerBadge}
           <span
-            className="text-[11px] font-medium truncate transition-all duration-300"
+            className="text-[10px] font-medium truncate transition-all duration-300"
             style={{
               opacity: promoVisible ? 1 : 0,
               transform: promoVisible ? "translateY(0)" : "translateY(-4px)",
@@ -97,11 +99,15 @@ export function TopBar() {
             {renderPromo(promos[promoIdx])}
           </span>
         </div>
+        {/* Currency selector */}
+        <div className="shrink-0 pr-2">
+          <CurrencySelector />
+        </div>
       </div>
 
       {/* ── DESKTOP: full 3-column bar ── */}
       <div
-        className="hidden md:flex w-full items-center relative overflow-hidden"
+        className="hidden md:flex w-full items-center relative overflow-visible"
         style={{ ...sharedStyle, height: "40px" }}
       >
         {shimmer}
@@ -159,8 +165,14 @@ export function TopBar() {
             </div>
           </div>
 
-          {/* RIGHT: Contact */}
+          {/* RIGHT: Currency · Phone · Email */}
           <div className="flex items-center gap-1 shrink-0">
+
+            {/* Currency Selector */}
+            <CurrencySelector />
+
+            <div className="w-px h-3.5 bg-white/8 mx-1 shrink-0" />
+
             <a
               href={`tel:${phone.replace(/\s/g, "")}`}
               className="flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] text-[#64748B] font-mono transition-all duration-200 hover:text-[#38b1ed]"
