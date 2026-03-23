@@ -25,7 +25,7 @@ export function CurrencySelector() {
         title="Change currency"
       >
         <span className="text-base leading-none">{currency.flag}</span>
-        <span className="hidden sm:block" style={{ color: "#E2E8F0" }}>{currency.code}</span>
+        <span style={{ color: "#E2E8F0" }}>{currency.code}</span>
         <ChevronDown
           className="w-3 h-3 transition-transform"
           style={{ transform: open ? "rotate(180deg)" : "rotate(0deg)", color: "#64748B" }}
