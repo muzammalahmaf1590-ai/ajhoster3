@@ -12,8 +12,8 @@ const hostingLinks = [
   { name: "Reseller Hosting",  icon: Users,          desc: "Start your own hosting business",        href: "/hosting/reseller"  },
 ];
 
-const NAV_BG    = "linear-gradient(135deg,#38b1ed 0%,#2da0d8 100%)";
-const NAV_BG_SC = "linear-gradient(135deg,#2da0d8 0%,#2090c4 100%)";
+const NAV_BG    = "linear-gradient(90deg,#030712 0%,#070D1A 50%,#030712 100%)";
+const NAV_BG_SC = "linear-gradient(90deg,#030712 0%,#070D1A 50%,#030712 100%)";
 
 export function Navbar() {
   const { content } = useContent();
@@ -36,7 +36,7 @@ export function Navbar() {
       )}
       style={{
         background: isScrolled ? NAV_BG_SC : NAV_BG,
-        borderBottom: "1px solid rgba(255,255,255,0.15)",
+        borderBottom: "1px solid rgba(56,177,237,0.12)",
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -122,7 +122,7 @@ export function Navbar() {
             <a
               href={nav.ctaLink}
               className="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
-              style={{ background: "#fff", color: "#2da0d8" }}
+              style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)", color: "#fff" }}
             >
               {nav.ctaText}
             </a>
@@ -147,8 +147,8 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden overflow-hidden"
             style={{
-              background: "linear-gradient(135deg,#2da0d8 0%,#2090c4 100%)",
-              borderTop: "1px solid rgba(255,255,255,0.15)",
+              background: "linear-gradient(90deg,#030712 0%,#070D1A 50%,#030712 100%)",
+              borderTop: "1px solid rgba(56,177,237,0.12)",
             }}
           >
             <div className="px-4 py-6 flex flex-col gap-4">
@@ -180,7 +180,7 @@ export function Navbar() {
                 </a>
                 <a href={nav.ctaLink}
                   className="w-full py-3 text-center rounded-xl font-bold transition-opacity hover:opacity-90"
-                  style={{ background: "#fff", color: "#2da0d8" }}>
+                  style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)", color: "#fff" }}>
                   {nav.ctaText}
                 </a>
               </div>
