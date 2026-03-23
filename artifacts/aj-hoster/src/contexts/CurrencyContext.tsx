@@ -49,14 +49,24 @@ export function CurrencyProvider({ children }: { children: React.ReactNode }) {
     async function init() {
       try {
         const [ratesRes, geoRes] = await Promise.all([
-          fetch("https://api.frankfurter.app/latest?from=PKR"),
+          // exchangerate-api v4 is free, no key required, and includes PKR
+          fetch("https://api.exchangerate-api.com/v4/latest/USD"),
           fetch("https://ipapi.co/json/"),
         ]);
         const ratesData = await ratesRes.json();
         const geoData = await geoRes.json();
 
-        if (ratesData.rates) {
-          setRates({ PKR: 1, ...ratesData.rates });
+        // ratesData.rates: 1 USD = X of each currency (includes PKR ~278)
+        // Compute PKR-relative rates so 1 PKR = pkrRelative[code] of target
+        if (ratesData.rates && ratesData.rates.PKR) {
+          const usdToPkr: number = ratesData.rates.PKR;
+          const pkrRelative: Record<string, number> = { PKR: 1 };
+          for (const [code, usdRate] of Object.entries(ratesData.rates as Record<string, number>)) {
+            // (1 USD = usdRate target) and (1 USD = usdToPkr PKR)
+            // → 1 PKR = usdRate/usdToPkr target
+            pkrRelative[code] = usdRate / usdToPkr;
+          }
+          setRates(pkrRelative);
         }
 
         const countryCode: string = geoData.country_code ?? "PK";
