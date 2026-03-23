@@ -30,8 +30,8 @@ function Hero() {
 
 // ── CONTACT CHANNELS ──────────────────────────────────────────────────────────
 const channels = [
-  { icon: MessageCircle, title: "Live Chat", desc: "Instant answers from our support team. Average response: under 2 minutes.", action: "Start Chat", href: "https://ajhoster.com/clientarea", color: "#38b1ed", tag: "Fastest" },
-  { icon: Ticket, title: "Support Ticket", desc: "Submit a detailed ticket and get expert technical help within 1 hour.", action: "Open Ticket", href: "https://ajhoster.com/clientarea/submitticket.php", color: "#60A5FA", tag: null },
+  { icon: MessageCircle, title: "Live Chat", desc: "Instant answers from our support team. Average response: under 2 minutes.", action: "Start Chat", href: "https://clientarea.ajhoster.com", color: "#38b1ed", tag: "Fastest" },
+  { icon: Ticket, title: "Support Ticket", desc: "Submit a detailed ticket and get expert technical help within 1 hour.", action: "Open Ticket", href: "https://clientarea.ajhoster.com/submitticket.php", color: "#60A5FA", tag: null },
   { icon: Phone, title: "Phone Support", desc: "Talk to our team directly — available during business hours.", action: "+92 335 4515891", href: "tel:+923354515891", color: "#34D399", tag: null },
   { icon: Mail, title: "Email Support", desc: "Send us an email for non-urgent queries. We reply within 4 hours.", action: "technical@ajhoster.com", href: "mailto:technical@ajhoster.com", color: "#A78BFA", tag: null },
 ];

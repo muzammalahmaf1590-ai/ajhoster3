@@ -199,7 +199,7 @@ function CTA() {
         </motion.h2>
         <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="text-[#64748B] mb-8">Experience the Ajhoster difference — LiteSpeed speed, enterprise security, human support.</motion.p>
         <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="flex flex-col sm:flex-row gap-3 justify-center">
-          <a href="https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all" style={{ background: "linear-gradient(135deg,#38b1ed,#62c8f7)" }}>
+          <a href="https://clientarea.ajhoster.com/index.php?rp=/store/shared-hosting" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-black hover:scale-105 transition-all" style={{ background: "linear-gradient(135deg,#38b1ed,#62c8f7)" }}>
             <Zap className="w-4 h-4" /> Get Started Today
           </a>
           <a href="/contact" className="flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-bold text-sm text-[#38b1ed] border border-[#38b1ed]/30 hover:bg-[#38b1ed]/10 transition-all">

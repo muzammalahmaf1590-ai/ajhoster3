@@ -214,7 +214,7 @@ export function CompareHosting() {
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12"
         >
           <a
-            href="https://ajhoster.com/clientarea/index.php?rp=/store/shared-hosting"
+            href="https://clientarea.ajhoster.com/index.php?rp=/store/shared-hosting"
             className="group flex items-center gap-2 px-7 py-3 rounded-xl font-bold text-sm text-black transition-all duration-300 hover:shadow-[0_0_30px_rgba(56,177,237,0.4)] hover:scale-105"
             style={{ background: "linear-gradient(135deg, #38b1ed, #62c8f7)" }}
           >

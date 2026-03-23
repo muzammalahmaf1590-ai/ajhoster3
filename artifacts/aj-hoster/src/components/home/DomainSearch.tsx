@@ -297,7 +297,7 @@ export function DomainSearch() {
                       <div className="shrink-0 min-w-[110px] text-right">
                         {isAvailable && (
                           <a
-                            href={`https://ajhoster.com/clientarea/cart.php?a=add&domain=register&query=${encodeURIComponent(fullDomain)}`}
+                            href={`https://clientarea.ajhoster.com/cart.php?a=add&domain=register&query=${encodeURIComponent(fullDomain)}`}
                             target="_blank"
                             rel="noreferrer"
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-extrabold text-black transition-all hover:shadow-[0_4px_14px_rgba(0,196,202,0.4)] hover:-translate-y-0.5 active:translate-y-0"
@@ -342,7 +342,7 @@ export function DomainSearch() {
                     All registrations include free DNS management & WHOIS privacy
                   </p>
                   <a
-                    href="https://ajhoster.com/clientarea/index.php?rp=/store/domains"
+                    href="https://clientarea.ajhoster.com/index.php?rp=/store/domains"
                     target="_blank"
                     rel="noreferrer"
                     className="text-xs text-[#38b1ed] font-bold hover:underline"

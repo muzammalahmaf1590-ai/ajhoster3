@@ -96,7 +96,7 @@ function Eligibility() {
 
 // ── HOW TO REQUEST ────────────────────────────────────────────────────────────
 const steps = [
-  { n: "01", icon: Mail, title: "Submit a Request", desc: "Open a billing support ticket from your client area at ajhoster.com/clientarea, or email billing@ajhoster.com. Include your account username and order number.", color: "#38b1ed" },
+  { n: "01", icon: Mail, title: "Submit a Request", desc: "Open a billing support ticket from your client area at clientarea.ajhoster.com, or email billing@ajhoster.com. Include your account username and order number.", color: "#38b1ed" },
   { n: "02", icon: CheckCircle, title: "Verification", desc: "Our billing team will verify your account, confirm eligibility, and review your request. This typically takes 1–4 business hours.", color: "#34D399" },
   { n: "03", icon: Clock, title: "Processing", desc: "Approved refunds are processed within 3–5 business days. You'll receive a confirmation email once the refund has been issued.", color: "#60A5FA" },
 ];

@@ -31,7 +31,7 @@ export function MigrateSection() {
             </div>
 
             <a 
-              href="https://ajhoster.com/clientarea/submitticket.php"
+              href="https://clientarea.ajhoster.com/submitticket.php"
               className="inline-flex bg-[#111827] hover:bg-black text-white px-6 py-3 rounded-xl font-bold text-sm transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5"
             >
               Request Free Migration →

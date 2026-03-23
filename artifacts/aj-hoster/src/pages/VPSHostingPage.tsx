@@ -227,7 +227,7 @@ function UseCases() {
             <h3 className="text-white font-black text-3xl mb-3">{featured.title}</h3>
             <p className="text-[#94A3B8] leading-relaxed text-base max-w-2xl">{featured.desc}</p>
           </div>
-          <a href="https://ajhoster.com/clientarea/index.php?rp=/store/vps-hosting" className="relative z-10 shrink-0 flex items-center gap-2 px-8 py-4 rounded-2xl font-bold text-white whitespace-nowrap hover:scale-105 transition-all"
+          <a href="https://clientarea.ajhoster.com/index.php?rp=/store/vps-hosting" className="relative z-10 shrink-0 flex items-center gap-2 px-8 py-4 rounded-2xl font-bold text-white whitespace-nowrap hover:scale-105 transition-all"
             style={{ background:`linear-gradient(135deg,#3B82F6,${B2})`, boxShadow:`0 8px 30px ${B}40` }}>
             Deploy Now <ArrowRight className="w-4 h-4"/>
           </a>
