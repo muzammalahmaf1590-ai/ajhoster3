@@ -12,10 +12,13 @@ const hostingLinks = [
   { name: "Reseller Hosting",  icon: Users,          desc: "Start your own hosting business",        href: "/hosting/reseller"  },
 ];
 
+const NAV_BG    = "linear-gradient(135deg,#38b1ed 0%,#2da0d8 100%)";
+const NAV_BG_SC = "linear-gradient(135deg,#2da0d8 0%,#2090c4 100%)";
+
 export function Navbar() {
   const { content } = useContent();
   const nav = content.navbar;
-  const [isScrolled, setIsScrolled]       = useState(false);
+  const [isScrolled, setIsScrolled]        = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
@@ -28,28 +31,31 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed left-0 right-0 z-50 transition-all duration-300 border-b",
-        isScrolled
-          ? "top-0 bg-white border-gray-200 shadow-sm py-3"
-          : "top-9 md:top-10 bg-white border-gray-200 py-4"
+        "fixed left-0 right-0 z-50 transition-all duration-300",
+        isScrolled ? "top-0 shadow-lg py-3" : "top-9 md:top-10 py-4"
       )}
+      style={{
+        background: isScrolled ? NAV_BG_SC : NAV_BG,
+        borderBottom: "1px solid rgba(255,255,255,0.15)",
+      }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
 
-          {/* Logo */}
+          {/* Logo — white filter */}
           <Link href="/" className="flex items-center">
             <img
               src={import.meta.env.BASE_URL + "aj-logo.png"}
               alt="Ajhoster"
               className="h-9 w-auto"
+              style={{ filter: "brightness(0) invert(1)" }}
             />
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1 text-sm font-semibold">
             <Link href="/"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
+              className="px-4 py-2 rounded-lg text-white/90 hover:text-white hover:bg-white/15 transition-colors">
               Home
             </Link>
 
@@ -59,7 +65,7 @@ export function Navbar() {
               onMouseEnter={() => setActiveDropdown("hosting")}
               onMouseLeave={() => setActiveDropdown(null)}
             >
-              <button className="flex items-center gap-1 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
+              <button className="flex items-center gap-1 px-4 py-2 rounded-lg text-white/90 hover:text-white hover:bg-white/15 transition-colors">
                 Hosting <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
               </button>
               <AnimatePresence>
@@ -71,7 +77,7 @@ export function Navbar() {
                     transition={{ duration: 0.18 }}
                     className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[560px]"
                   >
-                    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-4 grid grid-cols-2 gap-2">
+                    <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 grid grid-cols-2 gap-2">
                       {hostingLinks.map((link) => (
                         <Link
                           key={link.name}
@@ -94,15 +100,15 @@ export function Navbar() {
             </div>
 
             <Link href="/domains"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
+              className="px-4 py-2 rounded-lg text-white/90 hover:text-white hover:bg-white/15 transition-colors">
               Domains
             </Link>
             <Link href="/about"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
+              className="px-4 py-2 rounded-lg text-white/90 hover:text-white hover:bg-white/15 transition-colors">
               About
             </Link>
             <Link href="/contact"
-              className="px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 hover:text-[#38b1ed] transition-colors">
+              className="px-4 py-2 rounded-lg text-white/90 hover:text-white hover:bg-white/15 transition-colors">
               Contact
             </Link>
           </nav>
@@ -110,13 +116,13 @@ export function Navbar() {
           {/* CTA Buttons */}
           <div className="hidden lg:flex items-center gap-3">
             <a href={nav.loginLink}
-              className="text-sm font-bold text-gray-700 hover:text-[#38b1ed] transition-colors">
+              className="text-sm font-bold text-white/90 hover:text-white transition-colors">
               {nav.loginText}
             </a>
             <a
               href={nav.ctaLink}
-              className="px-5 py-2.5 rounded-xl font-bold text-sm text-black hover:opacity-90 transition-all duration-200 hover:-translate-y-0.5"
-              style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)" }}
+              className="px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+              style={{ background: "#fff", color: "#2da0d8" }}
             >
               {nav.ctaText}
             </a>
@@ -124,7 +130,7 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <button
-            className="lg:hidden p-2 text-gray-600 hover:text-gray-900 transition-colors"
+            className="lg:hidden p-2 text-white hover:text-white/80 transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -139,38 +145,42 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white border-b border-gray-200 overflow-hidden"
+            className="lg:hidden overflow-hidden"
+            style={{
+              background: "linear-gradient(135deg,#2da0d8 0%,#2090c4 100%)",
+              borderTop: "1px solid rgba(255,255,255,0.15)",
+            }}
           >
             <div className="px-4 py-6 flex flex-col gap-4">
               <Link href="/" onClick={() => setMobileMenuOpen(false)}
-                className="font-bold text-gray-900 py-2 border-b border-gray-100">
+                className="font-bold text-white py-2 border-b border-white/15">
                 Home
               </Link>
-              <div className="py-2 border-b border-gray-100">
-                <div className="text-[#38b1ed] mb-3 text-xs uppercase tracking-widest font-bold">Hosting</div>
+              <div className="py-2 border-b border-white/15">
+                <div className="text-white/60 mb-3 text-xs uppercase tracking-widest font-bold">Hosting</div>
                 <div className="flex flex-col gap-3 pl-2">
                   {hostingLinks.map(l => (
                     <Link key={l.name} href={l.href} onClick={() => setMobileMenuOpen(false)}
-                      className="text-sm text-gray-600 hover:text-[#38b1ed] transition-colors">
+                      className="text-sm text-white/80 hover:text-white transition-colors">
                       {l.name}
                     </Link>
                   ))}
                 </div>
               </div>
               <Link href="/domains" onClick={() => setMobileMenuOpen(false)}
-                className="font-bold text-gray-900 py-2 border-b border-gray-100">Domains</Link>
+                className="font-bold text-white py-2 border-b border-white/15">Domains</Link>
               <Link href="/about" onClick={() => setMobileMenuOpen(false)}
-                className="font-bold text-gray-900 py-2 border-b border-gray-100">About</Link>
+                className="font-bold text-white py-2 border-b border-white/15">About</Link>
               <Link href="/contact" onClick={() => setMobileMenuOpen(false)}
-                className="font-bold text-gray-900 py-2 border-b border-gray-100">Contact</Link>
+                className="font-bold text-white py-2 border-b border-white/15">Contact</Link>
               <div className="pt-4 flex flex-col gap-3">
                 <a href={nav.loginLink}
-                  className="w-full py-3 text-center rounded-xl border border-gray-200 font-bold text-gray-700 hover:bg-gray-50 transition-colors">
+                  className="w-full py-3 text-center rounded-xl border border-white/30 font-bold text-white hover:bg-white/10 transition-colors">
                   {nav.loginText}
                 </a>
                 <a href={nav.ctaLink}
-                  className="w-full py-3 text-center rounded-xl font-bold text-black transition-opacity hover:opacity-90"
-                  style={{ background: "linear-gradient(135deg,#38b1ed,#4dbef0)" }}>
+                  className="w-full py-3 text-center rounded-xl font-bold transition-opacity hover:opacity-90"
+                  style={{ background: "#fff", color: "#2da0d8" }}>
                   {nav.ctaText}
                 </a>
               </div>
